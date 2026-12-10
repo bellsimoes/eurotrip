@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eurotrip — guia de frases & áudio</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="eurotrip" />
+  <meta name="theme-color" content="#F3ECE1" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23C66B4F' stroke='%23EFE7DA' stroke-width='6'/%3E%3Cpath d='M75 63v-5L53 45V30.5c0-2.3-1.9-4.2-4.2-4.2s-4.2 1.9-4.2 4.2V45L23 58v5l21.6-6.7V71l-5.4 4.2V79l9.6-2.7L58.4 79v-3.8L53 71V56.3L75 63z' fill='%23FFFDF8'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F3ECE1;
+      color: #312822;
+      min-height: 100vh;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+    }
+    @keyframes floatPlane {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    .plane-float {
+      animation: floatPlane 3.2s ease-in-out infinite;
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.36); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop {
+      animation: heartPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes pulseWave {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .speaking-active {
+      animation: pulseWave 0.85s infinite ease-in-out;
+    }
+    .game-btn {
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .game-btn:active {
+      transform: translateY(2px);
+    }
+  </style>
+</head>
+<body class="antialiased lowercase selection:bg-[#E7C6B6] selection:text-[#312822]">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div id="toast-inner" class="bg-[#312822] text-[#FFFDF8] text-xs font-bold px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- ==================== HOME / GAME START VIEW ==================== -->
+  <div id="home-view" class="min-h-screen flex items-center justify-center px-4 py-6">
+    <div class="w-full max-w-md px-2 py-4 text-center">
+      <!-- Airplane & Logo -->
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 rounded-full bg-[#C66B4F] flex items-center justify-center border-4 border-[#EFE7DA] mb-1 plane-float">
+          <svg class="w-12 h-12 text-[#FFFDF8]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#312822]">
+          eurotrip
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm font-medium text-[#7A6B5E]">
+          escolha o idioma e comece a explorar
+        </p>
+      </div>
+
+      <!-- Language Buttons (Vertical list, app bg color, green border, lowercase) -->
+      <div id="home-language-buttons" class="flex flex-col items-center gap-2 mt-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Home Dictionary & Favorites Shortcuts -->
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button id="home-dictionary-btn" type="button"
+          class="game-btn w-11 h-11 rounded-full text-xl bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#8A6D5D] flex items-center justify-center cursor-pointer"
+          aria-label="dicionário" title="dicionário">
+          📖
+        </button>
+        <button id="home-favorites-btn" type="button"
+          class="game-btn w-11 h-11 rounded-full text-xl bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#E6B2AA] flex items-center justify-center cursor-pointer"
+          aria-label="meus favoritos" title="meus favoritos">
+          ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP VIEW (PHRASES & FAVORITES) ==================== -->
+  <div id="app-view" class="hidden max-w-4xl mx-auto px-3.5 sm:px-5 pt-4 pb-10">
+    <!-- Clean Top Header -->
+    <header class="mb-3.5">
+      <div class="flex items-center justify-between gap-1.5">
+        <!-- Floating Airplane Home Button + Single-Line Localized Date -->
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="go-home-btn" type="button"
+            class="game-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#C66B4F] hover:bg-[#B45C41] text-[#FFFDF8] border-2 border-[#EFE7DA] flex items-center justify-center cursor-pointer plane-float shrink-0"
+            aria-label="voltar para a tela inicial" title="voltar para a tela inicial">
+            <svg class="w-6 h-6 text-[#FFFDF8]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </button>
+          <div id="today-date" class="text-sm sm:text-base font-semibold text-[#6F6257] bg-[#EAE0D0] px-3.5 py-1.5 rounded-2xl leading-tight min-h-[44px] sm:min-h-[48px] flex flex-col justify-center"></div>
+        </div>
+
+        <!-- Favorites + Dictionary + Search Icon Button -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="tab-favorites-btn" type="button"
+            class="game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs bg-[#F3ECE1] hover:bg-[#EAE0D0] border border-[#E6B2AA] cursor-pointer"
+            aria-label="favoritos" title="favoritos">
+            ❤️
+          </button>
+          <button id="header-dictionary-btn" type="button"
+            class="game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs bg-[#F3ECE1] hover:bg-[#EAE0D0] border border-[#8A6D5D] cursor-pointer"
+            aria-label="dicionário" title="dicionário">
+            📖
+          </button>
+          <button id="toggle-search-btn" type="button"
+            class="game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs bg-[#EAE0D0] hover:bg-[#DFD2BD] text-[#312822] cursor-pointer"
+            aria-label="buscar frase" title="buscar frase">
+            🔍
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Input (opens on 🔍 click) -->
+      <div id="header-search-box" class="hidden mt-2.5">
+        <div class="relative bg-[#FFFDF8] rounded-full border border-[#D7C8B4] flex items-center">
+          <span class="pl-3.5 pr-1 text-xs pointer-events-none select-none">🔍</span>
+          <input id="search-input" type="text" placeholder="digite para buscar..." aria-label="buscar frase"
+            class="w-full py-1.5 pr-8 text-xs sm:text-sm font-medium bg-transparent text-[#312822] focus:outline-none lowercase" />
+          <button id="clear-search-btn" type="button"
+            class="absolute right-2.5 text-[#7A6B5E] hover:text-[#312822] text-xs font-bold px-1.5 py-0.5 rounded-full cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Flag-Only Language Buttons -->
+      <div id="language-buttons" class="grid grid-cols-4 gap-2 mt-3">
+        <!-- Rendered by JS -->
+      </div>
+      <div id="active-lang-label" class="text-center text-sm sm:text-base font-bold text-[#312822] mt-1.5"></div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      <!-- Language View: Single-Row Emoji Categories + Separate Category Title + Phrases -->
+      <section id="language-view">
+        <!-- Category Emoji Buttons Bar (All 7 on One Single Line) -->
+        <div id="category-buttons" class="grid grid-cols-8 gap-1 mb-3">
+          <!-- Rendered by JS (Emoji Only) -->
+        </div>
+
+        <!-- Separate Category Title Banner -->
+        <div id="active-category-banner" class="flex items-center justify-between px-3.5 py-2 mb-3 rounded-2xl bg-[#EAE0D0]">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Phrase Cards List -->
+        <div id="phrases-container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Favorites View -->
+      <section id="favorites-view" class="hidden">
+        <div class="bg-[#FFFDF8] rounded-2xl p-4 mb-3 border border-[#EAE0D0]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-[#9E4234] flex items-center gap-1.5">
+                <span>❤️</span> meus favoritos
+              </h2>
+              <p class="text-xs font-medium text-[#7A6B5E]">suas frases salvas para acesso rápido</p>
+            </div>
+            <button id="back-to-langs-btn" type="button"
+              class="game-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EAE0D0] hover:bg-[#DFD2BD] text-[#312822] cursor-pointer shrink-0">
+              ← voltar aos idiomas
+            </button>
+          </div>
+
+          <!-- Filter by language in Favorites -->
+          <div id="fav-lang-filters" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#EFE7DA]">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div id="favorites-container" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== DICTIONARY VIEW ==================== -->
+  <div id="dictionary-view" class="hidden max-w-3xl mx-auto px-3.5 sm:px-5 pt-4 pb-10">
+    <!-- Dictionary Header -->
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2.5">
+        <button id="dict-go-home-btn" type="button"
+          class="game-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#C66B4F] hover:bg-[#B45C41] text-[#FFFDF8] border-2 border-[#EFE7DA] flex items-center justify-center cursor-pointer plane-float shrink-0"
+          aria-label="voltar para a tela inicial" title="voltar para a tela inicial">
+          <svg class="w-6 h-6 text-[#FFFDF8]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span class="text-lg">📖</span>
+          <span class="text-sm sm:text-base font-bold text-[#312822]">dicionário</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-[11px] font-semibold text-[#6F6257] bg-[#EAE0D0] px-2.5 py-1 rounded-full whitespace-nowrap">
+          🐢 áudio lento automático
+        </span>
+        <button id="dict-back-to-app-btn" type="button"
+          class="game-btn w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold bg-[#EAE0D0] hover:bg-[#DFD2BD] text-[#312822] cursor-pointer"
+          aria-label="voltar para frases" title="voltar para frases">
+          →
+        </button>
+      </div>
+    </header>
+
+    <!-- Dictionary Search Input -->
+    <div class="mb-4">
+      <div class="relative bg-[#FFFDF8] rounded-2xl border-2 border-[#8A6D5D] flex items-center">
+        <span class="pl-3.5 pr-1 text-sm pointer-events-none select-none">🔍</span>
+        <input id="dict-input" type="text" placeholder="digite uma palavra em português..." aria-label="procurar palavra no dicionário"
+          class="w-full py-2.5 pr-9 text-sm font-medium bg-transparent text-[#312822] focus:outline-none lowercase" />
+        <button id="dict-clear-btn" type="button"
+          class="hidden absolute right-3 text-[#7A6B5E] hover:text-[#312822] text-xs font-bold px-1.5 py-0.5 rounded-full cursor-pointer">✕</button>
+      </div>
+    </div>
+
+    <!-- Quick Word Suggestions -->
+    <div id="dict-suggestions" class="flex flex-wrap gap-1.5 mb-4">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Dictionary Results -->
+    <div id="dict-results" class="space-y-3">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <script>
+    const LANGUAGES = [
+      { id: 'es', name: 'espanhol', flag: '🇪🇸', speechLang: 'es-ES', todayWord: 'hoy', weekdays: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
+      { id: 'fr', name: 'francês', flag: '🇫🇷', speechLang: 'fr-FR', todayWord: "aujourd'hui", weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] },
+      { id: 'en', name: 'inglês', flag: '🇬🇧', speechLang: 'en-GB', todayWord: 'today', weekdays: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] },
+      { id: 'it', name: 'italiano', flag: '🇮🇹', speechLang: 'it-IT', todayWord: 'oggi', weekdays: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'] }
+    ];
+
+    const CATEGORIES = [
+      {
+        id: 'basics',
+        name: 'saudações & básico',
+        icon: '👋',
+        active: 'bg-[#F3ECE1] border-2 border-[#C98F3B] ring-2 ring-[#C98F3B]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#C98F3B]/55',
+        cardBorder: 'border-l-4 border-l-[#C98F3B]'
+      },
+      {
+        id: 'airport',
+        name: 'aeroporto & imigração',
+        icon: '✈️',
+        active: 'bg-[#F3ECE1] border-2 border-[#687A5B] ring-2 ring-[#687A5B]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#687A5B]/55',
+        cardBorder: 'border-l-4 border-l-[#687A5B]'
+      },
+      {
+        id: 'food',
+        name: 'alimentação',
+        icon: '🍽️',
+        active: 'bg-[#F3ECE1] border-2 border-[#C66B4F] ring-2 ring-[#C66B4F]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#C66B4F]/55',
+        cardBorder: 'border-l-4 border-l-[#C66B4F]'
+      },
+      {
+        id: 'transport',
+        name: 'transporte',
+        icon: '🚆',
+        active: 'bg-[#F3ECE1] border-2 border-[#5B7A8C] ring-2 ring-[#5B7A8C]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#5B7A8C]/55',
+        cardBorder: 'border-l-4 border-l-[#5B7A8C]'
+      },
+      {
+        id: 'hotel',
+        name: 'hospedagem',
+        icon: '🏨',
+        active: 'bg-[#F3ECE1] border-2 border-[#8A6D5D] ring-2 ring-[#8A6D5D]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#8A6D5D]/55',
+        cardBorder: 'border-l-4 border-l-[#8A6D5D]'
+      },
+      {
+        id: 'shopping',
+        name: 'compras',
+        icon: '🛍️',
+        active: 'bg-[#F3ECE1] border-2 border-[#A66851] ring-2 ring-[#A66851]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#A66851]/55',
+        cardBorder: 'border-l-4 border-l-[#A66851]'
+      },
+      {
+        id: 'emergency',
+        name: 'emergência & saúde',
+        icon: '🏥',
+        active: 'bg-[#F3ECE1] border-2 border-[#9E4234] ring-2 ring-[#9E4234]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#9E4234]/55',
+        cardBorder: 'border-l-4 border-l-[#9E4234]'
+      },
+      {
+        id: 'dialogues',
+        name: 'diálogos prontos',
+        icon: '💬',
+        active: 'bg-[#F3ECE1] border-2 border-[#6F6257] ring-2 ring-[#6F6257]/35',
+        idle: 'bg-[#F3ECE1] hover:bg-[#EAE0D0] border-2 border-[#6F6257]/55',
+        cardBorder: 'border-l-4 border-l-[#6F6257]'
+      }
+    ];
+
+    const PHRASES = {
+      es: {
+        basics: [
+          { id: 'es-b1', pt: 'olá! bom dia / boa tarde', text: '¡hola! buenos días / buenas tardes', phon: 'ô-la! buê-nos dí-as / buê-nas tár-des' },
+          { id: 'es-b2', pt: 'por favor / muito obrigado(a)', text: 'por favor / muchas gracias', phon: 'por fa-vór / mú-tchas grá-ci-as' },
+          { id: 'es-b3', pt: 'com licença / desculpe', text: 'con permiso / disculpe', phon: 'con per-mí-so / dis-cúl-pe' },
+          { id: 'es-b4', pt: 'você fala inglês ou português?', text: '¿habla inglés o portugués?', phon: 'á-bla in-glês o por-tu-guês?' },
+          { id: 'es-b5', pt: 'não entendi, pode repetir mais devagar?', text: 'no entendí, ¿puede repetir más despacio?', phon: 'nô en-ten-dí, puê-de re-pe-tír más des-pá-cio?' },
+          { id: 'es-b6', pt: 'onde fica o banheiro, por favor?', text: '¿dónde está el baño, por favor?', phon: 'dôn-de es-tá el bâ-nho, por fa-vór?' },
+          { id: 'es-b7', pt: 'sim / não / tudo bem', text: 'sí / no / todo bien', phon: 'sí / nô / tô-do bi-ên' },
+          { id: 'es-b8', pt: 'tchau! tenha um ótimo dia', text: '¡adiós! que tenga un buen día', phon: 'a-di-ôs! ke tên-ga um buên dí-a' }
+        ],
+        airport: [
+          { id: 'es-a1', pt: 'aqui está meu passaporte e minha passagem', text: 'aquí tiene mi pasaporte y mi billete', phon: 'a-kí ti-ê-ne mi pa-sa-pór-te i mi bi-lhê-te' },
+          { id: 'es-a2', pt: 'estou viajando a turismo', text: 'estoy viajando por turismo', phon: 'es-tôi vi-a-hân-do por tu-rís-mo' },
+          { id: 'es-a3', pt: 'vou ficar por dez dias', text: 'me voy a quedar diez días', phon: 'me vôi a ke-dár di-ês dí-as' },
+          { id: 'es-a4', pt: 'estou hospedado(a) neste hotel', text: 'me hospedo en este hotel', phon: 'me os-pê-do en ês-te o-tél' },
+          { id: 'es-a5', pt: 'onde retiro minha bagagem?', text: '¿dónde recojo mi equipaje?', phon: 'dôn-de re-cô-ho mi e-ki-pá-he?' },
+          { id: 'es-a6', pt: 'minha mala não chegou', text: 'mi maleta no llegó', phon: 'mi ma-lê-ta nô lhe-gô' },
+          { id: 'es-a7', pt: 'onde fica o portão de embarque?', text: '¿dónde está la puerta de embarque?', phon: 'dôn-de es-tá la puêr-ta de em-bár-ke?' },
+          { id: 'es-a8', pt: 'não tenho nada a declarar', text: 'no tengo nada que declarar', phon: 'nô tên-go ná-da ke de-cla-rár' }
+        ],
+        food: [
+          { id: 'es-f1', pt: 'uma mesa para cinco pessoas, por favor', text: 'una mesa para cinco personas, por favor', phon: 'ú-na mê-sa pá-ra cín-co per-sô-nas, por fa-vór' },
+          { id: 'es-f2', pt: 'pode me trazer o cardápio?', text: '¿me puede traer la carta, por favor?', phon: 'me puê-de tra-êr la cár-ta, por fa-vór?' },
+          { id: 'es-f3', pt: 'eu gostaria de pedir isto aqui', text: 'quisiera pedir esto, por favor', phon: 'ki-si-ê-ra pe-dír ês-to, por fa-vór' },
+          { id: 'es-f4', pt: 'uma garrafa de água sem gás', text: 'una botella de agua sin gas', phon: 'ú-na bo-tê-lha de á-gua sin gás' },
+          { id: 'es-f11', pt: 'eu quero uma cerveja, por favor', text: 'quiero una cerveza, por favor', phon: 'ki-ê-ro ú-na cer-vê-ça, por fa-vór' },
+          { id: 'es-f12', pt: 'eu quero uma taça de vinho, por favor', text: 'quiero una copa de vino, por favor', phon: 'ki-ê-ro ú-na cô-pa de ví-no, por fa-vór' },
+          { id: 'es-f13', pt: 'eu quero um refrigerante, por favor', text: 'quiero un refresco, por favor', phon: 'ki-ê-ro um re-frês-co, por fa-vór' },
+          { id: 'es-f14', pt: 'eu quero um suco de laranja ou limão', text: 'quiero un zumo de naranja o limón', phon: 'ki-ê-ro um zú-mo de na-rán-ha o li-môn' },
+          { id: 'es-f9', pt: 'eu sou vegano(a), não como carne, leite nem ovos', text: 'soy vegano, no como carne, lácteos ni huevos', phon: 'sôi ve-gá-no, nô cô-mo cár-ne, lák-te-os ni uê-vos' },
+          { id: 'es-f10', pt: 'vocês têm opções veganas no cardápio?', text: '¿tienen opciones veganas en la carta?', phon: 'ti-ê-nen op-ci-ô-nes ve-gá-nas en la cár-ta?' },
+          { id: 'es-f5', pt: 'sou alérgico(a) a...', text: 'soy alérgico a...', phon: 'sôi a-lér-hi-co a...' },
+          { id: 'es-f6', pt: 'estava delicioso!', text: '¡estaba delicioso!', phon: 'es-tá-ba de-li-ci-ô-so!' },
+          { id: 'es-f7', pt: 'a conta, por favor', text: 'la cuenta, por favor', phon: 'la cuên-ta, por fa-vór' },
+          { id: 'es-f8', pt: 'posso pagar com cartão?', text: '¿puedo pagar con tarjeta?', phon: 'puê-do pa-gár con tar-hê-ta?' }
+        ],
+        transport: [
+          { id: 'es-t1', pt: 'onde fica a estação de metrô mais próxima?', text: '¿dónde está la estación de metro más cercana?', phon: 'dôn-de es-tá la es-ta-ci-ôn de mê-tro más cer-cá-na?' },
+          { id: 'es-t2', pt: 'uma passagem só de ida / ida e volta para...', text: 'un billete sencillo / de ida y vuelta para...', phon: 'um bi-lhê-te sen-cí-lho / de í-da i vuêl-ta pá-ra...' },
+          { id: 'es-t3', pt: 'este trem vai para o centro?', text: '¿este tren va al centro?', phon: 'ês-te trên vá al cên-tro?' },
+          { id: 'es-t4', pt: 'de qual plataforma sai o trem?', text: '¿de qué andén sale el tren?', phon: 'de kê an-dên sá-le el trên?' },
+          { id: 'es-t5', pt: 'pode me levar a este endereço, por favor?', text: '¿me puede llevar a esta dirección, por favor?', phon: 'me puê-de lhe-vár a ês-ta di-rek-ci-ôn, por fa-vór?' },
+          { id: 'es-t6', pt: 'quanto custa até o aeroporto?', text: '¿cuánto cuesta hasta el aeropuerto?', phon: 'cuân-to cuês-ta ás-ta el a-e-ro-puêr-to?' },
+          { id: 'es-t7', pt: 'estou perdido(a), pode me ajudar no mapa?', text: 'estoy perdido, ¿me puede ayudar en el mapa?', phon: 'es-tôi per-dí-do, me puê-de a-iu-dár en el má-pa?' },
+          { id: 'es-t8', pt: 'é longe a pé?', text: '¿está lejos caminando?', phon: 'es-tá lê-hos ca-mi-nân-do?' }
+        ],
+        hotel: [
+          { id: 'es-h1', pt: 'tenho uma reserva em nome de...', text: 'tengo una reserva a nombre de...', phon: 'tên-go ú-na re-sér-va a nôm-bre de...' },
+          { id: 'es-h2', pt: 'qual é a senha do wi-fi?', text: '¿cuál es la contraseña del wi-fi?', phon: 'cuál es la con-tra-sê-nha del uái-fái?' },
+          { id: 'es-h3', pt: 'o café da manhã está incluído?', text: '¿el desayuno está incluido?', phon: 'el de-sa-iú-no es-tá in-clu-í-do?' },
+          { id: 'es-h4', pt: 'que horas é o check-out?', text: '¿a qué hora es el check-out?', phon: 'a kê ô-ra es el tchék-áut?' },
+          { id: 'es-h5', pt: 'posso deixar minhas malas aqui depois do check-out?', text: '¿puedo dejar mis maletas aquí después del check-out?', phon: 'puê-do de-hár mis ma-lê-tas a-kí des-puês del tchék-áut?' },
+          { id: 'es-h6', pt: 'preciso de mais uma toalha, por favor', text: 'necesito una toalla más, por favor', phon: 'ne-ce-sí-to ú-na to-á-lha más, por fa-vór' },
+          { id: 'es-h7', pt: 'o ar-condicionado não está funcionando', text: 'el aire acondicionado no funciona', phon: 'el ái-re a-con-di-ci-o-ná-do nô fun-ci-ô-na' },
+          { id: 'es-h8', pt: 'pode chamar um táxi para mim?', text: '¿puede pedir un taxi para mí?', phon: 'puê-de pe-dír um ták-si pá-ra mí?' }
+        ],
+        shopping: [
+          { id: 'es-s1', pt: 'quanto custa isto?', text: '¿cuánto cuesta esto?', phon: 'cuân-to cuês-ta ês-to?' },
+          { id: 'es-s2', pt: 'estou só dando uma olhada, obrigado(a)', text: 'solo estoy mirando, gracias', phon: 'sô-lo es-tôi mi-rân-do, grá-ci-as' },
+          { id: 'es-s3', pt: 'você tem em outro tamanho ou cor?', text: '¿lo tiene en otra talla o color?', phon: 'lo ti-ê-ne en ô-tra tá-lha o co-lór?' },
+          { id: 'es-s4', pt: 'posso experimentar?', text: '¿me lo puedo probar?', phon: 'me lo puê-do pro-bár?' },
+          { id: 'es-s5', pt: 'vocês fazem tax free (reembolso de imposto)?', text: '¿hacen devolución de impuestos tax free?', phon: 'á-cen de-vo-lu-ci-ôn de im-puês-tos tax free?' },
+          { id: 'es-s6', pt: 'pode embalar para presente?', text: '¿lo puede envolver para regalo?', phon: 'lo puê-de en-vol-vér pá-ra re-gá-lo?' },
+          { id: 'es-s7', pt: 'vou levar este aqui', text: 'me llevo este', phon: 'me lhê-vo ês-te' },
+          { id: 'es-s8', pt: 'aceita cartão ou só dinheiro?', text: '¿acepta tarjeta o solo efectivo?', phon: 'a-cép-ta tar-hê-ta o sô-lo e-fek-tí-vo?' }
+        ],
+        emergency: [
+          { id: 'es-e1', pt: 'socorro! preciso de ajuda urgente', text: '¡ayuda! necesito ayuda urgente', phon: 'a-iú-da! ne-ce-sí-to a-iú-da ur-hên-te' },
+          { id: 'es-e2', pt: 'chame uma ambulância / a polícia', text: 'llame a una ambulancia / a la policía', phon: 'lhá-me a ú-na am-bu-lân-ci-a / a la po-li-cí-a' },
+          { id: 'es-e3', pt: 'onde fica a farmácia mais próxima?', text: '¿dónde hay una farmacia cerca?', phon: 'dôn-de ái ú-na far-má-ci-a cér-ca?' },
+          { id: 'es-e4', pt: 'não estou me sentindo bem', text: 'no me siento bien', phon: 'nô me si-ên-to bi-ên' },
+          { id: 'es-e5', pt: 'perdi meu passaporte / minha carteira', text: 'perdí mi pasaporte / mi cartera', phon: 'per-dí mi pa-sa-pór-te / mi car-tê-ra' },
+          { id: 'es-e6', pt: 'preciso de um remédio para dor de cabeça', text: 'necesito algo para el dolor de cabeza', phon: 'ne-ce-sí-to ál-go pá-ra el do-lór de ca-bê-ça' }
+        ],
+        dialogues: [
+          { id: 'es-d1', isDialogue: true, pt: 'no restaurante: mesa livre', qPt: 'olá, tem mesa para cinco?', qText: 'hola, ¿tienen mesa para cinco?', qPhon: 'ô-la, ti-ê-nen mê-sa pá-ra cín-co?', aPt: 'sim, claro! sigam-me, por favor.', aText: '¡sí, claro! síganme, por favor.', aPhon: 'sí, clá-ro! sí-gan-me, por fa-vór.' },
+          { id: 'es-d2', isDialogue: true, pt: 'na imigração: motivo da viagem', qPt: 'qual é o motivo da sua visita?', qText: '¿cuál es el motivo de su visita?', qPhon: 'cuál es el mo-tí-vo de su vi-sí-ta?', aPt: 'venho a turismo por dez dias.', aText: 'vengo de turismo por diez días.', aPhon: 'vên-go de tu-rís-mo por di-ês dí-as.' },
+          { id: 'es-d3', isDialogue: true, pt: 'no hotel: check-in e wi-fi', qPt: 'qual é a senha do wi-fi?', qText: '¿cuál es la contraseña del wi-fi?', qPhon: 'cuál es la con-tra-sê-nha del uái-fái?', aPt: 'está escrita no cartão do quarto.', aText: 'está escrita en la tarjeta de la habitación.', aPhon: 'es-tá es-crí-ta en la tar-hê-ta de la a-bi-ta-ci-ôn.' },
+          { id: 'es-d4', isDialogue: true, pt: 'na estação: plataforma do trem', qPt: 'de qual plataforma sai o trem para o centro?', qText: '¿de qué andén sale el tren al centro?', qPhon: 'de kê an-dên sá-le el trên al cên-tro?', aPt: 'sai da plataforma quatro em cinco minutos.', aText: 'sale del andén cuatro en cinco minutos.', aPhon: 'sá-le del an-dên cuá-tro en cín-co mi-nú-tos.' },
+          { id: 'es-d5', isDialogue: true, pt: 'na loja: pagamento', qPt: 'posso pagar com cartão?', qText: '¿puedo pagar con tarjeta?', qPhon: 'puê-do pa-gár con tar-hê-ta?', aPt: 'sim, aproxime o cartão aqui, por favor.', aText: 'sí, acerque la tarjeta aquí, por favor.', aPhon: 'sí, a-cér-ke la tar-hê-ta a-kí, por fa-vór.' },
+          { id: 'es-d6', isDialogue: true, pt: 'no café: pedir café', qPt: 'um café com leite vegetal, por favor.', qText: 'un café con leche vegetal, por favor.', qPhon: 'um ca-fé con lê-tche ve-he-tál, por fa-vór.', aPt: 'claro, para beber aqui ou para viagem?', aText: 'claro, ¿para tomar aquí o para llevar?', aPhon: 'clá-ro, pá-ra to-már a-kí o pá-ra lhe-vár?' },
+          { id: 'es-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: 'disculpe, ¿dónde está el metro?', qPhon: 'dis-cúl-pe, dôn-de es-tá el mê-tro?', aPt: 'siga reto e vire à esquerda.', aText: 'siga todo recto y gire a la izquierda.', aPhon: 'sí-ga tô-do rék-to i hí-re a la is-ki-êr-da.' },
+          { id: 'es-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: '¿tiene algo para el dolor de cabeza?', qPhon: 'ti-ê-ne ál-go pá-ra el do-lór de ca-bê-ça?', aPt: 'sim, tome um comprimido com água.', aText: 'sí, tome una pastilla con agua.', aPhon: 'sí, tô-me ú-na pas-tí-lha con á-gua.' },
+          { id: 'es-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: 'dos entradas para hoy, por favor.', qPhon: 'dôs en-trá-das pá-ra ôi, por fa-vór.', aPt: 'aqui estão os ingressos. boa visita!', aText: 'aquí tienen las entradas. ¡buena visita!', aPhon: 'a-kí ti-ê-nen las en-trá-das. buê-na vi-sí-ta!' }
+        ]
+      },
+      fr: {
+        basics: [
+          { id: 'fr-b1', pt: 'olá! bom dia / boa noite', text: 'bonjour ! / bonsoir !', phon: 'bon-júr! / bon-suár!' },
+          { id: 'fr-b2', pt: 'por favor / muito obrigado(a)', text: "s'il vous plaît / merci beaucoup", phon: 'sil vu plé / mer-sí bo-cú' },
+          { id: 'fr-b3', pt: 'com licença / desculpe', text: 'excusez-moi / pardon', phon: 'ex-kiu-zê muá / par-dôn' },
+          { id: 'fr-b4', pt: 'você fala inglês?', text: 'parlez-vous anglais ?', phon: 'par-lê vu an-glé?' },
+          { id: 'fr-b5', pt: 'não entendi, pode falar mais devagar?', text: 'je ne comprends pas, pouvez-vous parler plus lentement ?', phon: 'jê nê com-prân pá, pu-vê vu par-lê pliu lan-tê-mân?' },
+          { id: 'fr-b6', pt: 'onde fica o banheiro, por favor?', text: 'où sont les toilettes, s’il vous plaît ?', phon: 'u sôn lê tuá-lét, sil vu plé?' },
+          { id: 'fr-b7', pt: 'sim / não / tudo bem', text: 'oui / non / ça va bien', phon: 'uí / nôn / sa vá bi-ân' },
+          { id: 'fr-b8', pt: 'tchau! tenha um ótimo dia', text: 'au revoir ! bonne journée !', phon: 'ô rê-vuár! bôn jur-nê!' }
+        ],
+        airport: [
+          { id: 'fr-a1', pt: 'aqui está meu passaporte e minha passagem', text: 'voici mon passeport et mon billet', phon: 'vuá-sí môn pas-pór ê môn bi-iê' },
+          { id: 'fr-a2', pt: 'estou viajando a turismo', text: 'je voyage pour le tourisme', phon: 'jê vuá-iáj pur lê tu-rís-mê' },
+          { id: 'fr-a3', pt: 'vou ficar por dez dias', text: 'je reste pour dix jours', phon: 'jê rést pur dí jur' },
+          { id: 'fr-a4', pt: 'estou hospedado(a) neste hotel', text: 'je séjourne dans cet hôtel', phon: 'jê sê-júrn dân sét ô-tél' },
+          { id: 'fr-a5', pt: 'onde retiro minha bagagem?', text: 'où puis-je récupérer mes bagages ?', phon: 'u puí-jê rê-kiu-pê-rê mê ba-gáj?' },
+          { id: 'fr-a6', pt: 'minha mala não chegou', text: "ma valise n'est pas arrivée", phon: 'ma va-líz né pá a-ri-vê' },
+          { id: 'fr-a7', pt: 'onde fica o portão de embarque?', text: "où est la porte d'embarquement ?", phon: 'u é la pórt dan-bar-kê-mân?' },
+          { id: 'fr-a8', pt: 'não tenho nada a declarar', text: "je n'ai rien à déclarer", phon: 'jê nê ri-ân a dê-cla-rê' }
+        ],
+        food: [
+          { id: 'fr-f1', pt: 'uma mesa para cinco, por favor', text: "une table pour cinq, s'il vous plaît", phon: 'iú-ne tá-blê pur cânk, sil vu plé' },
+          { id: 'fr-f2', pt: 'o cardápio, por favor', text: "la carte, s'il vous plaît", phon: 'la cárt, sil vu plé' },
+          { id: 'fr-f3', pt: 'eu gostaria disto aqui, por favor', text: "je voudrais ceci, s'il vous plaît", phon: 'jê vu-dré sê-sí, sil vu plé' },
+          { id: 'fr-f4', pt: 'uma jarra de água da casa (grátis na frança!)', text: "une carafe d'eau, s'il vous plaît", phon: 'iú-ne ca-ráf dô, sil vu plé' },
+          { id: 'fr-f11', pt: 'eu quero uma cerveja, por favor', text: "je voudrais une bière, s'il vous plaît", phon: 'jê vu-dré iú-ne bi-ér, sil vu plé' },
+          { id: 'fr-f12', pt: 'eu quero uma taça de vinho, por favor', text: "je voudrais un verre de vin, s'il vous plaît", phon: 'jê vu-dré an vér dê vân, sil vu plé' },
+          { id: 'fr-f13', pt: 'eu quero um refrigerante, por favor', text: "je voudrais un soda, s'il vous plaît", phon: 'jê vu-dré an sô-dá, sil vu plé' },
+          { id: 'fr-f14', pt: 'eu quero um suco de laranja ou limão', text: "je voudrais un jus d'orange ou de citron", phon: 'jê vu-dré an jiú do-rânj u dê si-trôn' },
+          { id: 'fr-f9', pt: 'eu sou vegano(a), não como carne, leite nem ovos', text: 'je suis végane, sans viande, lait ni œufs', phon: 'jê suí vê-gán, sân vi-ând, lé ni ê' },
+          { id: 'fr-f10', pt: 'vocês têm opções veganas no cardápio?', text: 'avez-vous des plats véganes ?', phon: 'a-vê vu dê plá vê-gán?' },
+          { id: 'fr-f5', pt: 'sou alérgico(a) a...', text: 'je suis allergique à...', phon: 'jê suí a-ler-jík a...' },
+          { id: 'fr-f6', pt: 'estava maravilhoso!', text: "c'était délicieux !", phon: 'sê-té dê-li-si-ê!' },
+          { id: 'fr-f7', pt: 'a conta, por favor', text: "l'addition, s'il vous plaît", phon: 'la-di-si-ôn, sil vu plé' },
+          { id: 'fr-f8', pt: 'posso pagar com cartão?', text: 'puis-je payer par carte ?', phon: 'puí-jê pê-iê par cárt?' }
+        ],
+        transport: [
+          { id: 'fr-t1', pt: 'onde fica a estação de metrô?', text: 'où est la station de métro ?', phon: 'u é la es-ta-si-ôn dê mê-trô?' },
+          { id: 'fr-t2', pt: 'uma passagem só de ida / ida e volta', text: 'un billet aller simple / aller-retour', phon: 'an bi-iê a-lê sâm-plê / a-lê rê-túr' },
+          { id: 'fr-t3', pt: 'este trem vai para o centro?', text: 'ce train va-t-il au centre-ville ?', phon: 'sê trân vá-til ô sân-trê víl?' },
+          { id: 'fr-t4', pt: 'qual é a plataforma do trem?', text: 'quel est le quai pour ce train ?', phon: 'kél é lê kê pur sê trân?' },
+          { id: 'fr-t5', pt: 'pode me levar a este endereço?', text: 'pouvez-vous m’emmener à cette adresse ?', phon: 'pu-vê vu man-mê-nê a sét a-drés?' },
+          { id: 'fr-t6', pt: 'quanto custa até o aeroporto?', text: "combien coûte le trajet jusqu'à l'aéroport ?", phon: 'com-bi-ân cút lê tra-jé jus-cá la-ê-ro-pór?' },
+          { id: 'fr-t7', pt: 'estou perdido(a), pode me mostrar no mapa?', text: 'je suis perdu, pouvez-vous me montrer sur la carte ?', phon: 'jê suí per-diú, pu-vê vu mê mon-trê siur la cárt?' },
+          { id: 'fr-t8', pt: 'dá para ir a pé?', text: 'est-ce qu’on peut y aller à pied ?', phon: 'es-côn pê i a-lê a pi-ê?' }
+        ],
+        hotel: [
+          { id: 'fr-h1', pt: 'tenho uma reserva em nome de...', text: "j'ai une réservation au nom de...", phon: 'jê iú-ne rê-zer-va-si-ôn ô nôn dê...' },
+          { id: 'fr-h2', pt: 'qual é a senha do wi-fi?', text: 'quel est le mot de passe du wi-fi ?', phon: 'kél é lê mô dê pás diu uí-fí?' },
+          { id: 'fr-h3', pt: 'o café da manhã está incluído?', text: 'le petit-déjeuner est-il inclus ?', phon: 'lê pê-tí dê-jê-nê é-til an-cliú?' },
+          { id: 'fr-h4', pt: 'que horas é o check-out?', text: 'à quelle heure doit-on libérer la chambre ?', phon: 'a kél êr duá-tôn li-bê-rê la châm-brê?' },
+          { id: 'fr-h5', pt: 'posso guardar minhas malas aqui?', text: 'puis-je laisser mes bagages ici ?', phon: 'puí-jê lê-sê mê ba-gáj i-sí?' },
+          { id: 'fr-h6', pt: 'poderia me dar mais uma toalha?', text: "pourrais-je avoir une serviette en plus ?", phon: 'pu-ré-jê a-vuár iú-ne ser-vi-ét an plius?' },
+          { id: 'fr-h7', pt: 'o aquecimento / ar não está funcionando', text: 'la climatisation ne fonctionne pas', phon: 'la cli-ma-ti-za-si-ôn nê fonk-si-ôn pá' },
+          { id: 'fr-h8', pt: 'pode chamar um táxi para mim?', text: 'pouvez-vous me commander un taxi ?', phon: 'pu-vê vu mê co-man-dê an ták-si?' }
+        ],
+        shopping: [
+          { id: 'fr-s1', pt: 'quanto custa isto?', text: 'combien coûte ceci ?', phon: 'com-bi-ân cút sê-sí?' },
+          { id: 'fr-s2', pt: 'estou só olhando, obrigado(a)', text: 'je regarde juste, merci', phon: 'jê rê-gárd júst, mer-sí' },
+          { id: 'fr-s3', pt: 'tem em outro tamanho ou cor?', text: 'avez-vous une autre taille ou couleur ?', phon: 'a-vê vu iú-ne ô-trê tái u cu-lêr?' },
+          { id: 'fr-s4', pt: 'posso experimentar?', text: 'puis-je l’essayer ?', phon: 'puí-jê lê-sê-iê?' },
+          { id: 'fr-s5', pt: 'vocês fazem tax free (détaxe)?', text: 'faites-vous la détaxe ?', phon: 'fét vu la dê-táx?' },
+          { id: 'fr-s6', pt: 'pode embrulhar para presente?', text: 'pouvez-vous faire un paquet cadeau ?', phon: 'pu-vê vu fér an pa-ké ca-dô?' },
+          { id: 'fr-s7', pt: 'vou levar este aqui', text: 'je vais prendre celui-ci', phon: 'jê vé prân-drê sê-luí-sí' },
+          { id: 'fr-s8', pt: 'aceita cartão?', text: 'acceptez-vous la carte bancaire ?', phon: 'ak-sep-tê vu la cárt ban-kér?' }
+        ],
+        emergency: [
+          { id: 'fr-e1', pt: 'socorro! preciso de ajuda!', text: "au secours ! j'ai besoin d'aide !", phon: 'ô sê-cúr! jê bê-zuân déd!' },
+          { id: 'fr-e2', pt: 'chame uma ambulância / a polícia', text: 'appelez une ambulance / la police', phon: 'a-pê-lê iú-ne am-biu-lân-sê / la po-lís' },
+          { id: 'fr-e3', pt: 'onde fica a farmácia mais próxima?', text: 'où est la pharmacie la plus proche ?', phon: 'u é la far-ma-sí la pliu prósh?' },
+          { id: 'fr-e4', pt: 'não estou me sentindo bem', text: 'je ne me sens pas bien', phon: 'jê nê mê sân pá bi-ân' },
+          { id: 'fr-e5', pt: 'perdi meu passaporte / minha carteira', text: "j'ai perdu mon passeport / mon portefeuille", phon: 'jê per-diú môn pas-pór / môn por-tê-fêi' },
+          { id: 'fr-e6', pt: 'preciso de um remédio para dor de cabeça', text: "j'ai besoin d'un médicament pour le mal de tête", phon: 'jê bê-zuân dan mê-di-ca-mân pur lê mál dê tét' }
+        ],
+        dialogues: [
+          { id: 'fr-d1', isDialogue: true, pt: 'no restaurante: mesa livre', qPt: 'olá, tem mesa para cinco?', qText: 'bonjour, avez-vous une table pour cinq ?', qPhon: 'bon-júr, a-vê vu iú-ne tá-blê pur cânk?', aPt: 'sim, com certeza! por aqui, por favor.', aText: 'oui, bien sûr ! par ici, s’il vous plaît.', aPhon: 'uí, bi-ân siúr! par i-sí, sil vu plé.' },
+          { id: 'fr-d2', isDialogue: true, pt: 'na imigração: motivo da viagem', qPt: 'qual é o motivo da sua estadia?', qText: 'quel est le motif de votre séjour ?', qPhon: 'kél é lê mo-tíf dê vô-trê sê-júr?', aPt: 'estou viajando a turismo por dez dias.', aText: 'je voyage pour le tourisme pendant dix jours.', aPhon: 'jê vuá-iáj pur lê tu-rís-mê pan-dân dí jur.' },
+          { id: 'fr-d3', isDialogue: true, pt: 'no hotel: check-in e wi-fi', qPt: 'qual é a senha do wi-fi?', qText: 'quel est le mot de passe du wi-fi ?', qPhon: 'kél é lê mô dê pás diu uí-fí?', aPt: 'está anotada no cartão da chave.', aText: 'il est écrit sur la carte de votre chambre.', aPhon: 'il é tê-crí siur la cárt dê vô-trê châm-brê.' },
+          { id: 'fr-d4', isDialogue: true, pt: 'na estação: plataforma do trem', qPt: 'de qual plataforma sai o trem?', qText: 'de quel quai part le train pour le centre ?', qPhon: 'dê kél kê pár lê trân pur lê sân-trê?', aPt: 'ele sai da plataforma quatro.', aText: 'il part du quai quatre dans cinq minutes.', aPhon: 'il pár diu kê cá-trê dân cânk mi-niút.' },
+          { id: 'fr-d5', isDialogue: true, pt: 'na loja: pagamento', qPt: 'posso pagar com cartão?', qText: 'puis-je payer par carte ?', qPhon: 'puí-jê pê-iê par cárt?', aPt: 'sim, pode aproximar aqui.', aText: 'oui, vous pouvez payer sans contact ici.', aPhon: 'uí, vu pu-vê pê-iê sân con-tákt i-sí.' },
+          { id: 'fr-d6', isDialogue: true, pt: 'no café: pedir café', qPt: 'um café com leite vegetal, por favor.', qText: 'un café au lait végétal, s’il vous plaît.', qPhon: 'an ca-fé ô lé vê-jê-tál, sil vu plé.', aPt: 'certo, para beber aqui ou para viagem?', aText: 'très bien, sur place ou à emporter ?', aPhon: 'tré bi-ân, siur plás u a an-por-tê?' },
+          { id: 'fr-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: 'excusez-moi, où est le métro ?', qPhon: 'ex-kiu-zê muá, u é lê mê-trô?', aPt: 'siga reto e vire à esquerda.', aText: 'allez tout droit et tournez à gauche.', aPhon: 'a-lê tu druá ê tur-nê a gôsh.' },
+          { id: 'fr-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: 'avez-vous quelque chose pour le mal de tête ?', qPhon: 'a-vê vu kél-kê chôz pur lê mál dê tét?', aPt: 'sim, tome este comprimido com água.', aText: 'oui, prenez ce comprimé avec de l’eau.', aPhon: 'uí, prê-nê sê com-pri-mê a-vék dê lô.' },
+          { id: 'fr-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: "deux billets pour aujourd'hui, s'il vous plaît.", qPhon: 'dê bi-iê pur ô-jur-duí, sil vu plé.', aPt: 'aqui estão! tenha uma ótima visita.', aText: 'voici vos billets ! bonne visite !', aPhon: 'vuá-sí vô bi-iê! bôn vi-zít!' }
+        ]
+      },
+      en: {
+        basics: [
+          { id: 'en-b1', pt: 'olá! bom dia / boa tarde', text: 'hello! good morning / good afternoon', phon: 're-lôu! gud mór-nin / gud af-ter-nún' },
+          { id: 'en-b2', pt: 'por favor / muito obrigado(a)', text: 'please / thank you very much', phon: 'plíz / thénk iu vé-ri mâtch' },
+          { id: 'en-b3', pt: 'com licença / desculpe', text: 'excuse me / sorry', phon: 'ex-kiúz mi / só-ri' },
+          { id: 'en-b4', pt: 'pode falar um pouco mais devagar?', text: 'could you speak a bit slower, please?', phon: 'cúd iu spík a bit slôu-er, plíz?' },
+          { id: 'en-b5', pt: 'não entendi, pode repetir?', text: "i didn't understand, could you repeat that?", phon: 'ai dí-dânt an-der-sténd, cúd iu ri-pít dét?' },
+          { id: 'en-b6', pt: 'onde fica o banheiro, por favor?', text: 'where are the toilets, please?', phon: 'uér ar dhe tói-lets, plíz?' },
+          { id: 'en-b7', pt: 'sim / não / tudo certo', text: 'yes / no / all good', phon: 'iés / nôu / ól gud' },
+          { id: 'en-b8', pt: 'tchau! tenha um ótimo dia', text: 'goodbye! have a lovely day!', phon: 'gud-bái! rév a lâv-li dêi!' }
+        ],
+        airport: [
+          { id: 'en-a1', pt: 'aqui está meu passaporte e minha passagem', text: 'here is my passport and boarding pass', phon: 'rír iz mai pás-pórt end bór-din pés' },
+          { id: 'en-a2', pt: 'estou viajando a turismo', text: "i'm travelling for tourism", phon: 'aim tré-ve-lin for tú-ri-zâm' },
+          { id: 'en-a3', pt: 'vou ficar por dez dias', text: "i'm staying for ten days", phon: 'aim stêi-in for tén dêiz' },
+          { id: 'en-a4', pt: 'estou hospedado(a) neste hotel', text: "i'm staying at this hotel", phon: 'aim stêi-in et dhis rôu-tél' },
+          { id: 'en-a5', pt: 'onde retiro minha bagagem?', text: 'where is the baggage claim?', phon: 'uér iz dhe bé-gej clêim?' },
+          { id: 'en-a6', pt: 'minha mala não chegou', text: "my suitcase didn't arrive", phon: 'mai sút-kêis dí-dânt a-ráiv' },
+          { id: 'en-a7', pt: 'onde fica o portão de embarque?', text: 'where is the boarding gate?', phon: 'uér iz dhe bór-din guêit?' },
+          { id: 'en-a8', pt: 'não tenho nada a declarar', text: 'i have nothing to declare', phon: 'ai rév nâ-thin tu di-clér' }
+        ],
+        food: [
+          { id: 'en-f1', pt: 'uma mesa para cinco, por favor', text: 'a table for five, please', phon: 'a têi-bol for fáiv, plíz' },
+          { id: 'en-f2', pt: 'podemos ver o cardápio?', text: 'could we see the menu, please?', phon: 'cúd uí sí dhe mé-niu, plíz?' },
+          { id: 'en-f3', pt: 'eu gostaria de pedir isto aqui', text: 'i would like to order this, please', phon: 'ai ud láik tu ór-der dhis, plíz' },
+          { id: 'en-f4', pt: 'água sem gás / com gás, por favor', text: 'still water / sparkling water, please', phon: 'stíl uó-ter / spár-klin uó-ter, plíz' },
+          { id: 'en-f11', pt: 'eu quero uma cerveja, por favor', text: 'i would like a beer, please', phon: 'ai ud láik a bír, plíz' },
+          { id: 'en-f12', pt: 'eu quero uma taça de vinho, por favor', text: 'i would like a glass of wine, please', phon: 'ai ud láik a glés ov uáin, plíz' },
+          { id: 'en-f13', pt: 'eu quero um refrigerante, por favor', text: 'i would like a soft drink, please', phon: 'ai ud láik a sóft drínk, plíz' },
+          { id: 'en-f14', pt: 'eu quero um suco de laranja ou limão', text: 'i would like an orange or lemon juice', phon: 'ai ud láik an ó-renj or lé-mân jús' },
+          { id: 'en-f9', pt: 'eu sou vegano(a), não como carne, laticínios nem ovos', text: "i'm vegan, i don't eat meat, dairy, or eggs", phon: 'aim ví-gân, ai dôunt ít mít, dé-ri or égz' },
+          { id: 'en-f10', pt: 'vocês têm opções veganas no cardápio?', text: 'do you have vegan options on the menu?', phon: 'du iu rév ví-gân óp-shâns on dhe mé-niu?' },
+          { id: 'en-f5', pt: 'sou alérgico(a) a...', text: "i'm allergic to...", phon: 'aim a-lêr-jik tu...' },
+          { id: 'en-f6', pt: 'estava delicioso!', text: 'that was delicious!', phon: 'dhet uós de-lí-shâs!' },
+          { id: 'en-f7', pt: 'a conta, por favor', text: 'could we have the bill, please?', phon: 'cúd uí rév dhe bíl, plíz?' },
+          { id: 'en-f8', pt: 'posso pagar por aproximação / cartão?', text: 'can i pay by contactless / card?', phon: 'ken ai pêi bai cón-tact-les / cárd?' }
+        ],
+        transport: [
+          { id: 'en-t1', pt: 'onde fica a estação de metrô mais próxima?', text: 'where is the nearest underground station?', phon: 'uér iz dhe ní-rest an-der-gráund stêi-shân?' },
+          { id: 'en-t2', pt: 'uma passagem só de ida / ida e volta', text: 'a single ticket / a return ticket, please', phon: 'a sín-gol tí-ket / a ri-târn tí-ket, plíz' },
+          { id: 'en-t3', pt: 'este trem vai para o centro?', text: 'does this train go to the city centre?', phon: 'dâz dhis trêin gôu tu dhe cí-ti cén-ter?' },
+          { id: 'en-t4', pt: 'de qual plataforma sai o trem?', text: 'which platform does the train leave from?', phon: 'uítch plát-fórm dâz dhe trêin lív from?' },
+          { id: 'en-t5', pt: 'pode me levar para este endereço?', text: 'could you take me to this address, please?', phon: 'cúd iu têik mi tu dhis a-drés, plíz?' },
+          { id: 'en-t6', pt: 'quanto custa até o aeroporto?', text: 'how much is it to the airport?', phon: 'ráu mâtch iz it tu dhe ér-pórt?' },
+          { id: 'en-t7', pt: 'estou perdido(a), pode me mostrar no mapa?', text: "i'm lost, could you show me on the map?", phon: 'aim lóst, cúd iu shôu mi on dhe mép?' },
+          { id: 'en-t8', pt: 'dá para ir caminhando?', text: 'is it within walking distance?', phon: 'iz it uí-dhin uó-kin dís-tâns?' }
+        ],
+        hotel: [
+          { id: 'en-h1', pt: 'tenho uma reserva em nome de...', text: 'i have a reservation under the name...', phon: 'ai rév a re-zer-vêi-shân ân-der dhe nêim...' },
+          { id: 'en-h2', pt: 'qual é a senha do wi-fi?', text: "what's the wi-fi password?", phon: 'uóts dhe uái-fái pés-uôrd?' },
+          { id: 'en-h3', pt: 'o café da manhã está incluído?', text: 'is breakfast included?', phon: 'iz brék-fast in-clú-ded?' },
+          { id: 'en-h4', pt: 'que horas é o check-out?', text: 'what time is check-out?', phon: 'uót táim iz tchék-áut?' },
+          { id: 'en-h5', pt: 'posso deixar minhas malas aqui?', text: 'can i leave my luggage here?', phon: 'ken ai lív mai lâ-gej rír?' },
+          { id: 'en-h6', pt: 'poderia trazer mais uma toalha?', text: 'could i have an extra towel, please?', phon: 'cúd ai rév an éks-tra táu-el, plíz?' },
+          { id: 'en-h7', pt: 'o ar-condicionado não está funcionando', text: 'the air conditioning is not working', phon: 'dhe ér con-dí-shân-in iz not uôr-kin' },
+          { id: 'en-h8', pt: 'pode chamar um táxi para mim?', text: 'could you call a taxi for me?', phon: 'cúd iu cól a ték-si for mi?' }
+        ],
+        shopping: [
+          { id: 'en-s1', pt: 'quanto custa isto?', text: 'how much is this?', phon: 'ráu mâtch iz dhis?' },
+          { id: 'en-s2', pt: 'estou só dando uma olhada, obrigado(a)', text: "i'm just looking, thank you", phon: 'aim jâst lú-kin, thénk iu' },
+          { id: 'en-s3', pt: 'tem em outro tamanho ou cor?', text: 'do you have this in another size or colour?', phon: 'du iu rév dhis in a-nâ-dher sáiz or câ-ler?' },
+          { id: 'en-s4', pt: 'onde ficam os provadores?', text: 'where are the fitting rooms?', phon: 'uér ar dhe fí-tin rúms?' },
+          { id: 'en-s5', pt: 'vocês têm sacola?', text: 'could i have a bag, please?', phon: 'cúd ai rév a bég, plíz?' },
+          { id: 'en-s6', pt: 'pode embrulhar para presente?', text: 'could you gift-wrap this, please?', phon: 'cúd iu guíft-rép dhis, plíz?' },
+          { id: 'en-s7', pt: 'vou levar este aqui', text: "i'll take this one", phon: 'ail têik dhis uân' },
+          { id: 'en-s8', pt: 'vocês aceitam cartão ou dinheiro?', text: 'do you take card or cash only?', phon: 'du iu têik cárd or késh ôn-li?' }
+        ],
+        emergency: [
+          { id: 'en-e1', pt: 'socorro! preciso de ajuda!', text: 'help! i need urgent help!', phon: 'rélp! ai níd âr-jânt rélp!' },
+          { id: 'en-e2', pt: 'chame uma ambulância / a polícia', text: 'call an ambulance / the police', phon: 'cól an ém-biu-lâns / dhe po-lís' },
+          { id: 'en-e3', pt: 'onde fica a farmácia mais próxima?', text: 'where is the nearest pharmacy?', phon: 'uér iz dhe ní-rest fár-ma-si?' },
+          { id: 'en-e4', pt: 'não estou me sentindo bem', text: "i'm not feeling well", phon: 'aim not fí-lin uél' },
+          { id: 'en-e5', pt: 'perdi meu passaporte / minha carteira', text: 'i lost my passport / my wallet', phon: 'ai lóst mai pás-pórt / mai uó-let' },
+          { id: 'en-e6', pt: 'preciso de um remédio para dor de cabeça', text: 'i need something for a headache', phon: 'ai níd sâm-thin for a ré-dêik' }
+        ],
+        dialogues: [
+          { id: 'en-d1', isDialogue: true, pt: 'no restaurante: mesa livre', qPt: 'olá, vocês têm mesa para cinco?', qText: 'hello, do you have a table for five?', qPhon: 're-lôu, du iu rév a têi-bol for fáiv?', aPt: 'sim, claro! venham por aqui, por favor.', aText: 'yes, of course! right this way, please.', aPhon: 'iés, ov córs! ráit dhis uêi, plíz.' },
+          { id: 'en-d2', isDialogue: true, pt: 'na imigração: motivo da viagem', qPt: 'qual é o motivo da sua viagem?', qText: 'what is the purpose of your visit?', qPhon: 'uót iz dhe pâr-pâz ov iór ví-zit?', aPt: 'estou aqui a turismo por dez dias.', aText: "i'm here for tourism for ten days.", aPhon: 'aim rír for tú-ri-zâm for tén dêiz.' },
+          { id: 'en-d3', isDialogue: true, pt: 'no hotel: check-in e wi-fi', qPt: 'qual é a senha do wi-fi?', qText: "what's the wi-fi password?", qPhon: 'uóts dhe uái-fái pés-uôrd?', aPt: 'está anotada no envelope do cartão.', aText: "it's written inside your keycard folder.", aPhon: 'íts rí-tân in-sáid iór kí-cárd fôul-der.' },
+          { id: 'en-d4', isDialogue: true, pt: 'na estação: plataforma do trem', qPt: 'de qual plataforma sai o trem?', qText: 'which platform does the train leave from?', qPhon: 'uítch plát-fórm dâz dhe trêin lív from?', aPt: 'sai da plataforma quatro em cinco minutos.', aText: 'it leaves from platform four in five minutes.', aPhon: 'it lívz from plát-fórm fór in fáiv mí-nâts.' },
+          { id: 'en-d5', isDialogue: true, pt: 'na loja: pagamento', qPt: 'posso pagar por aproximação?', qText: 'can i pay by contactless?', qPhon: 'ken ai pêi bai cón-tact-les?', aPt: 'sim, pode encostar o cartão aqui.', aText: 'yes, just tap your card here, please.', aPhon: 'iés, jâst tép iór cárd rír, plíz.' },
+          { id: 'en-d6', isDialogue: true, pt: 'no café: pedir café', qPt: 'um café com leite de aveia, por favor.', qText: 'an oat milk latte, please.', qPhon: 'en ôut mílk lá-tei, plíz.', aPt: 'claro, para beber aqui ou levar?', aText: 'sure, to have here or take away?', aPhon: 'shúr, tu rév rír or têik a-uêi?' },
+          { id: 'en-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: 'excuse me, where is the underground?', qPhon: 'ex-kiúz mi, uér iz dhe an-der-gráund?', aPt: 'siga reto e vire à esquerda.', aText: 'go straight ahead and turn left.', aPhon: 'gôu strêit a-réd end târn léft.' },
+          { id: 'en-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: 'do you have anything for a headache?', qPhon: 'du iu rév é-ni-thin for a ré-dêik?', aPt: 'sim, tome um comprimido com água.', aText: 'yes, take one tablet with water.', aPhon: 'iés, têik uân té-blet uíth uó-ter.' },
+          { id: 'en-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: 'two tickets for today, please.', qPhon: 'tú tí-kets for tu-dêi, plíz.', aPt: 'aqui estão! aproveitem a visita.', aText: 'here you go! enjoy your visit.', aPhon: 'rír iu gôu! en-jói iór ví-zit.' }
+        ]
+      },
+      it: {
+        basics: [
+          { id: 'it-b1', pt: 'olá! bom dia / boa tarde', text: 'ciao! buongiorno / buonasera', phon: 'tcháo! buon-jôr-no / buo-na-sê-ra' },
+          { id: 'it-b2', pt: 'por favor / muito obrigado(a)', text: 'per favore / grazie mille', phon: 'per fa-vô-re / grá-tzie mí-le' },
+          { id: 'it-b3', pt: 'com licença / desculpe', text: 'permesso / mi scusi', phon: 'per-mê-so / mi scú-zi' },
+          { id: 'it-b4', pt: 'você fala inglês?', text: 'parla inglese?', phon: 'pár-la in-glê-ze?' },
+          { id: 'it-b5', pt: 'não entendi, pode falar mais devagar?', text: 'non ho capito, può parlare più lentamente?', phon: 'nôn ó ca-pí-to, puô par-lá-re piú len-ta-mên-te?' },
+          { id: 'it-b6', pt: 'onde fica o banheiro, por favor?', text: "dov'è il bagno, per favore?", phon: 'do-vé il bâ-nho, per fa-vô-re?' },
+          { id: 'it-b7', pt: 'sim / não / tudo bem', text: 'sì / no / tutto bene', phon: 'sí / nô / tú-to bê-ne' },
+          { id: 'it-b8', pt: 'tchau! tenha um ótimo dia', text: 'arrivederci! buona giornata!', phon: 'a-ri-ve-dêr-tchi! buô-na jor-ná-ta!' }
+        ],
+        airport: [
+          { id: 'it-a1', pt: 'aqui está meu passaporte e minha passagem', text: 'ecco il mio passaporto e il biglietto', phon: 'é-co il mí-o pa-sa-pór-to e il bi-lhê-to' },
+          { id: 'it-a2', pt: 'estou viajando a turismo', text: 'viaggio per turismo', phon: 'vi-á-djo per tu-rís-mo' },
+          { id: 'it-a3', pt: 'vou ficar por dez dias', text: 'resto per dieci giorni', phon: 'rés-to per di-ê-tchi jôr-ni' },
+          { id: 'it-a4', pt: 'estou hospedado(a) neste hotel', text: 'alloggio in questo hotel', phon: 'a-lô-djo in quês-to o-tél' },
+          { id: 'it-a5', pt: 'onde retiro minha bagagem?', text: 'dove ritiro i bagagli?', phon: 'dô-ve ri-tí-ro i ba-gá-lhi?' },
+          { id: 'it-a6', pt: 'minha mala não chegou', text: 'la mia valigia non è arrivata', phon: 'la mí-a va-lí-ja nôn é a-ri-vá-ta' },
+          { id: 'it-a7', pt: 'onde fica o portão de embarque?', text: "dov'è il gate d'imbarco?", phon: 'do-vé il guêit dim-bár-co?' },
+          { id: 'it-a8', pt: 'não tenho nada a declarar', text: 'non ho niente da dichiarare', phon: 'nôn ó ni-ên-te da di-kia-rá-re' }
+        ],
+        food: [
+          { id: 'it-f1', pt: 'uma mesa para cinco, por favor', text: 'un tavolo per cinque, per favore', phon: 'un tá-vo-lo per tchín-que, per fa-vô-re' },
+          { id: 'it-f2', pt: 'pode trazer o cardápio?', text: 'posso avere il menu, per favore?', phon: 'pô-so a-vê-re il me-nú, per fa-vô-re?' },
+          { id: 'it-f3', pt: 'eu gostaria de pedir isto aqui', text: 'vorrei ordinare questo, per favore', phon: 'vo-rêi or-di-ná-re quês-to, per fa-vô-re' },
+          { id: 'it-f4', pt: 'uma garrafa de água sem gás / com gás', text: "una bottiglia d'acqua naturale / frizzante", phon: 'ú-na bo-tí-lha dác-qua na-tu-rá-le / fri-tzán-te' },
+          { id: 'it-f11', pt: 'eu quero uma cerveja, por favor', text: 'vorrei una birra, per favore', phon: 'vo-rêi ú-na bí-ra, per fa-vô-re' },
+          { id: 'it-f12', pt: 'eu quero uma taça de vinho, por favor', text: 'vorrei un bicchiere di vino, per favore', phon: 'vo-rêi un bi-kiê-re di ví-no, per fa-vô-re' },
+          { id: 'it-f13', pt: 'eu quero um refrigerante, por favor', text: 'vorrei una bibita, per favore', phon: 'vo-rêi ú-na bí-bi-ta, per fa-vô-re' },
+          { id: 'it-f14', pt: 'eu quero um suco de laranja ou limão', text: "vorrei un succo d'arancia o limone", phon: 'vo-rêi un sú-co da-rán-tcha o li-mô-ne' },
+          { id: 'it-f9', pt: 'eu sou vegano(a), não como carne, laticínios nem ovos', text: 'sono vegano, senza carne, latticini né uova', phon: 'sô-no ve-gá-no, sên-tza cár-ne, la-ti-tchí-ni nê uô-va' },
+          { id: 'it-f10', pt: 'vocês têm opções veganas no cardápio?', text: 'avete opzioni vegane nel menu?', phon: 'a-vê-te op-tzi-ô-ni ve-gá-ne nel me-nú?' },
+          { id: 'it-f5', pt: 'sou alérgico(a) a...', text: 'sono allergico a...', phon: 'sô-no a-lér-ji-co a...' },
+          { id: 'it-f6', pt: 'estava delicioso!', text: 'era delizioso!', phon: 'ê-ra de-li-tzi-ô-zo!' },
+          { id: 'it-f7', pt: 'a conta, por favor', text: 'il conto, per favore', phon: 'il côn-to, per fa-vô-re' },
+          { id: 'it-f8', pt: 'posso pagar com cartão?', text: 'posso pagare con la carta?', phon: 'pô-so pa-gá-re con la cár-ta?' }
+        ],
+        transport: [
+          { id: 'it-t1', pt: 'onde fica a estação de metrô?', text: "dov'è la stazione della metropolitana?", phon: 'do-vé la sta-tzi-ô-ne dê-la me-tro-po-li-tá-na?' },
+          { id: 'it-t2', pt: 'um bilhete só de ida / ida e volta', text: 'un biglietto di solo andata / andata e ritorno', phon: 'un bi-lhê-to di sô-lo an-dá-ta / an-dá-ta e ri-tôr-no' },
+          { id: 'it-t3', pt: 'este trem vai para o centro?', text: 'questo treno va in centro?', phon: 'quês-to trê-no vá in tchên-tro?' },
+          { id: 'it-t4', pt: 'de qual plataforma sai o trem?', text: 'da quale binario parte il treno?', phon: 'da quá-le bi-ná-ri-o pár-te il trê-no?' },
+          { id: 'it-t5', pt: 'pode me levar a este endereço?', text: 'può portarmi a questo indirizzo?', phon: 'puô por-tár-mi a quês-to in-di-rí-tzo?' },
+          { id: 'it-t6', pt: 'quanto custa até o aeroporto?', text: "quanto costa fino all'aeroporto?", phon: 'quân-to côs-ta fí-no a-la-e-ro-pór-to?' },
+          { id: 'it-t7', pt: 'estou perdido(a), pode mostrar no mapa?', text: 'mi sono perso, può mostrarmi sulla mappa?', phon: 'mi sô-no pér-so, puô mos-trár-mi sú-la má-pa?' },
+          { id: 'it-t8', pt: 'dá para ir a pé?', text: 'si può andare a piedi?', phon: 'si puô an-dá-re a pi-ê-di?' }
+        ],
+        hotel: [
+          { id: 'it-h1', pt: 'tenho uma reserva em nome de...', text: 'ho una prenotazione a nome di...', phon: 'ó ú-na pre-no-ta-tzi-ô-ne a nô-me di...' },
+          { id: 'it-h2', pt: 'qual é a senha do wi-fi?', text: 'qual è la password del wi-fi?', phon: 'quál é la pás-uôrd del uái-fái?' },
+          { id: 'it-h3', pt: 'o café da manhã está incluído?', text: 'la colazione è inclusa?', phon: 'la co-la-tzi-ô-ne é in-clú-za?' },
+          { id: 'it-h4', pt: 'que horas é o check-out?', text: "a che ora è il check-out?", phon: 'a kê ô-ra é il tchék-áut?' },
+          { id: 'it-h5', pt: 'posso deixar minhas malas aqui?', text: 'posso lasciare i bagagli qui?', phon: 'pô-so la-shá-re i ba-gá-lhi quí?' },
+          { id: 'it-h6', pt: 'preciso de mais uma toalha, por favor', text: 'avrei bisogno di un altro asciugamano', phon: 'a-vrêi bi-zô-nho di un ál-tro a-shu-ga-má-no' },
+          { id: 'it-h7', pt: 'o ar-condicionado não funciona', text: "l'aria condizionata non funziona", phon: 'lá-ria con-di-tzi-o-ná-ta nôn fun-tzi-ô-na' },
+          { id: 'it-h8', pt: 'pode chamar um táxi para mim?', text: 'può chiamare un taxi per me?', phon: 'puô kia-má-re un ták-si per mê?' }
+        ],
+        shopping: [
+          { id: 'it-s1', pt: 'quanto custa isto?', text: 'quanto costa questo?', phon: 'quân-to côs-ta quês-to?' },
+          { id: 'it-s2', pt: 'estou só olhando, obrigado(a)', text: 'sto solo guardando, grazie', phon: 'stô sô-lo guar-dán-do, grá-tzie' },
+          { id: 'it-s3', pt: 'tem em outro tamanho ou cor?', text: "ce l'ha in un'altra taglia o colore?", phon: 'tche lá in u-nál-tra tá-lha o co-lô-re?' },
+          { id: 'it-s4', pt: 'posso experimentar?', text: 'posso provarlo?', phon: 'pô-so pro-vár-lo?' },
+          { id: 'it-s5', pt: 'vocês fazem tax free?', text: 'fate il tax free?', phon: 'fá-te il tax free?' },
+          { id: 'it-s6', pt: 'pode embrulhar para presente?', text: 'può fare un pacchetto regalo?', phon: 'puô fá-re un pa-kê-to re-gá-lo?' },
+          { id: 'it-s7', pt: 'vou levar este aqui', text: 'prendo questo', phon: 'prên-do quês-to' },
+          { id: 'it-s8', pt: 'aceita cartão?', text: 'accettate la carta?', phon: 'a-tche-tá-te la cár-ta?' }
+        ],
+        emergency: [
+          { id: 'it-e1', pt: 'socorro! preciso de ajuda!', text: 'aiuto! ho bisogno di aiuto!', phon: 'a-iú-to! ó bi-zô-nho di a-iú-to!' },
+          { id: 'it-e2', pt: 'chame uma ambulância / a polícia', text: "chiami un'ambulanza / la polizia", phon: 'kiá-mi u-nam-bu-lán-tza / la po-li-tzí-a' },
+          { id: 'it-e3', pt: 'onde fica a farmácia mais próxima?', text: "dov'è la farmacia più vicina?", phon: 'do-vé la far-ma-tchí-a piú vi-tchí-na?' },
+          { id: 'it-e4', pt: 'não estou me sentindo bem', text: 'non mi sento bene', phon: 'nôn mi sên-to bê-ne' },
+          { id: 'it-e5', pt: 'perdi meu passaporte / minha carteira', text: 'ho perso il passaporto / il portafoglio', phon: 'ó pér-so il pa-sa-pór-to / il por-ta-fô-lho' },
+          { id: 'it-e6', pt: 'preciso de um remédio para dor de cabeça', text: 'ho bisogno di qualcosa per il mal di testa', phon: 'ó bi-zô-nho di qual-có-za per il mál di tês-ta' }
+        ],
+        dialogues: [
+          { id: 'it-d1', isDialogue: true, pt: 'no restaurante: mesa livre', qPt: 'olá, tem mesa para cinco?', qText: 'salve, avete un tavolo per cinque?', qPhon: 'sál-ve, a-vê-te un tá-vo-lo per tchín-que?', aPt: 'sim, claro! por aqui, por favor.', aText: 'sì, certo! da questa parte, per favore.', aPhon: 'sí, tchér-to! da quês-ta pár-te, per fa-vô-re.' },
+          { id: 'it-d2', isDialogue: true, pt: 'na imigração: motivo da viagem', qPt: 'qual é o motivo da sua viagem?', qText: 'qual è il motivo del suo viaggio?', qPhon: 'quál é il mo-tí-vo del sú-o vi-á-djo?', aPt: 'estou viajando a turismo por dez dias.', aText: 'sono qui per turismo per dieci giorni.', aPhon: 'sô-no quí per tu-rís-mo per di-ê-tchi jôr-ni.' },
+          { id: 'it-d3', isDialogue: true, pt: 'no hotel: check-in e wi-fi', qPt: 'qual é a senha do wi-fi?', qText: 'qual è la password del wi-fi?', qPhon: 'quál é la pás-uôrd del uái-fái?', aPt: 'está escrita no cartão do quarto.', aText: 'è scritta sulla tessera della camera.', aPhon: 'é scrí-ta sú-la tê-se-ra dê-la cá-me-ra.' },
+          { id: 'it-d4', isDialogue: true, pt: 'na estação: plataforma do trem', qPt: 'de qual plataforma sai o trem?', qText: 'da quale binario parte il treno?', qPhon: 'da quá-le bi-ná-ri-o pár-te il trê-no?', aPt: 'sai da plataforma quatro em cinco minutos.', aText: 'parte dal binario quattro tra cinque minuti.', aPhon: 'pár-te dal bi-ná-ri-o quá-tro tra tchín-que mi-nú-ti.' },
+          { id: 'it-d5', isDialogue: true, pt: 'na loja: pagamento', qPt: 'posso pagar com cartão?', qText: 'posso pagare con la carta?', qPhon: 'pô-so pa-gá-re con la cár-ta?', aPt: 'sim, aproxime o cartão aqui.', aText: 'sì, avvicini la carta qui, per favore.', aPhon: 'sí, a-vi-tchí-ni la cár-ta quí, per fa-vô-re.' },
+          { id: 'it-d6', isDialogue: true, pt: 'no café: pedir café', qPt: 'um café com leite vegetal, por favor.', qText: 'un caffè con latte vegetale, per favore.', qPhon: 'un ca-fé con lá-te ve-je-tá-le, per fa-vô-re.', aPt: 'claro, para beber aqui ou viagem?', aText: 'certo, al banco o da portare via?', aPhon: 'tchér-to, al bán-co o da por-tá-re ví-a?' },
+          { id: 'it-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: "mi scusi, dov'è la metropolitana?", qPhon: 'mi scú-zi, do-vé la me-tro-po-li-tá-na?', aPt: 'siga reto e vire à esquerda.', aText: 'vada sempre dritto e giri a sinistra.', aPhon: 'vá-da sêm-pre drí-to e jí-ri a si-nís-tra.' },
+          { id: 'it-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: 'ha qualcosa per il mal di testa?', qPhon: 'á qual-có-za per il mál di tês-ta?', aPt: 'sim, tome este comprimido com água.', aText: 'sì, prenda questa compressa con acqua.', aPhon: 'sí, prên-da quês-ta com-prê-sa con ác-qua.' },
+          { id: 'it-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: 'due biglietti per oggi, per favore.', qPhon: 'dú-e bi-lhê-ti per ô-dji, per fa-vô-re.', aPt: 'aqui estão os ingressos. boa visita!', aText: 'ecco i biglietti. buona visita!', aPhon: 'é-co i bi-lhê-ti. buô-na vi-zí-ta!' }
+        ]
+      }
+    };
+
+    const DICTIONARY = [
+      { pt: 'água', es: { w: 'agua', p: 'á-gua' }, fr: { w: 'eau', p: 'ô' }, en: { w: 'water', p: 'uó-ter' }, it: { w: 'acqua', p: 'ác-qua' } },
+      { pt: 'banheiro', es: { w: 'baño', p: 'bâ-nho' }, fr: { w: 'toilettes', p: 'tuá-lét' }, en: { w: 'toilet', p: 'tói-let' }, it: { w: 'bagno', p: 'bâ-nho' } },
+      { pt: 'obrigado', es: { w: 'gracias', p: 'grá-ci-as' }, fr: { w: 'merci', p: 'mer-sí' }, en: { w: 'thank you', p: 'thénk iu' }, it: { w: 'grazie', p: 'grá-tzie' } },
+      { pt: 'por favor', es: { w: 'por favor', p: 'por fa-vór' }, fr: { w: "s'il vous plaît", p: 'sil vu plé' }, en: { w: 'please', p: 'plíz' }, it: { w: 'per favore', p: 'per fa-vô-re' } },
+      { pt: 'desculpe', es: { w: 'disculpe', p: 'dis-cúl-pe' }, fr: { w: 'pardon', p: 'par-dôn' }, en: { w: 'sorry', p: 'só-ri' }, it: { w: 'mi scusi', p: 'mi scú-zi' } },
+      { pt: 'olá', es: { w: 'hola', p: 'ô-la' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'hello', p: 're-lôu' }, it: { w: 'ciao', p: 'tcháo' } },
+      { pt: 'tchau', es: { w: 'adiós', p: 'a-di-ôs' }, fr: { w: 'au revoir', p: 'ô rê-vuár' }, en: { w: 'goodbye', p: 'gud-bái' }, it: { w: 'arrivederci', p: 'a-ri-ve-dêr-tchi' } },
+      { pt: 'sim', es: { w: 'sí', p: 'sí' }, fr: { w: 'oui', p: 'uí' }, en: { w: 'yes', p: 'iés' }, it: { w: 'sì', p: 'sí' } },
+      { pt: 'não', es: { w: 'no', p: 'nô' }, fr: { w: 'non', p: 'nôn' }, en: { w: 'no', p: 'nôu' }, it: { w: 'no', p: 'nô' } },
+      { pt: 'ajuda', es: { w: 'ayuda', p: 'a-iú-da' }, fr: { w: 'aide', p: 'éd' }, en: { w: 'help', p: 'rélp' }, it: { w: 'aiuto', p: 'a-iú-to' } },
+      { pt: 'hoje', es: { w: 'hoy', p: 'ôi' }, fr: { w: "aujourd'hui", p: 'ô-jur-duí' }, en: { w: 'today', p: 'tu-dêi' }, it: { w: 'oggi', p: 'ô-dji' } },
+      { pt: 'amanhã', es: { w: 'mañana', p: 'ma-nhá-na' }, fr: { w: 'demain', p: 'dê-mân' }, en: { w: 'tomorrow', p: 'tu-mó-rou' }, it: { w: 'domani', p: 'do-má-ni' } },
+      { pt: 'ontem', es: { w: 'ayer', p: 'a-iêr' }, fr: { w: 'hier', p: 'i-ér' }, en: { w: 'yesterday', p: 'iés-ter-dêi' }, it: { w: 'ieri', p: 'i-ê-ri' } },
+      { pt: 'agora', es: { w: 'ahora', p: 'a-ô-ra' }, fr: { w: 'maintenant', p: 'mân-tê-nân' }, en: { w: 'now', p: 'náu' }, it: { w: 'adesso', p: 'a-dê-so' } },
+      { pt: 'cerveja', es: { w: 'cerveza', p: 'cer-vê-ça' }, fr: { w: 'bière', p: 'bi-ér' }, en: { w: 'beer', p: 'bír' }, it: { w: 'birra', p: 'bí-ra' } },
+      { pt: 'vinho', es: { w: 'vino', p: 'ví-no' }, fr: { w: 'vin', p: 'vân' }, en: { w: 'wine', p: 'uáin' }, it: { w: 'vino', p: 'ví-no' } },
+      { pt: 'refrigerante', es: { w: 'refresco', p: 're-frês-co' }, fr: { w: 'soda', p: 'sô-dá' }, en: { w: 'soft drink', p: 'sóft drínk' }, it: { w: 'bibita', p: 'bí-bi-ta' } },
+      { pt: 'café', es: { w: 'café', p: 'ca-fé' }, fr: { w: 'café', p: 'ca-fé' }, en: { w: 'coffee', p: 'có-fi' }, it: { w: 'caffè', p: 'ca-fé' } },
+      { pt: 'chá', es: { w: 'té', p: 'tê' }, fr: { w: 'thé', p: 'tê' }, en: { w: 'tea', p: 'tí' }, it: { w: 'tè', p: 'tê' } },
+      { pt: 'leite', es: { w: 'leche', p: 'lê-tche' }, fr: { w: 'lait', p: 'lé' }, en: { w: 'milk', p: 'mílk' }, it: { w: 'latte', p: 'lá-te' } },
+      { pt: 'pão', es: { w: 'pan', p: 'pân' }, fr: { w: 'pain', p: 'pân' }, en: { w: 'bread', p: 'bréd' }, it: { w: 'pane', p: 'pá-ne' } },
+      { pt: 'queijo', es: { w: 'queso', p: 'kê-so' }, fr: { w: 'fromage', p: 'fro-máj' }, en: { w: 'cheese', p: 'tchíz' }, it: { w: 'formaggio', p: 'for-má-djo' } },
+      { pt: 'carne', es: { w: 'carne', p: 'cár-ne' }, fr: { w: 'viande', p: 'vi-ând' }, en: { w: 'meat', p: 'mít' }, it: { w: 'carne', p: 'cár-ne' } },
+      { pt: 'frango', es: { w: 'pollo', p: 'pô-lho' }, fr: { w: 'poulet', p: 'pu-lé' }, en: { w: 'chicken', p: 'tchí-ken' }, it: { w: 'pollo', p: 'pô-lo' } },
+      { pt: 'peixe', es: { w: 'pescado', p: 'pes-cá-do' }, fr: { w: 'poisson', p: 'puá-sôn' }, en: { w: 'fish', p: 'físh' }, it: { w: 'pesce', p: 'pê-she' } },
+      { pt: 'ovo', es: { w: 'huevo', p: 'uê-vo' }, fr: { w: 'œuf', p: 'êf' }, en: { w: 'egg', p: 'ég' }, it: { w: 'uovo', p: 'uô-vo' } },
+      { pt: 'salada', es: { w: 'ensalada', p: 'en-sa-lá-da' }, fr: { w: 'salade', p: 'sa-lád' }, en: { w: 'salad', p: 'sé-lâd' }, it: { w: 'insalata', p: 'in-sa-lá-ta' } },
+      { pt: 'fruta', es: { w: 'fruta', p: 'frú-ta' }, fr: { w: 'fruit', p: 'fruí' }, en: { w: 'fruit', p: 'frút' }, it: { w: 'frutta', p: 'frú-ta' } },
+      { pt: 'sobremesa', es: { w: 'postre', p: 'pôs-tre' }, fr: { w: 'dessert', p: 'dê-sér' }, en: { w: 'dessert', p: 'di-zêrt' }, it: { w: 'dolce', p: 'dôl-tche' } },
+      { pt: 'sorvete', es: { w: 'helado', p: 'e-lá-do' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice cream', p: 'áis crím' }, it: { w: 'gelato', p: 'je-lá-to' } },
+      { pt: 'açúcar', es: { w: 'azúcar', p: 'a-zú-car' }, fr: { w: 'sucre', p: 'siú-crê' }, en: { w: 'sugar', p: 'shú-gar' }, it: { w: 'zucchero', p: 'dzú-ke-ro' } },
+      { pt: 'sal', es: { w: 'sal', p: 'sál' }, fr: { w: 'sel', p: 'sél' }, en: { w: 'salt', p: 'sólt' }, it: { w: 'sale', p: 'sá-le' } },
+      { pt: 'suco', es: { w: 'zumo', p: 'zú-mo' }, fr: { w: 'jus', p: 'jiú' }, en: { w: 'juice', p: 'jús' }, it: { w: 'succo', p: 'sú-co' } },
+      { pt: 'gelo', es: { w: 'hielo', p: 'iê-lo' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice', p: 'áis' }, it: { w: 'ghiaccio', p: 'guiá-tcho' } },
+      { pt: 'cardápio', es: { w: 'carta', p: 'cár-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'menu', p: 'mé-niu' }, it: { w: 'menu', p: 'me-nú' } },
+      { pt: 'conta', es: { w: 'cuenta', p: 'cuên-ta' }, fr: { w: 'addition', p: 'a-di-si-ôn' }, en: { w: 'bill', p: 'bíl' }, it: { w: 'conto', p: 'côn-to' } },
+      { pt: 'mesa', es: { w: 'mesa', p: 'mê-sa' }, fr: { w: 'table', p: 'tá-blê' }, en: { w: 'table', p: 'têi-bol' }, it: { w: 'tavolo', p: 'tá-vo-lo' } },
+      { pt: 'vegano', es: { w: 'vegano', p: 've-gá-no' }, fr: { w: 'végane', p: 'vê-gán' }, en: { w: 'vegan', p: 'ví-gân' }, it: { w: 'vegano', p: 've-gá-no' } },
+      { pt: 'alergia', es: { w: 'alergia', p: 'a-lér-hia' }, fr: { w: 'allergie', p: 'a-ler-jí' }, en: { w: 'allergy', p: 'á-ler-ji' }, it: { w: 'allergia', p: 'a-ler-jí-a' } },
+      { pt: 'aeroporto', es: { w: 'aeropuerto', p: 'a-e-ro-puêr-to' }, fr: { w: 'aéroport', p: 'a-ê-ro-pór' }, en: { w: 'airport', p: 'ér-pórt' }, it: { w: 'aeroporto', p: 'a-e-ro-pór-to' } },
+      { pt: 'passaporte', es: { w: 'pasaporte', p: 'pa-sa-pór-te' }, fr: { w: 'passeport', p: 'pas-pór' }, en: { w: 'passport', p: 'pás-pórt' }, it: { w: 'passaporto', p: 'pa-sa-pór-to' } },
+      { pt: 'mala', es: { w: 'maleta', p: 'ma-lê-ta' }, fr: { w: 'valise', p: 'va-líz' }, en: { w: 'suitcase', p: 'sút-kêis' }, it: { w: 'valigia', p: 'va-lí-ja' } },
+      { pt: 'trem', es: { w: 'tren', p: 'trên' }, fr: { w: 'train', p: 'trân' }, en: { w: 'train', p: 'trêin' }, it: { w: 'treno', p: 'trê-no' } },
+      { pt: 'metrô', es: { w: 'metro', p: 'mê-tro' }, fr: { w: 'métro', p: 'mê-trô' }, en: { w: 'underground', p: 'an-der-gráund' }, it: { w: 'metropolitana', p: 'me-tro-po-li-tá-na' } },
+      { pt: 'ônibus', es: { w: 'autobús', p: 'au-to-bús' }, fr: { w: 'bus', p: 'biús' }, en: { w: 'bus', p: 'bâs' }, it: { w: 'autobus', p: 'áu-to-bus' } },
+      { pt: 'bilhete', es: { w: 'billete', p: 'bi-lhê-te' }, fr: { w: 'billet', p: 'bi-iê' }, en: { w: 'ticket', p: 'tí-ket' }, it: { w: 'biglietto', p: 'bi-lhê-to' } },
+      { pt: 'estação', es: { w: 'estación', p: 'es-ta-ci-ôn' }, fr: { w: 'gare', p: 'gár' }, en: { w: 'station', p: 'stêi-shân' }, it: { w: 'stazione', p: 'sta-tzi-ô-ne' } },
+      { pt: 'esquerda', es: { w: 'izquierda', p: 'is-ki-êr-da' }, fr: { w: 'gauche', p: 'gôsh' }, en: { w: 'left', p: 'léft' }, it: { w: 'sinistra', p: 'si-nís-tra' } },
+      { pt: 'direita', es: { w: 'derecha', p: 'de-rê-tcha' }, fr: { w: 'droite', p: 'druát' }, en: { w: 'right', p: 'ráit' }, it: { w: 'destra', p: 'dés-tra' } },
+      { pt: 'rua', es: { w: 'calle', p: 'cá-lhe' }, fr: { w: 'rue', p: 'riú' }, en: { w: 'street', p: 'strít' }, it: { w: 'via', p: 'ví-a' } },
+      { pt: 'praça', es: { w: 'plaza', p: 'plá-za' }, fr: { w: 'place', p: 'plás' }, en: { w: 'square', p: 'squér' }, it: { w: 'piazza', p: 'pi-á-tza' } },
+      { pt: 'perto', es: { w: 'cerca', p: 'cér-ca' }, fr: { w: 'près', p: 'pré' }, en: { w: 'near', p: 'nír' }, it: { w: 'vicino', p: 'vi-tchí-no' } },
+      { pt: 'longe', es: { w: 'lejos', p: 'lê-hos' }, fr: { w: 'loin', p: 'luân' }, en: { w: 'far', p: 'fár' }, it: { w: 'lontano', p: 'lon-tá-no' } },
+      { pt: 'entrada', es: { w: 'entrada', p: 'en-trá-da' }, fr: { w: 'entrée', p: 'an-trê' }, en: { w: 'entrance', p: 'én-trâns' }, it: { w: 'entrata', p: 'en-trá-ta' } },
+      { pt: 'saída', es: { w: 'salida', p: 'sa-lí-da' }, fr: { w: 'sortie', p: 'sor-tí' }, en: { w: 'exit', p: 'ég-zit' }, it: { w: 'uscita', p: 'u-shí-ta' } },
+      { pt: 'quarto', es: { w: 'habitación', p: 'a-bi-ta-ci-ôn' }, fr: { w: 'chambre', p: 'châm-brê' }, en: { w: 'room', p: 'rúm' }, it: { w: 'camera', p: 'cá-me-ra' } },
+      { pt: 'chave', es: { w: 'llave', p: 'lhá-ve' }, fr: { w: 'clé', p: 'clê' }, en: { w: 'key', p: 'kí' }, it: { w: 'chiave', p: 'kiá-ve' } },
+      { pt: 'toalha', es: { w: 'toalla', p: 'to-á-lha' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'towel', p: 'táu-el' }, it: { w: 'asciugamano', p: 'a-shu-ga-má-no' } },
+      { pt: 'cama', es: { w: 'cama', p: 'cá-ma' }, fr: { w: 'lit', p: 'lí' }, en: { w: 'bed', p: 'béd' }, it: { w: 'letto', p: 'lê-to' } },
+      { pt: 'dinheiro', es: { w: 'dinero', p: 'di-nê-ro' }, fr: { w: 'argent', p: 'ar-jân' }, en: { w: 'money', p: 'mâ-ni' }, it: { w: 'soldi', p: 'sôl-di' } },
+      { pt: 'cartão', es: { w: 'tarjeta', p: 'tar-hê-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'card', p: 'cárd' }, it: { w: 'carta', p: 'cár-ta' } },
+      { pt: 'preço', es: { w: 'precio', p: 'prê-cio' }, fr: { w: 'prix', p: 'prí' }, en: { w: 'price', p: 'práis' }, it: { w: 'prezzo', p: 'prê-tzo' } },
+      { pt: 'caro', es: { w: 'caro', p: 'cá-ro' }, fr: { w: 'cher', p: 'chér' }, en: { w: 'expensive', p: 'eks-pén-siv' }, it: { w: 'caro', p: 'cá-ro' } },
+      { pt: 'barato', es: { w: 'barato', p: 'ba-rá-to' }, fr: { w: 'pas cher', p: 'pá chér' }, en: { w: 'cheap', p: 'tchíp' }, it: { w: 'economico', p: 'e-co-nô-mi-co' } },
+      { pt: 'loja', es: { w: 'tienda', p: 'ti-ên-da' }, fr: { w: 'magasin', p: 'ma-ga-zân' }, en: { w: 'shop', p: 'shóp' }, it: { w: 'negozio', p: 'ne-gô-tzio' } },
+      { pt: 'sacola', es: { w: 'bolsa', p: 'bôl-sa' }, fr: { w: 'sac', p: 'sák' }, en: { w: 'bag', p: 'bég' }, it: { w: 'busta', p: 'bús-ta' } },
+      { pt: 'farmácia', es: { w: 'farmacia', p: 'far-má-ci-a' }, fr: { w: 'pharmacie', p: 'far-ma-sí' }, en: { w: 'pharmacy', p: 'fár-ma-si' }, it: { w: 'farmacia', p: 'far-ma-tchí-a' } },
+      { pt: 'hospital', es: { w: 'hospital', p: 'os-pi-tál' }, fr: { w: 'hôpital', p: 'ô-pi-tál' }, en: { w: 'hospital', p: 'rós-pi-tal' }, it: { w: 'ospedale', p: 'os-pe-dá-le' } },
+      { pt: 'médico', es: { w: 'médico', p: 'mê-di-co' }, fr: { w: 'médecin', p: 'mê-dê-sân' }, en: { w: 'doctor', p: 'dóc-tor' }, it: { w: 'medico', p: 'mê-di-co' } },
+      { pt: 'remédio', es: { w: 'medicamento', p: 'me-di-ca-mên-to' }, fr: { w: 'médicament', p: 'mê-di-ca-mân' }, en: { w: 'medicine', p: 'mé-di-sin' }, it: { w: 'medicina', p: 'me-di-tchí-na' } },
+      { pt: 'polícia', es: { w: 'policía', p: 'po-li-cí-a' }, fr: { w: 'police', p: 'po-lís' }, en: { w: 'police', p: 'po-lís' }, it: { w: 'polizia', p: 'po-li-tzí-a' } },
+      { pt: 'aberto', es: { w: 'abierto', p: 'a-bi-êr-to' }, fr: { w: 'ouvert', p: 'u-vér' }, en: { w: 'open', p: 'ôu-pen' }, it: { w: 'aperto', p: 'a-pér-to' } },
+      { pt: 'fechado', es: { w: 'cerrado', p: 'ce-rá-do' }, fr: { w: 'fermé', p: 'fer-mê' }, en: { w: 'closed', p: 'clôuzd' }, it: { w: 'chiuso', p: 'kiú-zo' } },
+      { pt: 'quente', es: { w: 'caliente', p: 'ca-li-ên-te' }, fr: { w: 'chaud', p: 'chô' }, en: { w: 'hot', p: 'rót' }, it: { w: 'caldo', p: 'cál-do' } },
+      { pt: 'frio', es: { w: 'frío', p: 'frí-o' }, fr: { w: 'froid', p: 'fruá' }, en: { w: 'cold', p: 'côuld' }, it: { w: 'freddo', p: 'frê-do' } },
+      { pt: 'museu', es: { w: 'museo', p: 'mu-sê-o' }, fr: { w: 'musée', p: 'miu-zê' }, en: { w: 'museum', p: 'miu-zí-âm' }, it: { w: 'museo', p: 'mu-zê-o' } },
+      { pt: 'bom dia', es: { w: 'buenos días', p: 'buê-nos dí-as' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'good morning', p: 'gud mór-nin' }, it: { w: 'buongiorno', p: 'buon-jôr-no' } },
+      { pt: 'boa tarde', es: { w: 'buenas tardes', p: 'buê-nas tár-des' }, fr: { w: 'bon après-midi', p: 'bôn a-pré mi-dí' }, en: { w: 'good afternoon', p: 'gud af-ter-nún' }, it: { w: 'buon pomeriggio', p: 'buon po-me-rí-djo' } },
+      { pt: 'boa noite', es: { w: 'buenas noches', p: 'buê-nas nô-tches' }, fr: { w: 'bonsoir', p: 'bon-suár' }, en: { w: 'good evening', p: 'gud ív-nin' }, it: { w: 'buonasera', p: 'buo-na-sê-ra' } },
+      { pt: 'amigo', es: { w: 'amigo', p: 'a-mí-go' }, fr: { w: 'ami', p: 'a-mí' }, en: { w: 'friend', p: 'frénd' }, it: { w: 'amico', p: 'a-mí-co' } },
+      { pt: 'família', es: { w: 'familia', p: 'fa-mí-lia' }, fr: { w: 'famille', p: 'fa-mí' }, en: { w: 'family', p: 'fé-mi-li' }, it: { w: 'famiglia', p: 'fa-mí-lha' } },
+      { pt: 'criança', es: { w: 'niño', p: 'ní-nho' }, fr: { w: 'enfant', p: 'an-fân' }, en: { w: 'child', p: 'tcháild' }, it: { w: 'bambino', p: 'bam-bí-no' } },
+      { pt: 'homem', es: { w: 'hombre', p: 'ôm-bre' }, fr: { w: 'homme', p: 'ôm' }, en: { w: 'man', p: 'mén' }, it: { w: 'uomo', p: 'uô-mo' } },
+      { pt: 'mulher', es: { w: 'mujer', p: 'mu-hér' }, fr: { w: 'femme', p: 'fám' }, en: { w: 'woman', p: 'uú-mân' }, it: { w: 'donna', p: 'dô-na' } },
+      { pt: 'nome', es: { w: 'nombre', p: 'nôm-bre' }, fr: { w: 'nom', p: 'nôn' }, en: { w: 'name', p: 'nêim' }, it: { w: 'nome', p: 'nô-me' } },
+      { pt: 'hora', es: { w: 'hora', p: 'ô-ra' }, fr: { w: 'heure', p: 'êr' }, en: { w: 'hour', p: 'áu-er' }, it: { w: 'ora', p: 'ô-ra' } },
+      { pt: 'dia', es: { w: 'día', p: 'dí-a' }, fr: { w: 'jour', p: 'júr' }, en: { w: 'day', p: 'dêi' }, it: { w: 'giorno', p: 'jôr-no' } },
+      { pt: 'noite', es: { w: 'noche', p: 'nô-tche' }, fr: { w: 'nuit', p: 'nuí' }, en: { w: 'night', p: 'náit' }, it: { w: 'notte', p: 'nô-te' } },
+      { pt: 'manhã', es: { w: 'mañana', p: 'ma-nhá-na' }, fr: { w: 'matin', p: 'ma-tân' }, en: { w: 'morning', p: 'mór-nin' }, it: { w: 'mattina', p: 'ma-tí-na' } },
+      { pt: 'tarde', es: { w: 'tarde', p: 'tár-de' }, fr: { w: 'après-midi', p: 'a-pré mi-dí' }, en: { w: 'afternoon', p: 'af-ter-nún' }, it: { w: 'pomeriggio', p: 'po-me-rí-djo' } },
+      { pt: 'semana', es: { w: 'semana', p: 'se-má-na' }, fr: { w: 'semaine', p: 'sê-mén' }, en: { w: 'week', p: 'uík' }, it: { w: 'settimana', p: 'se-ti-má-na' } },
+      { pt: 'comida', es: { w: 'comida', p: 'co-mí-da' }, fr: { w: 'nourriture', p: 'nu-ri-tiúr' }, en: { w: 'food', p: 'fúd' }, it: { w: 'cibo', p: 'tchí-bo' } },
+      { pt: 'restaurante', es: { w: 'restaurante', p: 'res-tau-rán-te' }, fr: { w: 'restaurant', p: 'res-to-rân' }, en: { w: 'restaurant', p: 'rés-to-rant' }, it: { w: 'ristorante', p: 'ris-to-rán-te' } },
+      { pt: 'café da manhã', es: { w: 'desayuno', p: 'de-sa-iú-no' }, fr: { w: 'petit-déjeuner', p: 'pê-tí dê-jê-nê' }, en: { w: 'breakfast', p: 'brék-fast' }, it: { w: 'colazione', p: 'co-la-tzi-ô-ne' } },
+      { pt: 'almoço', es: { w: 'almuerzo', p: 'al-muêr-ço' }, fr: { w: 'déjeuner', p: 'dê-jê-nê' }, en: { w: 'lunch', p: 'lântch' }, it: { w: 'pranzo', p: 'prán-tzo' } },
+      { pt: 'jantar', es: { w: 'cena', p: 'cê-na' }, fr: { w: 'dîner', p: 'di-nê' }, en: { w: 'dinner', p: 'dí-ner' }, it: { w: 'cena', p: 'tchê-na' } },
+      { pt: 'garçom', es: { w: 'camarero', p: 'ca-ma-rê-ro' }, fr: { w: 'serveur', p: 'ser-vêr' }, en: { w: 'waiter', p: 'uêi-ter' }, it: { w: 'cameriere', p: 'ca-me-ri-ê-re' } },
+      { pt: 'prato', es: { w: 'plato', p: 'plá-to' }, fr: { w: 'assiette', p: 'a-si-ét' }, en: { w: 'plate', p: 'plêit' }, it: { w: 'piatto', p: 'pi-á-to' } },
+      { pt: 'copo', es: { w: 'vaso', p: 'vá-so' }, fr: { w: 'verre', p: 'vér' }, en: { w: 'glass', p: 'glés' }, it: { w: 'bicchiere', p: 'bi-kiê-re' } },
+      { pt: 'garfo', es: { w: 'tenedor', p: 'te-ne-dór' }, fr: { w: 'fourchette', p: 'fur-chét' }, en: { w: 'fork', p: 'fórk' }, it: { w: 'forchetta', p: 'for-kê-ta' } },
+      { pt: 'faca', es: { w: 'cuchillo', p: 'cu-tchí-lho' }, fr: { w: 'couteau', p: 'cu-tô' }, en: { w: 'knife', p: 'náif' }, it: { w: 'coltello', p: 'col-tê-lo' } },
+      { pt: 'colher', es: { w: 'cuchara', p: 'cu-tchá-ra' }, fr: { w: 'cuillère', p: 'cui-iér' }, en: { w: 'spoon', p: 'spún' }, it: { w: 'cucchiaio', p: 'cu-kiái-o' } },
+      { pt: 'guardanapo', es: { w: 'servilleta', p: 'ser-vi-lhê-ta' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'napkin', p: 'nép-kin' }, it: { w: 'tovagliolo', p: 'to-va-lhi-ô-lo' } },
+      { pt: 'arroz', es: { w: 'arroz', p: 'a-rôs' }, fr: { w: 'riz', p: 'rí' }, en: { w: 'rice', p: 'ráis' }, it: { w: 'riso', p: 'rí-zo' } },
+      { pt: 'feijão', es: { w: 'frijoles', p: 'fri-hô-les' }, fr: { w: 'haricots', p: 'a-ri-cô' }, en: { w: 'beans', p: 'bíns' }, it: { w: 'fagioli', p: 'fa-jô-li' } },
+      { pt: 'batata', es: { w: 'patata', p: 'pa-tá-ta' }, fr: { w: 'pomme de terre', p: 'pôm dê tér' }, en: { w: 'potato', p: 'po-têi-tou' }, it: { w: 'patata', p: 'pa-tá-ta' } },
+      { pt: 'massa', es: { w: 'pasta', p: 'pás-ta' }, fr: { w: 'pâtes', p: 'pát' }, en: { w: 'pasta', p: 'pás-ta' }, it: { w: 'pasta', p: 'pás-ta' } },
+      { pt: 'sopa', es: { w: 'sopa', p: 'sô-pa' }, fr: { w: 'soupe', p: 'súp' }, en: { w: 'soup', p: 'súp' }, it: { w: 'zuppa', p: 'dzú-pa' } },
+      { pt: 'legumes', es: { w: 'verduras', p: 'ver-dú-ras' }, fr: { w: 'légumes', p: 'lê-giúm' }, en: { w: 'vegetables', p: 'vé-je-ta-bols' }, it: { w: 'verdure', p: 'ver-dú-re' } },
+      { pt: 'azeite', es: { w: 'aceite de oliva', p: 'a-cêi-te de o-lí-va' }, fr: { w: "huile d'olive", p: 'uíl do-lív' }, en: { w: 'olive oil', p: 'ó-liv óil' }, it: { w: 'olio d’oliva', p: 'ô-lio do-lí-va' } },
+      { pt: 'pimenta', es: { w: 'pimienta', p: 'pi-mi-ên-ta' }, fr: { w: 'poivre', p: 'puá-vrê' }, en: { w: 'pepper', p: 'pé-per' }, it: { w: 'pepe', p: 'pê-pe' } },
+      { pt: 'doce', es: { w: 'dulce', p: 'dúl-ce' }, fr: { w: 'sucré', p: 'siu-crê' }, en: { w: 'sweet', p: 'suít' }, it: { w: 'dolce', p: 'dôl-tche' } },
+      { pt: 'salgado', es: { w: 'salado', p: 'sa-lá-do' }, fr: { w: 'salé', p: 'sa-lê' }, en: { w: 'salty', p: 'sól-ti' }, it: { w: 'salato', p: 'sa-lá-to' } },
+      { pt: 'avião', es: { w: 'avión', p: 'a-vi-ôn' }, fr: { w: 'avion', p: 'a-vi-ôn' }, en: { w: 'airplane', p: 'ér-plêin' }, it: { w: 'aereo', p: 'a-ê-reo' } },
+      { pt: 'voo', es: { w: 'vuelo', p: 'vuê-lo' }, fr: { w: 'vol', p: 'vól' }, en: { w: 'flight', p: 'fláit' }, it: { w: 'volo', p: 'vô-lo' } },
+      { pt: 'bagagem', es: { w: 'equipaje', p: 'e-ki-pá-he' }, fr: { w: 'bagages', p: 'ba-gáj' }, en: { w: 'luggage', p: 'lâ-gej' }, it: { w: 'bagagli', p: 'ba-gá-lhi' } },
+      { pt: 'táxi', es: { w: 'taxi', p: 'ták-si' }, fr: { w: 'taxi', p: 'ták-si' }, en: { w: 'taxi', p: 'ték-si' }, it: { w: 'taxi', p: 'ták-si' } },
+      { pt: 'carro', es: { w: 'coche', p: 'cô-tche' }, fr: { w: 'voiture', p: 'vuá-tiúr' }, en: { w: 'car', p: 'cár' }, it: { w: 'macchina', p: 'má-ki-na' } },
+      { pt: 'bicicleta', es: { w: 'bicicleta', p: 'bi-ci-clê-ta' }, fr: { w: 'vélo', p: 'vê-lô' }, en: { w: 'bicycle', p: 'bái-ci-col' }, it: { w: 'bicicletta', p: 'bi-tchi-clê-ta' } },
+      { pt: 'mapa', es: { w: 'mapa', p: 'má-pa' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'map', p: 'mép' }, it: { w: 'mappa', p: 'má-pa' } },
+      { pt: 'centro', es: { w: 'centro', p: 'cên-tro' }, fr: { w: 'centre-ville', p: 'sân-trê víl' }, en: { w: 'city centre', p: 'cí-ti cén-ter' }, it: { w: 'centro', p: 'tchên-tro' } },
+      { pt: 'ponte', es: { w: 'puente', p: 'puên-te' }, fr: { w: 'pont', p: 'pôn' }, en: { w: 'bridge', p: 'bríj' }, it: { w: 'ponte', p: 'pôn-te' } },
+      { pt: 'igreja', es: { w: 'iglesia', p: 'i-glê-sia' }, fr: { w: 'église', p: 'ê-glíz' }, en: { w: 'church', p: 'tchârtch' }, it: { w: 'chiesa', p: 'kiê-za' } },
+      { pt: 'praia', es: { w: 'playa', p: 'plá-ia' }, fr: { w: 'plage', p: 'pláj' }, en: { w: 'beach', p: 'bítch' }, it: { w: 'spiaggia', p: 'spi-á-dja' } },
+      { pt: 'parque', es: { w: 'parque', p: 'pár-ke' }, fr: { w: 'parc', p: 'párk' }, en: { w: 'park', p: 'párk' }, it: { w: 'parco', p: 'pár-co' } },
+      { pt: 'hotel', es: { w: 'hotel', p: 'o-tél' }, fr: { w: 'hôtel', p: 'ô-tél' }, en: { w: 'hotel', p: 'rôu-tél' }, it: { w: 'hotel', p: 'o-tél' } },
+      { pt: 'reserva', es: { w: 'reserva', p: 're-sér-va' }, fr: { w: 'réservation', p: 'rê-zer-va-si-ôn' }, en: { w: 'reservation', p: 're-zer-vêi-shân' }, it: { w: 'prenotazione', p: 'pre-no-ta-tzi-ô-ne' } },
+      { pt: 'chuveiro', es: { w: 'ducha', p: 'dú-tcha' }, fr: { w: 'douche', p: 'dúsh' }, en: { w: 'shower', p: 'sháu-er' }, it: { w: 'doccia', p: 'dô-tcha' } },
+      { pt: 'travesseiro', es: { w: 'almohada', p: 'al-mo-á-da' }, fr: { w: 'oreiller', p: 'o-rê-iê' }, en: { w: 'pillow', p: 'pí-lou' }, it: { w: 'cuscino', p: 'cu-shí-no' } },
+      { pt: 'elevador', es: { w: 'ascensor', p: 'as-cen-sór' }, fr: { w: 'ascenseur', p: 'a-san-sêr' }, en: { w: 'lift', p: 'líft' }, it: { w: 'ascensore', p: 'a-shen-sô-re' } },
+      { pt: 'escada', es: { w: 'escalera', p: 'es-ca-lê-ra' }, fr: { w: 'escalier', p: 'es-ca-li-ê' }, en: { w: 'stairs', p: 'stérs' }, it: { w: 'scale', p: 'scá-le' } },
+      { pt: 'porta', es: { w: 'puerta', p: 'puêr-ta' }, fr: { w: 'porte', p: 'pórt' }, en: { w: 'door', p: 'dór' }, it: { w: 'porta', p: 'pór-ta' } },
+      { pt: 'janela', es: { w: 'ventana', p: 'ven-tá-na' }, fr: { w: 'fenêtre', p: 'fê-nê-trê' }, en: { w: 'window', p: 'uín-dou' }, it: { w: 'finestra', p: 'fi-nês-tra' } },
+      { pt: 'roupa', es: { w: 'ropa', p: 'rô-pa' }, fr: { w: 'vêtements', p: 'vêt-mân' }, en: { w: 'clothes', p: 'clôudhs' }, it: { w: 'vestiti', p: 'ves-tí-ti' } },
+      { pt: 'sapato', es: { w: 'zapato', p: 'za-pá-to' }, fr: { w: 'chaussure', p: 'shô-siúr' }, en: { w: 'shoe', p: 'shú' }, it: { w: 'scarpa', p: 'scár-pa' } },
+      { pt: 'casaco', es: { w: 'abrigo', p: 'a-brí-go' }, fr: { w: 'manteau', p: 'man-tô' }, en: { w: 'coat', p: 'côut' }, it: { w: 'cappotto', p: 'ca-pô-to' } },
+      { pt: 'camiseta', es: { w: 'camiseta', p: 'ca-mi-sê-ta' }, fr: { w: 't-shirt', p: 'ti-chârt' }, en: { w: 't-shirt', p: 'tí-shârt' }, it: { w: 'maglietta', p: 'ma-lhi-ê-ta' } },
+      { pt: 'tamanho', es: { w: 'talla', p: 'tá-lha' }, fr: { w: 'taille', p: 'tái' }, en: { w: 'size', p: 'sáiz' }, it: { w: 'taglia', p: 'tá-lha' } },
+      { pt: 'cor', es: { w: 'color', p: 'co-lór' }, fr: { w: 'couleur', p: 'cu-lêr' }, en: { w: 'colour', p: 'câ-ler' }, it: { w: 'colore', p: 'co-lô-re' } },
+      { pt: 'presente', es: { w: 'regalo', p: 're-gá-lo' }, fr: { w: 'cadeau', p: 'ca-dô' }, en: { w: 'gift', p: 'guíft' }, it: { w: 'regalo', p: 're-gá-lo' } },
+      { pt: 'desconto', es: { w: 'descuento', p: 'des-cuên-to' }, fr: { w: 'réduction', p: 'rê-diuk-si-ôn' }, en: { w: 'discount', p: 'dís-caunt' }, it: { w: 'sconto', p: 'scôn-to' } },
+      { pt: 'troco', es: { w: 'cambio', p: 'câm-bio' }, fr: { w: 'monnaie', p: 'mo-né' }, en: { w: 'change', p: 'tchêinj' }, it: { w: 'resto', p: 'rés-to' } },
+      { pt: 'recibo', es: { w: 'recibo', p: 're-cí-bo' }, fr: { w: 'reçu', p: 'rê-siú' }, en: { w: 'receipt', p: 'ri-sít' }, it: { w: 'scontrino', p: 'scon-trí-no' } },
+      { pt: 'dor', es: { w: 'dolor', p: 'do-lór' }, fr: { w: 'douleur', p: 'du-lêr' }, en: { w: 'pain', p: 'pêin' }, it: { w: 'dolore', p: 'do-lô-re' } },
+      { pt: 'cabeça', es: { w: 'cabeza', p: 'ca-bê-ça' }, fr: { w: 'tête', p: 'tét' }, en: { w: 'head', p: 'réd' }, it: { w: 'testa', p: 'tês-ta' } },
+      { pt: 'febre', es: { w: 'fiebre', p: 'fi-ê-bre' }, fr: { w: 'fièvre', p: 'fi-é-vrê' }, en: { w: 'fever', p: 'fí-ver' }, it: { w: 'febbre', p: 'fê-bre' } },
+      { pt: 'ambulância', es: { w: 'ambulancia', p: 'am-bu-lân-cia' }, fr: { w: 'ambulance', p: 'am-biu-lân-sê' }, en: { w: 'ambulance', p: 'ém-biu-lâns' }, it: { w: 'ambulanza', p: 'am-bu-lán-tza' } },
+      { pt: 'celular', es: { w: 'móvil', p: 'mô-vil' }, fr: { w: 'téléphone', p: 'tê-lê-fôn' }, en: { w: 'phone', p: 'fôun' }, it: { w: 'cellulare', p: 'tche-lu-lá-re' } },
+      { pt: 'carregador', es: { w: 'cargador', p: 'car-ga-dór' }, fr: { w: 'chargeur', p: 'char-jêr' }, en: { w: 'charger', p: 'tchár-jer' }, it: { w: 'caricatore', p: 'ca-ri-ca-tô-re' } },
+      { pt: 'bateria', es: { w: 'batería', p: 'ba-te-rí-a' }, fr: { w: 'batterie', p: 'ba-te-rí' }, en: { w: 'battery', p: 'bé-te-ri' }, it: { w: 'batteria', p: 'ba-te-rí-a' } },
+      { pt: 'sol', es: { w: 'sol', p: 'sól' }, fr: { w: 'soleil', p: 'so-lêi' }, en: { w: 'sun', p: 'sân' }, it: { w: 'sole', p: 'sô-le' } },
+      { pt: 'chuva', es: { w: 'lluvia', p: 'lhú-via' }, fr: { w: 'pluie', p: 'pluí' }, en: { w: 'rain', p: 'rêin' }, it: { w: 'pioggia', p: 'pi-ô-dja' } },
+      { pt: 'um', es: { w: 'uno', p: 'ú-no' }, fr: { w: 'un', p: 'an' }, en: { w: 'one', p: 'uân' }, it: { w: 'uno', p: 'ú-no' } },
+      { pt: 'dois', es: { w: 'dos', p: 'dôs' }, fr: { w: 'deux', p: 'dê' }, en: { w: 'two', p: 'tú' }, it: { w: 'due', p: 'dú-e' } },
+      { pt: 'três', es: { w: 'tres', p: 'três' }, fr: { w: 'trois', p: 'truá' }, en: { w: 'three', p: 'thrí' }, it: { w: 'tre', p: 'trê' } },
+      { pt: 'quatro', es: { w: 'cuatro', p: 'cuá-tro' }, fr: { w: 'quatre', p: 'cá-trê' }, en: { w: 'four', p: 'fór' }, it: { w: 'quattro', p: 'quá-tro' } },
+      { pt: 'cinco', es: { w: 'cinco', p: 'cín-co' }, fr: { w: 'cinq', p: 'cânk' }, en: { w: 'five', p: 'fáiv' }, it: { w: 'cinque', p: 'tchín-que' } },
+      { pt: 'dez', es: { w: 'diez', p: 'di-ês' }, fr: { w: 'dix', p: 'dís' }, en: { w: 'ten', p: 'tén' }, it: { w: 'dieci', p: 'di-ê-tchi' } },
+      { pt: 'cem', es: { w: 'cien', p: 'ci-ên' }, fr: { w: 'cent', p: 'sân' }, en: { w: 'hundred', p: 'rân-dred' }, it: { w: 'cento', p: 'tchên-to' } }
+    ];
+
+    const STORAGE_KEY = 'eurotrip_favs_v1';
+    let state = {
+      screen: 'home', // 'home' | 'app' | 'dictionary'
+      view: 'language', // 'language' | 'favorites'
+      activeLang: 'es',
+      activeCat: 'basics',
+      favFilterLang: 'all',
+      searchOpen: false,
+      searchQuery: '',
+      dictQuery: '',
+      speakingId: null,
+      speakingSlow: false,
+      favorites: loadFavorites()
+    };
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.favorites));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2000);
+    }
+
+    function speakPhrase(phraseId, text, speechLang, slow) {
+      if (!('speechSynthesis' in window)) {
+        showToast('seu navegador não suporta áudio de pronúncia.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = speechLang;
+      utterance.rate = slow ? 0.68 : 0.96;
+
+      const voices = window.speechSynthesis.getVoices();
+      const langPrefix = speechLang.split('-')[0];
+      const exactVoice = voices.find(v => v.lang.toLowerCase() === speechLang.toLowerCase());
+      const prefixVoice = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix));
+      if (exactVoice) utterance.voice = exactVoice;
+      else if (prefixVoice) utterance.voice = prefixVoice;
+
+      state.speakingId = phraseId;
+      state.speakingSlow = Boolean(slow);
+      (function generateAppIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#F3ECE1';
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.beginPath();
+        ctx.arc(90, 90, 74, 0, Math.PI * 2);
+        ctx.fillStyle = '#C66B4F';
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#EFE7DA';
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(42, 42);
+        ctx.scale(4, 4);
+        const path = new Path2D('M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z');
+        ctx.fillStyle = '#FFFDF8';
+        ctx.fill(path);
+        ctx.restore();
+        const url = c.toDataURL('image/png');
+        const appleLink = document.getElementById('apple-touch-icon');
+        if (appleLink) appleLink.href = url;
+      } catch (e) {}
+    })();
+
+    renderAll();
+
+      utterance.onend = () => {
+        if (state.speakingId === phraseId) {
+          state.speakingId = null;
+          state.speakingSlow = false;
+          renderAll();
+        }
+      };
+      utterance.onerror = () => {
+        state.speakingId = null;
+        state.speakingSlow = false;
+        renderAll();
+        showToast('não foi possível reproduzir o áudio neste dispositivo.');
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    function toggleFavorite(phraseId, btnEl) {
+      const idx = state.favorites.indexOf(phraseId);
+      if (idx === -1) {
+        state.favorites.push(phraseId);
+        showToast('❤️ adicionada aos favoritos!');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('removida dos favoritos');
+      }
+      saveFavorites();
+      if (btnEl) {
+        btnEl.classList.remove('heart-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('heart-pop');
+      }
+      renderAll();
+    }
+
+    function getLangObj(langId) {
+      return LANGUAGES.find(l => l.id === langId) || LANGUAGES[0];
+    }
+
+    function getCatObj(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+    }
+
+    function createPhraseCard(phrase, langObj, catObj, showBadges) {
+      const isFav = state.favorites.includes(phrase.id);
+
+      if (phrase.isDialogue) {
+        const card = document.createElement('article');
+        card.className = `bg-[#FFFDF8] rounded-2xl p-3.5 transition-all border border-[#EAE0D0] ${catObj.cardBorder} flex flex-col gap-2.5`;
+        let badgesHtml = '';
+        if (showBadges) {
+          badgesHtml = `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#EAE0D0] text-[#312822]">
+                ${langObj.flag} ${langObj.name}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3ECE1] text-[#6F6257]">
+                ${catObj.icon} ${catObj.name}
+              </span>
+            </div>
+          `;
+        }
+        const qId = `${phrase.id}-q`;
+        const aId = `${phrase.id}-a`;
+        const qNorm = state.speakingId === qId && !state.speakingSlow;
+        const qSlow = state.speakingId === qId && state.speakingSlow;
+        const aNorm = state.speakingId === aId && !state.speakingSlow;
+        const aSlow = state.speakingId === aId && state.speakingSlow;
+        const safeQ = phrase.qText.replace(/"/g, '&quot;');
+        const safeA = phrase.aText.replace(/"/g, '&quot;');
+
+        card.innerHTML = `
+          ${badgesHtml}
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#6F6257]">${phrase.pt}</span>
+            <button type="button" data-fav-id="${phrase.id}"
+              class="fav-btn w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer active:scale-90 ${isFav ? 'bg-[#F8E7E1] text-[#C66B4F]' : 'bg-[#F3ECE1] hover:bg-[#F8E7E1] text-[#9E8F81] hover:text-[#C66B4F]'}"
+              aria-label="${isFav ? 'remover dos favoritos' : 'adicionar aos favoritos'}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="bg-[#F3ECE1] rounded-xl p-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[11px] font-bold text-[#687A5B]">pergunta • ${phrase.qPt}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-speak-id="${qId}" data-speak-text="${safeQ}" data-speak-lang="${langObj.speechLang}" data-speak-slow="false"
+                  class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${qNorm ? 'bg-[#C66B4F] text-[#FFFDF8] speaking-active' : 'bg-[#FFFDF8] hover:bg-[#EAE0D0] text-[#312822]'}" aria-label="ouvir pergunta">
+                  <span>${qNorm ? '🔊' : '🔈'}</span>
+                </button>
+                <button type="button" data-speak-id="${qId}" data-speak-text="${safeQ}" data-speak-lang="${langObj.speechLang}" data-speak-slow="true"
+                  class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${qSlow ? 'bg-[#C98F3B] text-[#FFFDF8] speaking-active' : 'bg-[#F5EBD9] hover:bg-[#EBDCBF] text-[#5D4933]'}" aria-label="ouvir pergunta devagar">
+                  <span>🐢</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm font-extrabold text-[#312822] mt-1">${phrase.qText}</p>
+            <p class="text-[11px] text-[#8A7B6D] italic mt-0.5">🗣️ ${phrase.qPhon}</p>
+          </div>
+
+          <div class="bg-[#EAE0D0]/65 rounded-xl p-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[11px] font-bold text-[#9E4234]">resposta • ${phrase.aPt}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-speak-id="${aId}" data-speak-text="${safeA}" data-speak-lang="${langObj.speechLang}" data-speak-slow="false"
+                  class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${aNorm ? 'bg-[#C66B4F] text-[#FFFDF8] speaking-active' : 'bg-[#FFFDF8] hover:bg-[#EAE0D0] text-[#312822]'}" aria-label="ouvir resposta">
+                  <span>${aNorm ? '🔊' : '🔈'}</span>
+                </button>
+                <button type="button" data-speak-id="${aId}" data-speak-text="${safeA}" data-speak-lang="${langObj.speechLang}" data-speak-slow="true"
+                  class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${aSlow ? 'bg-[#C98F3B] text-[#FFFDF8] speaking-active' : 'bg-[#F5EBD9] hover:bg-[#EBDCBF] text-[#5D4933]'}" aria-label="ouvir resposta devagar">
+                  <span>🐢</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm font-extrabold text-[#312822] mt-1">${phrase.aText}</p>
+            <p class="text-[11px] text-[#8A7B6D] italic mt-0.5">🗣️ ${phrase.aPhon}</p>
+          </div>
+        `;
+        return card;
+      }
+
+      const isSpeakingNormal = state.speakingId === phrase.id && !state.speakingSlow;
+      const isSpeakingSlow = state.speakingId === phrase.id && state.speakingSlow;
+
+      const card = document.createElement('article');
+      card.className = `bg-[#FFFDF8] rounded-2xl p-3.5 transition-all border border-[#EAE0D0] ${catObj.cardBorder} flex flex-col justify-between gap-2`;
+
+      let badgesHtml = '';
+      if (showBadges) {
+        badgesHtml = `
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#EAE0D0] text-[#312822]">
+              ${langObj.flag} ${langObj.name}
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3ECE1] text-[#6F6257]">
+              ${catObj.icon} ${catObj.name}
+            </span>
+          </div>
+        `;
+      }
+
+      const safeText = phrase.text.replace(/"/g, '&quot;');
+
+      card.innerHTML = `
+        <div>
+          ${badgesHtml}
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs font-semibold text-[#7A6B5E] leading-snug">${phrase.pt}</p>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-speak-id="${phrase.id}" data-speak-text="${safeText}" data-speak-lang="${langObj.speechLang}" data-speak-slow="false"
+                class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${isSpeakingNormal ? 'bg-[#C66B4F] text-[#FFFDF8] speaking-active' : 'bg-[#EFE7DA] hover:bg-[#E4D7C3] text-[#312822]'}"
+                aria-label="ouvir áudio" title="ouvir áudio">
+                <span>${isSpeakingNormal ? '🔊' : '🔈'}</span>
+              </button>
+              <button type="button" data-speak-id="${phrase.id}" data-speak-text="${safeText}" data-speak-lang="${langObj.speechLang}" data-speak-slow="true"
+                class="speak-btn game-btn w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer ${isSpeakingSlow ? 'bg-[#C98F3B] text-[#FFFDF8] speaking-active' : 'bg-[#F5EBD9] hover:bg-[#EBDCBF] text-[#5D4933]'}"
+                aria-label="ouvir devagar" title="ouvir devagar">
+                <span>🐢</span>
+              </button>
+              <button type="button" data-fav-id="${phrase.id}"
+                class="fav-btn w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer active:scale-90 ${isFav ? 'bg-[#F8E7E1] text-[#C66B4F]' : 'bg-[#F3ECE1] hover:bg-[#F8E7E1] text-[#9E8F81] hover:text-[#C66B4F]'}"
+                aria-label="${isFav ? 'remover dos favoritos' : 'adicionar aos favoritos'}"
+                title="${isFav ? 'remover dos favoritos' : 'favoritar frase'}">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p class="text-[15px] sm:text-base font-extrabold text-[#312822] mt-1 leading-snug">${phrase.text}</p>
+          <p class="text-[11px] text-[#8A7B6D] font-medium mt-1 italic">🗣️ ${phrase.phon}</p>
+        </div>
+      `;
+
+      return card;
+    }
+
+    function renderHomeLanguageButtons() {
+      const container = document.getElementById('home-language-buttons');
+      container.innerHTML = '';
+      LANGUAGES.forEach(lang => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-btn w-44 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-semibold bg-[#F3ECE1] hover:bg-[#EAE0D0] text-[#312822] border-2 border-[#687A5B] cursor-pointer';
+        btn.innerHTML = `<span class="text-xl">${lang.flag}</span><span class="font-display tracking-wide">${lang.name}</span>`;
+        btn.addEventListener('click', () => {
+          state.screen = 'app';
+          state.view = 'language';
+          state.activeLang = lang.id;
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderHeaderLanguageButtons() {
+      const container = document.getElementById('language-buttons');
+      container.innerHTML = '';
+      LANGUAGES.forEach(lang => {
+        const isActive = state.view === 'language' && state.activeLang === lang.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', lang.name);
+        btn.setAttribute('title', lang.name);
+        btn.className = isActive
+          ? 'game-btn flex items-center justify-center py-2 rounded-2xl text-2xl bg-[#F3ECE1] border-2 border-[#687A5B] cursor-pointer'
+          : 'game-btn flex items-center justify-center py-2 rounded-2xl text-2xl bg-[#F3ECE1] border-2 border-transparent hover:bg-[#EAE0D0] cursor-pointer';
+        btn.textContent = lang.flag;
+        btn.addEventListener('click', () => {
+          state.view = 'language';
+          state.activeLang = lang.id;
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-buttons');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const isActive = state.activeCat === cat.id && !state.searchQuery.trim();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `game-btn h-10 sm:h-11 rounded-xl text-lg sm:text-xl flex items-center justify-center cursor-pointer ${isActive ? cat.active : cat.idle}`;
+        btn.setAttribute('aria-label', cat.name);
+        btn.setAttribute('title', cat.name);
+        btn.textContent = cat.icon;
+        btn.addEventListener('click', () => {
+          state.activeCat = cat.id;
+          state.searchQuery = '';
+          state.searchOpen = false;
+          document.getElementById('search-input').value = '';
+          renderAll();
+        });
+        container.appendChild(btn);
+      });
+
+      const banner = document.getElementById('active-category-banner');
+      const langObj = getLangObj(state.activeLang);
+      const q = state.searchQuery.trim();
+      if (q) {
+        banner.innerHTML = `
+          <div class="flex items-center justify-start gap-2 text-left">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-[#312822]">resultados em ${langObj.name}</span>
+          </div>
+          <span class="text-xs font-semibold text-[#7A6B5E]">"${q}"</span>
+        `;
+      } else {
+        const catObj = getCatObj(state.activeCat);
+        const count = (PHRASES[state.activeLang][state.activeCat] || []).length;
+        banner.innerHTML = `
+          <div class="flex items-center justify-start gap-2 text-left">
+            <span class="text-sm sm:text-base font-bold tracking-tight text-[#312822]">${catObj.name}</span>
+          </div>
+          <span class="text-xs font-bold text-[#6F6257] bg-[#FFFDF8] px-2.5 py-0.5 rounded-full">${count} frases</span>
+        `;
+      }
+    }
+
+    function renderPhrases() {
+      const container = document.getElementById('phrases-container');
+      container.innerHTML = '';
+      const langObj = getLangObj(state.activeLang);
+      const q = state.searchQuery.trim().toLowerCase();
+
+      let items = [];
+      if (q) {
+        CATEGORIES.forEach(cat => {
+          const list = PHRASES[state.activeLang][cat.id] || [];
+          list.forEach(p => {
+            const hay = p.isDialogue ? `${p.pt} ${p.qPt} ${p.qText} ${p.aPt} ${p.aText}` : `${p.pt} ${p.text} ${p.phon}`;
+            if (hay.toLowerCase().includes(q)) {
+              items.push({ phrase: p, cat });
+            }
+          });
+        });
+      } else {
+        const catObj = getCatObj(state.activeCat);
+        const list = PHRASES[state.activeLang][state.activeCat] || [];
+        items = list.map(p => ({ phrase: p, cat: catObj }));
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-[#FFFDF8] rounded-2xl p-6 text-center">
+            <div class="text-3xl mb-1.5">🔍</div>
+            <p class="font-bold text-sm text-[#312822]">nenhuma frase encontrada para "${state.searchQuery}"</p>
+            <p class="text-xs text-[#7A6B5E] mt-1">tente outra palavra ou toque em uma categoria acima.</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(({ phrase, cat }) => {
+        container.appendChild(createPhraseCard(phrase, langObj, cat, Boolean(q)));
+      });
+    }
+
+    function renderFavorites() {
+      const filterContainer = document.getElementById('fav-lang-filters');
+      filterContainer.innerHTML = '';
+
+      const filters = [{ id: 'all', label: '🌍 todos' }, ...LANGUAGES.map(l => ({ id: l.id, label: `${l.flag} ${l.name}` }))];
+      filters.forEach(f => {
+        const active = state.favFilterLang === f.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `game-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer ${active ? 'bg-[#C66B4F] text-[#FFFDF8]' : 'bg-[#F3ECE1] hover:bg-[#EAE0D0] text-[#4E4237]'}`;
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          state.favFilterLang = f.id;
+          renderFavorites();
+        });
+        filterContainer.appendChild(btn);
+      });
+
+      const container = document.getElementById('favorites-container');
+      container.innerHTML = '';
+
+      const favItems = [];
+      LANGUAGES.forEach(lang => {
+        if (state.favFilterLang !== 'all' && state.favFilterLang !== lang.id) return;
+        CATEGORIES.forEach(cat => {
+          (PHRASES[lang.id][cat.id] || []).forEach(p => {
+            if (state.favorites.includes(p.id)) {
+              favItems.push({ phrase: p, lang, cat });
+            }
+          });
+        });
+      });
+
+      if (favItems.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-[#FFFDF8] rounded-2xl p-8 text-center">
+            <div class="text-3xl mb-2">🤍</div>
+            <h3 class="text-base font-bold text-[#312822]">nenhum favorito por aqui ainda</h3>
+            <p class="text-xs text-[#7A6B5E] mt-1 max-w-sm mx-auto">
+              toque no coraçãozinho de qualquer frase para salvá-la aqui.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      favItems.forEach(({ phrase, lang, cat }) => {
+        container.appendChild(createPhraseCard(phrase, lang, cat, true));
+      });
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function renderDictionary() {
+      const suggestionsEl = document.getElementById('dict-suggestions');
+      suggestionsEl.innerHTML = '';
+      const quickWords = ['água', 'banheiro', 'cerveja', 'vinho', 'vegano', 'conta', 'aeroporto', 'farmácia'];
+      quickWords.forEach(w => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-btn px-3 py-1 rounded-full text-xs font-semibold bg-[#EAE0D0] hover:bg-[#DFD2BD] text-[#312822] cursor-pointer';
+        btn.textContent = w;
+        btn.addEventListener('click', () => {
+          state.dictQuery = w;
+          document.getElementById('dict-input').value = w;
+          document.getElementById('dict-clear-btn').classList.remove('hidden');
+          renderDictionary();
+        });
+        suggestionsEl.appendChild(btn);
+      });
+
+      const resultsEl = document.getElementById('dict-results');
+      resultsEl.innerHTML = '';
+      const q = normalizeText(state.dictQuery.trim());
+
+      if (!q) {
+        resultsEl.innerHTML = `
+          <div class="bg-[#FFFDF8] rounded-2xl p-6 text-center border border-[#EAE0D0]">
+            <div class="text-3xl mb-2">📖</div>
+            <p class="text-sm font-semibold text-[#312822]">digite uma palavra acima para ver nos 4 idiomas</p>
+            <p class="text-xs text-[#7A6B5E] mt-1">ou toque em uma das sugestões rápidas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const matches = DICTIONARY.filter(item => {
+        if (normalizeText(item.pt).includes(q)) return true;
+        return LANGUAGES.some(l => normalizeText(item[l.id].w).includes(q));
+      });
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="bg-[#FFFDF8] rounded-2xl p-6 text-center border border-[#EAE0D0]">
+            <div class="text-3xl mb-1.5">🔍</div>
+            <p class="text-sm font-bold text-[#312822]">nenhuma palavra encontrada para "${state.dictQuery}"</p>
+            <p class="text-xs text-[#7A6B5E] mt-1">tente palavras comuns de viagem como água, vinho, trem, hotel ou farmácia.</p>
+          </div>
+        `;
+        return;
+      }
+
+      matches.slice(0, 8).forEach((entry, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bg-[#FFFDF8] rounded-2xl p-4 border border-[#EAE0D0]';
+        let langCards = '';
+        LANGUAGES.forEach(lang => {
+          const t = entry[lang.id];
+          const speakId = `dict-${idx}-${lang.id}`;
+          const isSpeaking = state.speakingId === speakId;
+          const safeWord = t.w.replace(/"/g, '&quot;');
+          langCards += `
+            <div class="flex items-center justify-between gap-2 bg-[#F3ECE1] rounded-xl px-3 py-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base">${lang.flag}</span>
+                  <span class="text-sm font-extrabold text-[#312822] truncate">${t.w}</span>
+                </div>
+                <p class="text-[11px] text-[#7A6B5E] italic mt-0.5">🗣️ ${t.p}</p>
+              </div>
+              <button type="button" data-speak-id="${speakId}" data-speak-text="${safeWord}" data-speak-lang="${lang.speechLang}" data-speak-slow="true"
+                class="speak-btn game-btn w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 cursor-pointer ${isSpeaking ? 'bg-[#C98F3B] text-[#FFFDF8] speaking-active' : 'bg-[#FFFDF8] hover:bg-[#EAE0D0] text-[#5D4933] border border-[#DFC9A4]'}"
+                aria-label="ouvir devagar" title="ouvir devagar">
+                <span>${isSpeaking ? '🔊' : '🐢'}</span>
+              </button>
+            </div>
+          `;
+        });
+
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-sm font-bold text-[#8A6D5D]">${entry.pt}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${langCards}
+          </div>
+        `;
+        resultsEl.appendChild(wrapper);
+      });
+    }
+
+    function renderAll() {
+      document.getElementById('home-view').classList.toggle('hidden', state.screen !== 'home');
+      document.getElementById('app-view').classList.toggle('hidden', state.screen !== 'app');
+      document.getElementById('dictionary-view').classList.toggle('hidden', state.screen !== 'dictionary');
+
+      if (state.screen === 'home') {
+        renderHomeLanguageButtons();
+        return;
+      }
+
+      if (state.screen === 'dictionary') {
+        renderDictionary();
+        return;
+      }
+
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yy = String(now.getFullYear()).slice(-2);
+      const langObj = getLangObj(state.activeLang);
+      const weekday = langObj.weekdays[now.getDay()];
+      const dateEl = document.getElementById('today-date');
+      if (dateEl) dateEl.innerHTML = `<div class="font-bold">${langObj.todayWord} • ${dd}/${mm}/${yy}</div><div class="text-xs sm:text-sm opacity-85">${weekday}</div>`;
+
+      const favTabBtn = document.getElementById('tab-favorites-btn');
+      const searchBox = document.getElementById('header-search-box');
+      const toggleSearchBtn = document.getElementById('toggle-search-btn');
+
+      const langLabelEl = document.getElementById('active-lang-label');
+      if (state.view === 'favorites') {
+        favTabBtn.classList.add('bg-[#F8E7E1]', 'ring-2', 'ring-[#C66B4F]/40');
+        favTabBtn.classList.remove('bg-[#F3ECE1]');
+        document.getElementById('language-view').classList.add('hidden');
+        document.getElementById('favorites-view').classList.remove('hidden');
+        searchBox.classList.add('hidden');
+        toggleSearchBtn.classList.add('hidden');
+        if (langLabelEl) langLabelEl.classList.add('hidden');
+      } else {
+        favTabBtn.classList.remove('bg-[#F8E7E1]', 'ring-2', 'ring-[#C66B4F]/40');
+        favTabBtn.classList.add('bg-[#F3ECE1]');
+        document.getElementById('language-view').classList.remove('hidden');
+        document.getElementById('favorites-view').classList.add('hidden');
+        toggleSearchBtn.classList.remove('hidden');
+        searchBox.classList.toggle('hidden', !state.searchOpen);
+        if (langLabelEl) {
+          langLabelEl.classList.remove('hidden');
+          langLabelEl.textContent = langObj.name;
+        }
+      }
+
+      renderHeaderLanguageButtons();
+      if (state.view === 'language') {
+        renderCategories();
+        renderPhrases();
+      } else {
+        renderFavorites();
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('.fav-btn');
+      if (favBtn) {
+        toggleFavorite(favBtn.getAttribute('data-fav-id'), favBtn);
+        return;
+      }
+      const speakBtn = e.target.closest('.speak-btn');
+      if (speakBtn) {
+        speakPhrase(
+          speakBtn.getAttribute('data-speak-id'),
+          speakBtn.getAttribute('data-speak-text'),
+          speakBtn.getAttribute('data-speak-lang'),
+          speakBtn.getAttribute('data-speak-slow') === 'true'
+        );
+      }
+    });
+
+    document.getElementById('go-home-btn').addEventListener('click', () => {
+      state.screen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('dict-back-to-app-btn').addEventListener('click', () => {
+      state.screen = 'app';
+      state.view = 'language';
+      renderAll();
+    });
+
+    document.getElementById('dict-go-home-btn').addEventListener('click', () => {
+      state.screen = 'home';
+      renderAll();
+    });
+
+    document.getElementById('home-favorites-btn').addEventListener('click', () => {
+      state.screen = 'app';
+      state.view = 'favorites';
+      renderAll();
+    });
+
+    function openDictionary() {
+      state.screen = 'dictionary';
+      renderAll();
+      setTimeout(() => document.getElementById('dict-input').focus(), 50);
+    }
+
+    document.getElementById('home-dictionary-btn').addEventListener('click', openDictionary);
+    document.getElementById('header-dictionary-btn').addEventListener('click', openDictionary);
+
+    document.getElementById('tab-favorites-btn').addEventListener('click', () => {
+      state.view = state.view === 'favorites' ? 'language' : 'favorites';
+      renderAll();
+    });
+
+    document.getElementById('back-to-langs-btn').addEventListener('click', () => {
+      state.view = 'language';
+      renderAll();
+    });
+
+    document.getElementById('toggle-search-btn').addEventListener('click', () => {
+      state.searchOpen = !state.searchOpen;
+      if (!state.searchOpen) {
+        state.searchQuery = '';
+        document.getElementById('search-input').value = '';
+      }
+      renderAll();
+      if (state.searchOpen) {
+        setTimeout(() => document.getElementById('search-input').focus(), 50);
+      }
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderCategories();
+      renderPhrases();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      state.searchOpen = false;
+      searchInput.value = '';
+      renderAll();
+    });
+
+    const dictInput = document.getElementById('dict-input');
+    const dictClearBtn = document.getElementById('dict-clear-btn');
+    dictInput.addEventListener('input', (e) => {
+      state.dictQuery = e.target.value;
+      dictClearBtn.classList.toggle('hidden', !state.dictQuery);
+      renderDictionary();
+    });
+
+    dictClearBtn.addEventListener('click', () => {
+      state.dictQuery = '';
+      dictInput.value = '';
+      dictClearBtn.classList.add('hidden');
+      renderDictionary();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
