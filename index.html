@@ -158,6 +158,7 @@
       <div id="language-buttons" class="grid grid-cols-4 gap-2 mt-3">
         <!-- Rendered by JS -->
       </div>
+      <div id="spain-sub-options" class="hidden flex items-center justify-center gap-4 mt-1.5"></div>
       <div id="active-lang-label" class="text-center text-sm sm:text-base font-bold text-[#312822] mt-1.5"></div>
     </header>
 
@@ -265,6 +266,7 @@
   <script>
     const LANGUAGES = [
       { id: 'es', name: 'espanhol', flag: '🇪🇸', speechLang: 'es-ES', todayWord: 'hoy', weekdays: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'] },
+      { id: 'ca', name: 'catalão', flag: '🇪🇸', speechLang: 'ca-ES', todayWord: 'avui', weekdays: ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'] },
       { id: 'fr', name: 'francês', flag: '🇫🇷', speechLang: 'fr-FR', todayWord: "aujourd'hui", weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] },
       { id: 'en', name: 'inglês', flag: '🇬🇧', speechLang: 'en-GB', todayWord: 'today', weekdays: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] },
       { id: 'it', name: 'italiano', flag: '🇮🇹', speechLang: 'it-IT', todayWord: 'oggi', weekdays: ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'] }
@@ -423,6 +425,93 @@
           { id: 'es-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: 'disculpe, ¿dónde está el metro?', qPhon: 'dis-cúl-pe, dôn-de es-tá el mê-tro?', aPt: 'siga reto e vire à esquerda.', aText: 'siga todo recto y gire a la izquierda.', aPhon: 'sí-ga tô-do rék-to i hí-re a la is-ki-êr-da.' },
           { id: 'es-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: '¿tiene algo para el dolor de cabeza?', qPhon: 'ti-ê-ne ál-go pá-ra el do-lór de ca-bê-ça?', aPt: 'sim, tome um comprimido com água.', aText: 'sí, tome una pastilla con agua.', aPhon: 'sí, tô-me ú-na pas-tí-lha con á-gua.' },
           { id: 'es-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: 'dos entradas para hoy, por favor.', qPhon: 'dôs en-trá-das pá-ra ôi, por fa-vór.', aPt: 'aqui estão os ingressos. boa visita!', aText: 'aquí tienen las entradas. ¡buena visita!', aPhon: 'a-kí ti-ê-nen las en-trá-das. buê-na vi-sí-ta!' }
+        ]
+      },
+      ca: {
+        basics: [
+          { id: 'ca-b1', pt: 'olá! bom dia / boa tarde', text: 'hola! bon dia / bona tarda', phon: 'ô-la! bon dí-a / bô-na tár-da' },
+          { id: 'ca-b2', pt: 'por favor / muito obrigado(a)', text: 'si us plau / moltes gràcies', phon: 'si us pláu / môl-tes grá-si-es' },
+          { id: 'ca-b3', pt: 'com licença / desculpe', text: 'amb permís / disculpi', phon: 'am per-mís / dis-cúl-pi' },
+          { id: 'ca-b4', pt: 'você fala inglês ou português?', text: 'parla anglès o portuguès?', phon: 'pár-la an-glês o por-tu-guês?' },
+          { id: 'ca-b5', pt: 'não entendi, pode repetir mais devagar?', text: 'no ho he entès, pot repetir més a poc a poc?', phon: 'nô u ê en-tês, pót re-pe-tí mês a pók a pók?' },
+          { id: 'ca-b6', pt: 'onde fica o banheiro, por favor?', text: 'on és el bany, si us plau?', phon: 'ôn és el bênh, si us pláu?' },
+          { id: 'ca-b7', pt: 'sim / não / tudo bem', text: 'sí / no / tot bé', phon: 'sí / nô / tôt bê' },
+          { id: 'ca-b8', pt: 'tchau! tenha um ótimo dia', text: 'adéu! que tingui un bon dia', phon: 'a-dêu! ke tín-gui un bon dí-a' }
+        ],
+        airport: [
+          { id: 'ca-a1', pt: 'aqui está meu passaporte e minha passagem', text: 'aquí té el meu passaport i el bitllet', phon: 'a-kí tê el mêu pa-sa-pórt i el bi-lhét' },
+          { id: 'ca-a2', pt: 'estou viajando a turismo', text: 'estic viatjant per turisme', phon: 'es-tík vi-a-jân per tu-ríz-me' },
+          { id: 'ca-a3', pt: 'vou ficar por dez dias', text: "m'hi quedaré deu dies", phon: 'mi ke-da-rê dêu dí-es' },
+          { id: 'ca-a4', pt: 'estou hospedado(a) neste hotel', text: "m'allotjo en aquest hotel", phon: 'ma-lhô-jo en a-kêt o-tél' },
+          { id: 'ca-a5', pt: 'onde retiro minha bagagem?', text: 'on recullo el meu equipatge?', phon: 'ôn re-cú-lho el mêu e-ki-pá-tje?' },
+          { id: 'ca-a6', pt: 'minha mala não chegou', text: 'la meva maleta no ha arribat', phon: 'la mê-va ma-lê-ta nô a-ri-bát' },
+          { id: 'ca-a7', pt: 'onde fica o portão de embarque?', text: "on és la porta d'embarcament?", phon: 'ôn és la pór-ta dem-bar-ca-mên?' },
+          { id: 'ca-a8', pt: 'não tenho nada a declarar', text: 'no tinc res a declarar', phon: 'nô tínk rés a de-cla-rár' }
+        ],
+        food: [
+          { id: 'ca-f1', pt: 'uma mesa para cinco pessoas, por favor', text: 'una taula per a cinc persones, si us plau', phon: 'ú-na táu-la per a cínk per-sô-nes, si us pláu' },
+          { id: 'ca-f2', pt: 'pode me trazer o cardápio?', text: 'em pot portar la carta, si us plau?', phon: 'em pót por-tár la cár-ta, si us pláu?' },
+          { id: 'ca-f3', pt: 'eu gostaria de pedir isto aqui', text: 'voldria demanar això, si us plau', phon: 'vol-drí-a de-ma-nár a-shô, si us pláu' },
+          { id: 'ca-f4', pt: 'uma garrafa de água sem gás', text: "una ampolla d'aigua sense gas", phon: 'ú-na am-pô-lha dái-gua sên-se gás' },
+          { id: 'ca-f11', pt: 'eu quero uma cerveja, por favor', text: 'vull una cervesa, si us plau', phon: 'vúi ú-na cer-vê-za, si us pláu' },
+          { id: 'ca-f12', pt: 'eu quero uma taça de vinho, por favor', text: 'vull una copa de vi, si us plau', phon: 'vúi ú-na cô-pa de ví, si us pláu' },
+          { id: 'ca-f13', pt: 'eu quero um refrigerante, por favor', text: 'vull un refresc, si us plau', phon: 'vúi un re-frésk, si us pláu' },
+          { id: 'ca-f14', pt: 'eu quero um suco de laranja ou limão', text: 'vull un suc de taronja o llimona', phon: 'vúi un súk de ta-rôn-ja o lhi-mô-na' },
+          { id: 'ca-f9', pt: 'eu sou vegano(a), não como carne, leite nem ovos', text: 'sóc vegà, no menjo carn, lactis ni ous', phon: 'sók ve-gá, nô mên-jo cárn, lák-tis ni ôus' },
+          { id: 'ca-f10', pt: 'vocês têm opções veganas no cardápio?', text: 'tenen opcions veganes a la carta?', phon: 'tê-nen op-si-ôns ve-gá-nes a la cár-ta?' },
+          { id: 'ca-f5', pt: 'sou alérgico(a) a...', text: 'sóc al·lèrgic a...', phon: 'sók a-lér-jik a...' },
+          { id: 'ca-f6', pt: 'estava delicioso!', text: 'estava boníssim!', phon: 'es-tá-va bo-ní-sim!' },
+          { id: 'ca-f7', pt: 'a conta, por favor', text: 'el compte, si us plau', phon: 'el côm-te, si us pláu' },
+          { id: 'ca-f8', pt: 'posso pagar com cartão?', text: 'puc pagar amb targeta?', phon: 'púk pa-gár am tar-jê-ta?' }
+        ],
+        transport: [
+          { id: 'ca-t1', pt: 'onde fica a estação de metrô mais próxima?', text: "on és l'estació de metro més propera?", phon: 'ôn és les-ta-si-ô de mê-tro mês pro-pê-ra?' },
+          { id: 'ca-t2', pt: 'uma passagem só de ida / ida e volta para...', text: "un bitllet senzill / d'anada i tornada per a...", phon: 'un bi-lhét sen-zíi / da-ná-da i tor-ná-da per a...' },
+          { id: 'ca-t3', pt: 'este trem vai para o centro?', text: 'aquest tren va al centre?', phon: 'a-kêt trên vá al cên-tre?' },
+          { id: 'ca-t4', pt: 'de qual plataforma sai o trem?', text: 'de quina andana surt el tren?', phon: 'de kí-na an-dá-na súrt el trên?' },
+          { id: 'ca-t5', pt: 'pode me levar a este endereço, por favor?', text: 'em pot portar a aquesta adreça, si us plau?', phon: 'em pót por-tár a a-kês-ta a-drê-sa, si us pláu?' },
+          { id: 'ca-t6', pt: 'quanto custa até o aeroporto?', text: "quant costa fins a l'aeroport?", phon: 'quân cós-ta fíns a la-e-ro-pórt?' },
+          { id: 'ca-t7', pt: 'estou perdido(a), pode me ajudar no mapa?', text: 'estic perdut, em pot ajudar al mapa?', phon: 'es-tík per-dút, em pót a-ju-dár al má-pa?' },
+          { id: 'ca-t8', pt: 'é longe a pé?', text: 'és lluny caminant?', phon: 'és lhúnh ca-mi-nân?' }
+        ],
+        hotel: [
+          { id: 'ca-h1', pt: 'tenho uma reserva em nome de...', text: 'tinc una reserva a nom de...', phon: 'tínk ú-na re-zér-va a nôm de...' },
+          { id: 'ca-h2', pt: 'qual é a senha do wi-fi?', text: 'quina és la contrasenya del wi-fi?', phon: 'kí-na és la con-tra-sê-nha del uái-fái?' },
+          { id: 'ca-h3', pt: 'o café da manhã está incluído?', text: "l'esmorzar està inclòs?", phon: 'les-mor-zár es-tá in-clós?' },
+          { id: 'ca-h4', pt: 'que horas é o check-out?', text: 'a quina hora és el check-out?', phon: 'a kí-na ô-ra és el tchék-áut?' },
+          { id: 'ca-h5', pt: 'posso deixar minhas malas aqui depois do check-out?', text: 'puc deixar les maletes aquí després del check-out?', phon: 'púk de-shár les ma-lê-tes a-kí des-prês del tchék-áut?' },
+          { id: 'ca-h6', pt: 'preciso de mais uma toalha, por favor', text: 'necessito una tovallola més, si us plau', phon: 'ne-ce-sí-to ú-na to-va-lhô-la mês, si us pláu' },
+          { id: 'ca-h7', pt: 'o ar-condicionado não está funcionando', text: "l'aire condicionat no funciona", phon: 'lái-re con-di-si-o-nát nô fun-si-ô-na' },
+          { id: 'ca-h8', pt: 'pode chamar um táxi para mim?', text: 'pot demanar un taxi per a mi?', phon: 'pót de-ma-nár un ták-si per a mí?' }
+        ],
+        shopping: [
+          { id: 'ca-s1', pt: 'quanto custa isto?', text: 'quant costa això?', phon: 'quân cós-ta a-shô?' },
+          { id: 'ca-s2', pt: 'estou só dando uma olhada, obrigado(a)', text: 'només estic mirant, gràcies', phon: 'no-mês es-tík mi-rân, grá-si-es' },
+          { id: 'ca-s3', pt: 'você tem em outro tamanho ou cor?', text: "ho té en una altra talla o color?", phon: 'u tê en ú-na ál-tra tá-lha o co-lór?' },
+          { id: 'ca-s4', pt: 'posso experimentar?', text: "m'ho puc emprovar?", phon: 'mô púk em-pro-vár?' },
+          { id: 'ca-s5', pt: 'vocês fazem tax free (reembolso de imposto)?', text: "fan devolució d'impostos tax free?", phon: 'fán de-vo-lu-si-ô dim-pós-tos tax free?' },
+          { id: 'ca-s6', pt: 'pode embalar para presente?', text: 'ho pot embolicar per a regal?', phon: 'u pót em-bo-li-cár per a re-gál?' },
+          { id: 'ca-s7', pt: 'vou levar este aqui', text: "m'emporto aquest", phon: 'mem-pór-to a-kêt' },
+          { id: 'ca-s8', pt: 'aceita cartão ou só dinheiro?', text: 'accepta targeta o només efectiu?', phon: 'ak-sép-ta tar-jê-ta o no-mês e-fek-tíu?' }
+        ],
+        emergency: [
+          { id: 'ca-e1', pt: 'socorro! preciso de ajuda urgente', text: 'ajuda! necessito ajuda urgent', phon: 'a-jú-da! ne-ce-sí-to a-jú-da ur-jên' },
+          { id: 'ca-e2', pt: 'chame uma ambulância / a polícia', text: 'truqui a una ambulància / a la policia', phon: 'trú-ki a ú-na am-bu-lán-si-a / a la po-li-sí-a' },
+          { id: 'ca-e3', pt: 'onde fica a farmácia mais próxima?', text: 'on hi ha una farmàcia a prop?', phon: 'ôn i á ú-na far-má-si-a a próp?' },
+          { id: 'ca-e4', pt: 'não estou me sentindo bem', text: 'no em trobo bé', phon: 'nô em trô-bo bê' },
+          { id: 'ca-e5', pt: 'perdi meu passaporte / minha carteira', text: 'he perdut el passaport / la cartera', phon: 'ê per-dút el pa-sa-pórt / la car-tê-ra' },
+          { id: 'ca-e6', pt: 'preciso de um remédio para dor de cabeça', text: 'necessito alguna cosa per al mal de cap', phon: 'ne-ce-sí-to al-gú-na cô-za per al mál de cáp' }
+        ],
+        dialogues: [
+          { id: 'ca-d1', isDialogue: true, pt: 'no restaurante: mesa livre', qPt: 'olá, tem mesa para cinco?', qText: 'hola, tenen taula per a cinc?', qPhon: 'ô-la, tê-nen táu-la per a cínk?', aPt: 'sim, claro! sigam-me, por favor.', aText: 'sí, és clar! segueixin-me, si us plau.', aPhon: 'sí, és clár! se-guêi-shin-me, si us pláu.' },
+          { id: 'ca-d2', isDialogue: true, pt: 'na imigração: motivo da viagem', qPt: 'qual é o motivo da sua visita?', qText: 'quin és el motiu de la seva visita?', qPhon: 'kín és el mo-tíu de la sê-va vi-sí-ta?', aPt: 'venho a turismo por dez dias.', aText: 'vinc de turisme per deu dies.', aPhon: 'vínk de tu-ríz-me per dêu dí-es.' },
+          { id: 'ca-d3', isDialogue: true, pt: 'no hotel: check-in e wi-fi', qPt: 'qual é a senha do wi-fi?', qText: 'quina és la contrasenya del wi-fi?', qPhon: 'kí-na és la con-tra-sê-nha del uái-fái?', aPt: 'está escrita no cartão do quarto.', aText: "està escrita a la targeta de l'habitació.", aPhon: 'es-tá es-crí-ta a la tar-jê-ta de la-bi-ta-si-ô.' },
+          { id: 'ca-d4', isDialogue: true, pt: 'na estação: plataforma do trem', qPt: 'de qual plataforma sai o trem para o centro?', qText: 'de quina andana surt el tren al centre?', qPhon: 'de kí-na an-dá-na súrt el trên al cên-tre?', aPt: 'sai da plataforma quatro em cinco minutos.', aText: "surt de l'andana quatre en cinc minuts.", aPhon: 'súrt de lan-dá-na quá-tre en cínk mi-núts.' },
+          { id: 'ca-d5', isDialogue: true, pt: 'na loja: pagamento', qPt: 'posso pagar com cartão?', qText: 'puc pagar amb targeta?', qPhon: 'púk pa-gár am tar-jê-ta?', aPt: 'sim, aproxime o cartão aqui, por favor.', aText: 'sí, acosti la targeta aquí, si us plau.', aPhon: 'sí, a-cós-ti la tar-jê-ta a-kí, si us pláu.' },
+          { id: 'ca-d6', isDialogue: true, pt: 'no café: pedir café', qPt: 'um café com leite vegetal, por favor.', qText: 'un cafè amb llet vegetal, si us plau.', qPhon: 'un ca-fé am lhêt ve-je-tál, si us pláu.', aPt: 'claro, para beber aqui ou para viagem?', aText: 'clar, per prendre aquí o per emportar?', aPhon: 'clár, per prên-dre a-kí o per em-por-tár?' },
+          { id: 'ca-d7', isDialogue: true, pt: 'na rua: pedir direção', qPt: 'com licença, onde fica o metrô?', qText: 'disculpi, on és el metro?', qPhon: 'dis-cúl-pi, ôn és el mê-tro?', aPt: 'siga reto e vire à esquerda.', aText: "segueixi recte i giri a l'esquerra.", aPhon: 'se-guêi-shi rék-te i jí-ri a les-kê-ra.' },
+          { id: 'ca-d8', isDialogue: true, pt: 'na farmácia: dor de cabeça', qPt: 'tem algo para dor de cabeça?', qText: 'té alguna cosa per al mal de cap?', qPhon: 'tê al-gú-na cô-za per al mál de cáp?', aPt: 'sim, tome um comprimido com água.', aText: 'sí, prengui una pastilla amb aigua.', aPhon: 'sí, prên-gui ú-na pas-tí-lha am ái-gua.' },
+          { id: 'ca-d9', isDialogue: true, pt: 'no museu: ingressos', qPt: 'dois ingressos para hoje, por favor.', qText: 'dues entrades per avui, si us plau.', qPhon: 'dú-es en-trá-des per a-vúi, si us pláu.', aPt: 'aqui estão os ingressos. boa visita!', aText: 'aquí tenen les entrades. bona visita!', aPhon: 'a-kí tê-nen les en-trá-des. bô-na vi-sí-ta!' }
         ]
       },
       fr: {
@@ -689,302 +778,302 @@
     };
 
     const DICTIONARY = [
-      { pt: 'água', es: { w: 'agua', p: 'á-gua' }, fr: { w: 'eau', p: 'ô' }, en: { w: 'water', p: 'uó-ter' }, it: { w: 'acqua', p: 'ác-qua' } },
-      { pt: 'banheiro', es: { w: 'baño', p: 'bâ-nho' }, fr: { w: 'toilettes', p: 'tuá-lét' }, en: { w: 'toilet', p: 'tói-let' }, it: { w: 'bagno', p: 'bâ-nho' } },
-      { pt: 'obrigado', es: { w: 'gracias', p: 'grá-ci-as' }, fr: { w: 'merci', p: 'mer-sí' }, en: { w: 'thank you', p: 'thénk iu' }, it: { w: 'grazie', p: 'grá-tzie' } },
-      { pt: 'por favor', es: { w: 'por favor', p: 'por fa-vór' }, fr: { w: "s'il vous plaît", p: 'sil vu plé' }, en: { w: 'please', p: 'plíz' }, it: { w: 'per favore', p: 'per fa-vô-re' } },
-      { pt: 'desculpe', es: { w: 'disculpe', p: 'dis-cúl-pe' }, fr: { w: 'pardon', p: 'par-dôn' }, en: { w: 'sorry', p: 'só-ri' }, it: { w: 'mi scusi', p: 'mi scú-zi' } },
-      { pt: 'olá', es: { w: 'hola', p: 'ô-la' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'hello', p: 're-lôu' }, it: { w: 'ciao', p: 'tcháo' } },
-      { pt: 'tchau', es: { w: 'adiós', p: 'a-di-ôs' }, fr: { w: 'au revoir', p: 'ô rê-vuár' }, en: { w: 'goodbye', p: 'gud-bái' }, it: { w: 'arrivederci', p: 'a-ri-ve-dêr-tchi' } },
-      { pt: 'sim', es: { w: 'sí', p: 'sí' }, fr: { w: 'oui', p: 'uí' }, en: { w: 'yes', p: 'iés' }, it: { w: 'sì', p: 'sí' } },
-      { pt: 'não', es: { w: 'no', p: 'nô' }, fr: { w: 'non', p: 'nôn' }, en: { w: 'no', p: 'nôu' }, it: { w: 'no', p: 'nô' } },
-      { pt: 'ajuda', es: { w: 'ayuda', p: 'a-iú-da' }, fr: { w: 'aide', p: 'éd' }, en: { w: 'help', p: 'rélp' }, it: { w: 'aiuto', p: 'a-iú-to' } },
-      { pt: 'hoje', es: { w: 'hoy', p: 'ôi' }, fr: { w: "aujourd'hui", p: 'ô-jur-duí' }, en: { w: 'today', p: 'tu-dêi' }, it: { w: 'oggi', p: 'ô-dji' } },
-      { pt: 'amanhã', es: { w: 'mañana', p: 'ma-nhá-na' }, fr: { w: 'demain', p: 'dê-mân' }, en: { w: 'tomorrow', p: 'tu-mó-rou' }, it: { w: 'domani', p: 'do-má-ni' } },
-      { pt: 'ontem', es: { w: 'ayer', p: 'a-iêr' }, fr: { w: 'hier', p: 'i-ér' }, en: { w: 'yesterday', p: 'iés-ter-dêi' }, it: { w: 'ieri', p: 'i-ê-ri' } },
-      { pt: 'agora', es: { w: 'ahora', p: 'a-ô-ra' }, fr: { w: 'maintenant', p: 'mân-tê-nân' }, en: { w: 'now', p: 'náu' }, it: { w: 'adesso', p: 'a-dê-so' } },
-      { pt: 'cerveja', es: { w: 'cerveza', p: 'cer-vê-ça' }, fr: { w: 'bière', p: 'bi-ér' }, en: { w: 'beer', p: 'bír' }, it: { w: 'birra', p: 'bí-ra' } },
-      { pt: 'vinho', es: { w: 'vino', p: 'ví-no' }, fr: { w: 'vin', p: 'vân' }, en: { w: 'wine', p: 'uáin' }, it: { w: 'vino', p: 'ví-no' } },
-      { pt: 'refrigerante', es: { w: 'refresco', p: 're-frês-co' }, fr: { w: 'soda', p: 'sô-dá' }, en: { w: 'soft drink', p: 'sóft drínk' }, it: { w: 'bibita', p: 'bí-bi-ta' } },
-      { pt: 'café', es: { w: 'café', p: 'ca-fé' }, fr: { w: 'café', p: 'ca-fé' }, en: { w: 'coffee', p: 'có-fi' }, it: { w: 'caffè', p: 'ca-fé' } },
-      { pt: 'chá', es: { w: 'té', p: 'tê' }, fr: { w: 'thé', p: 'tê' }, en: { w: 'tea', p: 'tí' }, it: { w: 'tè', p: 'tê' } },
-      { pt: 'leite', es: { w: 'leche', p: 'lê-tche' }, fr: { w: 'lait', p: 'lé' }, en: { w: 'milk', p: 'mílk' }, it: { w: 'latte', p: 'lá-te' } },
-      { pt: 'pão', es: { w: 'pan', p: 'pân' }, fr: { w: 'pain', p: 'pân' }, en: { w: 'bread', p: 'bréd' }, it: { w: 'pane', p: 'pá-ne' } },
-      { pt: 'queijo', es: { w: 'queso', p: 'kê-so' }, fr: { w: 'fromage', p: 'fro-máj' }, en: { w: 'cheese', p: 'tchíz' }, it: { w: 'formaggio', p: 'for-má-djo' } },
-      { pt: 'carne', es: { w: 'carne', p: 'cár-ne' }, fr: { w: 'viande', p: 'vi-ând' }, en: { w: 'meat', p: 'mít' }, it: { w: 'carne', p: 'cár-ne' } },
-      { pt: 'frango', es: { w: 'pollo', p: 'pô-lho' }, fr: { w: 'poulet', p: 'pu-lé' }, en: { w: 'chicken', p: 'tchí-ken' }, it: { w: 'pollo', p: 'pô-lo' } },
-      { pt: 'peixe', es: { w: 'pescado', p: 'pes-cá-do' }, fr: { w: 'poisson', p: 'puá-sôn' }, en: { w: 'fish', p: 'físh' }, it: { w: 'pesce', p: 'pê-she' } },
-      { pt: 'ovo', es: { w: 'huevo', p: 'uê-vo' }, fr: { w: 'œuf', p: 'êf' }, en: { w: 'egg', p: 'ég' }, it: { w: 'uovo', p: 'uô-vo' } },
-      { pt: 'salada', es: { w: 'ensalada', p: 'en-sa-lá-da' }, fr: { w: 'salade', p: 'sa-lád' }, en: { w: 'salad', p: 'sé-lâd' }, it: { w: 'insalata', p: 'in-sa-lá-ta' } },
-      { pt: 'fruta', es: { w: 'fruta', p: 'frú-ta' }, fr: { w: 'fruit', p: 'fruí' }, en: { w: 'fruit', p: 'frút' }, it: { w: 'frutta', p: 'frú-ta' } },
-      { pt: 'sobremesa', es: { w: 'postre', p: 'pôs-tre' }, fr: { w: 'dessert', p: 'dê-sér' }, en: { w: 'dessert', p: 'di-zêrt' }, it: { w: 'dolce', p: 'dôl-tche' } },
-      { pt: 'sorvete', es: { w: 'helado', p: 'e-lá-do' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice cream', p: 'áis crím' }, it: { w: 'gelato', p: 'je-lá-to' } },
-      { pt: 'açúcar', es: { w: 'azúcar', p: 'a-zú-car' }, fr: { w: 'sucre', p: 'siú-crê' }, en: { w: 'sugar', p: 'shú-gar' }, it: { w: 'zucchero', p: 'dzú-ke-ro' } },
-      { pt: 'sal', es: { w: 'sal', p: 'sál' }, fr: { w: 'sel', p: 'sél' }, en: { w: 'salt', p: 'sólt' }, it: { w: 'sale', p: 'sá-le' } },
-      { pt: 'suco', es: { w: 'zumo', p: 'zú-mo' }, fr: { w: 'jus', p: 'jiú' }, en: { w: 'juice', p: 'jús' }, it: { w: 'succo', p: 'sú-co' } },
-      { pt: 'gelo', es: { w: 'hielo', p: 'iê-lo' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice', p: 'áis' }, it: { w: 'ghiaccio', p: 'guiá-tcho' } },
-      { pt: 'cardápio', es: { w: 'carta', p: 'cár-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'menu', p: 'mé-niu' }, it: { w: 'menu', p: 'me-nú' } },
-      { pt: 'conta', es: { w: 'cuenta', p: 'cuên-ta' }, fr: { w: 'addition', p: 'a-di-si-ôn' }, en: { w: 'bill', p: 'bíl' }, it: { w: 'conto', p: 'côn-to' } },
-      { pt: 'mesa', es: { w: 'mesa', p: 'mê-sa' }, fr: { w: 'table', p: 'tá-blê' }, en: { w: 'table', p: 'têi-bol' }, it: { w: 'tavolo', p: 'tá-vo-lo' } },
-      { pt: 'vegano', es: { w: 'vegano', p: 've-gá-no' }, fr: { w: 'végane', p: 'vê-gán' }, en: { w: 'vegan', p: 'ví-gân' }, it: { w: 'vegano', p: 've-gá-no' } },
-      { pt: 'alergia', es: { w: 'alergia', p: 'a-lér-hia' }, fr: { w: 'allergie', p: 'a-ler-jí' }, en: { w: 'allergy', p: 'á-ler-ji' }, it: { w: 'allergia', p: 'a-ler-jí-a' } },
-      { pt: 'aeroporto', es: { w: 'aeropuerto', p: 'a-e-ro-puêr-to' }, fr: { w: 'aéroport', p: 'a-ê-ro-pór' }, en: { w: 'airport', p: 'ér-pórt' }, it: { w: 'aeroporto', p: 'a-e-ro-pór-to' } },
-      { pt: 'passaporte', es: { w: 'pasaporte', p: 'pa-sa-pór-te' }, fr: { w: 'passeport', p: 'pas-pór' }, en: { w: 'passport', p: 'pás-pórt' }, it: { w: 'passaporto', p: 'pa-sa-pór-to' } },
-      { pt: 'mala', es: { w: 'maleta', p: 'ma-lê-ta' }, fr: { w: 'valise', p: 'va-líz' }, en: { w: 'suitcase', p: 'sút-kêis' }, it: { w: 'valigia', p: 'va-lí-ja' } },
-      { pt: 'trem', es: { w: 'tren', p: 'trên' }, fr: { w: 'train', p: 'trân' }, en: { w: 'train', p: 'trêin' }, it: { w: 'treno', p: 'trê-no' } },
-      { pt: 'metrô', es: { w: 'metro', p: 'mê-tro' }, fr: { w: 'métro', p: 'mê-trô' }, en: { w: 'underground', p: 'an-der-gráund' }, it: { w: 'metropolitana', p: 'me-tro-po-li-tá-na' } },
-      { pt: 'ônibus', es: { w: 'autobús', p: 'au-to-bús' }, fr: { w: 'bus', p: 'biús' }, en: { w: 'bus', p: 'bâs' }, it: { w: 'autobus', p: 'áu-to-bus' } },
-      { pt: 'bilhete', es: { w: 'billete', p: 'bi-lhê-te' }, fr: { w: 'billet', p: 'bi-iê' }, en: { w: 'ticket', p: 'tí-ket' }, it: { w: 'biglietto', p: 'bi-lhê-to' } },
-      { pt: 'estação', es: { w: 'estación', p: 'es-ta-ci-ôn' }, fr: { w: 'gare', p: 'gár' }, en: { w: 'station', p: 'stêi-shân' }, it: { w: 'stazione', p: 'sta-tzi-ô-ne' } },
-      { pt: 'esquerda', es: { w: 'izquierda', p: 'is-ki-êr-da' }, fr: { w: 'gauche', p: 'gôsh' }, en: { w: 'left', p: 'léft' }, it: { w: 'sinistra', p: 'si-nís-tra' } },
-      { pt: 'direita', es: { w: 'derecha', p: 'de-rê-tcha' }, fr: { w: 'droite', p: 'druát' }, en: { w: 'right', p: 'ráit' }, it: { w: 'destra', p: 'dés-tra' } },
-      { pt: 'rua', es: { w: 'calle', p: 'cá-lhe' }, fr: { w: 'rue', p: 'riú' }, en: { w: 'street', p: 'strít' }, it: { w: 'via', p: 'ví-a' } },
-      { pt: 'praça', es: { w: 'plaza', p: 'plá-za' }, fr: { w: 'place', p: 'plás' }, en: { w: 'square', p: 'squér' }, it: { w: 'piazza', p: 'pi-á-tza' } },
-      { pt: 'perto', es: { w: 'cerca', p: 'cér-ca' }, fr: { w: 'près', p: 'pré' }, en: { w: 'near', p: 'nír' }, it: { w: 'vicino', p: 'vi-tchí-no' } },
-      { pt: 'longe', es: { w: 'lejos', p: 'lê-hos' }, fr: { w: 'loin', p: 'luân' }, en: { w: 'far', p: 'fár' }, it: { w: 'lontano', p: 'lon-tá-no' } },
-      { pt: 'entrada', es: { w: 'entrada', p: 'en-trá-da' }, fr: { w: 'entrée', p: 'an-trê' }, en: { w: 'entrance', p: 'én-trâns' }, it: { w: 'entrata', p: 'en-trá-ta' } },
-      { pt: 'saída', es: { w: 'salida', p: 'sa-lí-da' }, fr: { w: 'sortie', p: 'sor-tí' }, en: { w: 'exit', p: 'ég-zit' }, it: { w: 'uscita', p: 'u-shí-ta' } },
-      { pt: 'quarto', es: { w: 'habitación', p: 'a-bi-ta-ci-ôn' }, fr: { w: 'chambre', p: 'châm-brê' }, en: { w: 'room', p: 'rúm' }, it: { w: 'camera', p: 'cá-me-ra' } },
-      { pt: 'chave', es: { w: 'llave', p: 'lhá-ve' }, fr: { w: 'clé', p: 'clê' }, en: { w: 'key', p: 'kí' }, it: { w: 'chiave', p: 'kiá-ve' } },
-      { pt: 'toalha', es: { w: 'toalla', p: 'to-á-lha' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'towel', p: 'táu-el' }, it: { w: 'asciugamano', p: 'a-shu-ga-má-no' } },
-      { pt: 'cama', es: { w: 'cama', p: 'cá-ma' }, fr: { w: 'lit', p: 'lí' }, en: { w: 'bed', p: 'béd' }, it: { w: 'letto', p: 'lê-to' } },
-      { pt: 'dinheiro', es: { w: 'dinero', p: 'di-nê-ro' }, fr: { w: 'argent', p: 'ar-jân' }, en: { w: 'money', p: 'mâ-ni' }, it: { w: 'soldi', p: 'sôl-di' } },
-      { pt: 'cartão', es: { w: 'tarjeta', p: 'tar-hê-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'card', p: 'cárd' }, it: { w: 'carta', p: 'cár-ta' } },
-      { pt: 'preço', es: { w: 'precio', p: 'prê-cio' }, fr: { w: 'prix', p: 'prí' }, en: { w: 'price', p: 'práis' }, it: { w: 'prezzo', p: 'prê-tzo' } },
-      { pt: 'caro', es: { w: 'caro', p: 'cá-ro' }, fr: { w: 'cher', p: 'chér' }, en: { w: 'expensive', p: 'eks-pén-siv' }, it: { w: 'caro', p: 'cá-ro' } },
-      { pt: 'barato', es: { w: 'barato', p: 'ba-rá-to' }, fr: { w: 'pas cher', p: 'pá chér' }, en: { w: 'cheap', p: 'tchíp' }, it: { w: 'economico', p: 'e-co-nô-mi-co' } },
-      { pt: 'loja', es: { w: 'tienda', p: 'ti-ên-da' }, fr: { w: 'magasin', p: 'ma-ga-zân' }, en: { w: 'shop', p: 'shóp' }, it: { w: 'negozio', p: 'ne-gô-tzio' } },
-      { pt: 'sacola', es: { w: 'bolsa', p: 'bôl-sa' }, fr: { w: 'sac', p: 'sák' }, en: { w: 'bag', p: 'bég' }, it: { w: 'busta', p: 'bús-ta' } },
-      { pt: 'farmácia', es: { w: 'farmacia', p: 'far-má-ci-a' }, fr: { w: 'pharmacie', p: 'far-ma-sí' }, en: { w: 'pharmacy', p: 'fár-ma-si' }, it: { w: 'farmacia', p: 'far-ma-tchí-a' } },
-      { pt: 'hospital', es: { w: 'hospital', p: 'os-pi-tál' }, fr: { w: 'hôpital', p: 'ô-pi-tál' }, en: { w: 'hospital', p: 'rós-pi-tal' }, it: { w: 'ospedale', p: 'os-pe-dá-le' } },
-      { pt: 'médico', es: { w: 'médico', p: 'mê-di-co' }, fr: { w: 'médecin', p: 'mê-dê-sân' }, en: { w: 'doctor', p: 'dóc-tor' }, it: { w: 'medico', p: 'mê-di-co' } },
-      { pt: 'remédio', es: { w: 'medicamento', p: 'me-di-ca-mên-to' }, fr: { w: 'médicament', p: 'mê-di-ca-mân' }, en: { w: 'medicine', p: 'mé-di-sin' }, it: { w: 'medicina', p: 'me-di-tchí-na' } },
-      { pt: 'polícia', es: { w: 'policía', p: 'po-li-cí-a' }, fr: { w: 'police', p: 'po-lís' }, en: { w: 'police', p: 'po-lís' }, it: { w: 'polizia', p: 'po-li-tzí-a' } },
-      { pt: 'aberto', es: { w: 'abierto', p: 'a-bi-êr-to' }, fr: { w: 'ouvert', p: 'u-vér' }, en: { w: 'open', p: 'ôu-pen' }, it: { w: 'aperto', p: 'a-pér-to' } },
-      { pt: 'fechado', es: { w: 'cerrado', p: 'ce-rá-do' }, fr: { w: 'fermé', p: 'fer-mê' }, en: { w: 'closed', p: 'clôuzd' }, it: { w: 'chiuso', p: 'kiú-zo' } },
-      { pt: 'quente', es: { w: 'caliente', p: 'ca-li-ên-te' }, fr: { w: 'chaud', p: 'chô' }, en: { w: 'hot', p: 'rót' }, it: { w: 'caldo', p: 'cál-do' } },
-      { pt: 'frio', es: { w: 'frío', p: 'frí-o' }, fr: { w: 'froid', p: 'fruá' }, en: { w: 'cold', p: 'côuld' }, it: { w: 'freddo', p: 'frê-do' } },
-      { pt: 'museu', es: { w: 'museo', p: 'mu-sê-o' }, fr: { w: 'musée', p: 'miu-zê' }, en: { w: 'museum', p: 'miu-zí-âm' }, it: { w: 'museo', p: 'mu-zê-o' } },
-      { pt: 'bom dia', es: { w: 'buenos días', p: 'buê-nos dí-as' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'good morning', p: 'gud mór-nin' }, it: { w: 'buongiorno', p: 'buon-jôr-no' } },
-      { pt: 'boa tarde', es: { w: 'buenas tardes', p: 'buê-nas tár-des' }, fr: { w: 'bon après-midi', p: 'bôn a-pré mi-dí' }, en: { w: 'good afternoon', p: 'gud af-ter-nún' }, it: { w: 'buon pomeriggio', p: 'buon po-me-rí-djo' } },
-      { pt: 'boa noite', es: { w: 'buenas noches', p: 'buê-nas nô-tches' }, fr: { w: 'bonsoir', p: 'bon-suár' }, en: { w: 'good evening', p: 'gud ív-nin' }, it: { w: 'buonasera', p: 'buo-na-sê-ra' } },
-      { pt: 'amigo', es: { w: 'amigo', p: 'a-mí-go' }, fr: { w: 'ami', p: 'a-mí' }, en: { w: 'friend', p: 'frénd' }, it: { w: 'amico', p: 'a-mí-co' } },
-      { pt: 'família', es: { w: 'familia', p: 'fa-mí-lia' }, fr: { w: 'famille', p: 'fa-mí' }, en: { w: 'family', p: 'fé-mi-li' }, it: { w: 'famiglia', p: 'fa-mí-lha' } },
-      { pt: 'criança', es: { w: 'niño', p: 'ní-nho' }, fr: { w: 'enfant', p: 'an-fân' }, en: { w: 'child', p: 'tcháild' }, it: { w: 'bambino', p: 'bam-bí-no' } },
-      { pt: 'homem', es: { w: 'hombre', p: 'ôm-bre' }, fr: { w: 'homme', p: 'ôm' }, en: { w: 'man', p: 'mén' }, it: { w: 'uomo', p: 'uô-mo' } },
-      { pt: 'mulher', es: { w: 'mujer', p: 'mu-hér' }, fr: { w: 'femme', p: 'fám' }, en: { w: 'woman', p: 'uú-mân' }, it: { w: 'donna', p: 'dô-na' } },
-      { pt: 'nome', es: { w: 'nombre', p: 'nôm-bre' }, fr: { w: 'nom', p: 'nôn' }, en: { w: 'name', p: 'nêim' }, it: { w: 'nome', p: 'nô-me' } },
-      { pt: 'hora', es: { w: 'hora', p: 'ô-ra' }, fr: { w: 'heure', p: 'êr' }, en: { w: 'hour', p: 'áu-er' }, it: { w: 'ora', p: 'ô-ra' } },
-      { pt: 'dia', es: { w: 'día', p: 'dí-a' }, fr: { w: 'jour', p: 'júr' }, en: { w: 'day', p: 'dêi' }, it: { w: 'giorno', p: 'jôr-no' } },
-      { pt: 'noite', es: { w: 'noche', p: 'nô-tche' }, fr: { w: 'nuit', p: 'nuí' }, en: { w: 'night', p: 'náit' }, it: { w: 'notte', p: 'nô-te' } },
-      { pt: 'manhã', es: { w: 'mañana', p: 'ma-nhá-na' }, fr: { w: 'matin', p: 'ma-tân' }, en: { w: 'morning', p: 'mór-nin' }, it: { w: 'mattina', p: 'ma-tí-na' } },
-      { pt: 'tarde', es: { w: 'tarde', p: 'tár-de' }, fr: { w: 'après-midi', p: 'a-pré mi-dí' }, en: { w: 'afternoon', p: 'af-ter-nún' }, it: { w: 'pomeriggio', p: 'po-me-rí-djo' } },
-      { pt: 'semana', es: { w: 'semana', p: 'se-má-na' }, fr: { w: 'semaine', p: 'sê-mén' }, en: { w: 'week', p: 'uík' }, it: { w: 'settimana', p: 'se-ti-má-na' } },
-      { pt: 'comida', es: { w: 'comida', p: 'co-mí-da' }, fr: { w: 'nourriture', p: 'nu-ri-tiúr' }, en: { w: 'food', p: 'fúd' }, it: { w: 'cibo', p: 'tchí-bo' } },
-      { pt: 'restaurante', es: { w: 'restaurante', p: 'res-tau-rán-te' }, fr: { w: 'restaurant', p: 'res-to-rân' }, en: { w: 'restaurant', p: 'rés-to-rant' }, it: { w: 'ristorante', p: 'ris-to-rán-te' } },
-      { pt: 'café da manhã', es: { w: 'desayuno', p: 'de-sa-iú-no' }, fr: { w: 'petit-déjeuner', p: 'pê-tí dê-jê-nê' }, en: { w: 'breakfast', p: 'brék-fast' }, it: { w: 'colazione', p: 'co-la-tzi-ô-ne' } },
-      { pt: 'almoço', es: { w: 'almuerzo', p: 'al-muêr-ço' }, fr: { w: 'déjeuner', p: 'dê-jê-nê' }, en: { w: 'lunch', p: 'lântch' }, it: { w: 'pranzo', p: 'prán-tzo' } },
-      { pt: 'jantar', es: { w: 'cena', p: 'cê-na' }, fr: { w: 'dîner', p: 'di-nê' }, en: { w: 'dinner', p: 'dí-ner' }, it: { w: 'cena', p: 'tchê-na' } },
-      { pt: 'garçom', es: { w: 'camarero', p: 'ca-ma-rê-ro' }, fr: { w: 'serveur', p: 'ser-vêr' }, en: { w: 'waiter', p: 'uêi-ter' }, it: { w: 'cameriere', p: 'ca-me-ri-ê-re' } },
-      { pt: 'prato', es: { w: 'plato', p: 'plá-to' }, fr: { w: 'assiette', p: 'a-si-ét' }, en: { w: 'plate', p: 'plêit' }, it: { w: 'piatto', p: 'pi-á-to' } },
-      { pt: 'copo', es: { w: 'vaso', p: 'vá-so' }, fr: { w: 'verre', p: 'vér' }, en: { w: 'glass', p: 'glés' }, it: { w: 'bicchiere', p: 'bi-kiê-re' } },
-      { pt: 'garfo', es: { w: 'tenedor', p: 'te-ne-dór' }, fr: { w: 'fourchette', p: 'fur-chét' }, en: { w: 'fork', p: 'fórk' }, it: { w: 'forchetta', p: 'for-kê-ta' } },
-      { pt: 'faca', es: { w: 'cuchillo', p: 'cu-tchí-lho' }, fr: { w: 'couteau', p: 'cu-tô' }, en: { w: 'knife', p: 'náif' }, it: { w: 'coltello', p: 'col-tê-lo' } },
-      { pt: 'colher', es: { w: 'cuchara', p: 'cu-tchá-ra' }, fr: { w: 'cuillère', p: 'cui-iér' }, en: { w: 'spoon', p: 'spún' }, it: { w: 'cucchiaio', p: 'cu-kiái-o' } },
-      { pt: 'guardanapo', es: { w: 'servilleta', p: 'ser-vi-lhê-ta' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'napkin', p: 'nép-kin' }, it: { w: 'tovagliolo', p: 'to-va-lhi-ô-lo' } },
-      { pt: 'arroz', es: { w: 'arroz', p: 'a-rôs' }, fr: { w: 'riz', p: 'rí' }, en: { w: 'rice', p: 'ráis' }, it: { w: 'riso', p: 'rí-zo' } },
-      { pt: 'feijão', es: { w: 'frijoles', p: 'fri-hô-les' }, fr: { w: 'haricots', p: 'a-ri-cô' }, en: { w: 'beans', p: 'bíns' }, it: { w: 'fagioli', p: 'fa-jô-li' } },
-      { pt: 'batata', es: { w: 'patata', p: 'pa-tá-ta' }, fr: { w: 'pomme de terre', p: 'pôm dê tér' }, en: { w: 'potato', p: 'po-têi-tou' }, it: { w: 'patata', p: 'pa-tá-ta' } },
-      { pt: 'massa', es: { w: 'pasta', p: 'pás-ta' }, fr: { w: 'pâtes', p: 'pát' }, en: { w: 'pasta', p: 'pás-ta' }, it: { w: 'pasta', p: 'pás-ta' } },
-      { pt: 'sopa', es: { w: 'sopa', p: 'sô-pa' }, fr: { w: 'soupe', p: 'súp' }, en: { w: 'soup', p: 'súp' }, it: { w: 'zuppa', p: 'dzú-pa' } },
-      { pt: 'legumes', es: { w: 'verduras', p: 'ver-dú-ras' }, fr: { w: 'légumes', p: 'lê-giúm' }, en: { w: 'vegetables', p: 'vé-je-ta-bols' }, it: { w: 'verdure', p: 'ver-dú-re' } },
-      { pt: 'azeite', es: { w: 'aceite de oliva', p: 'a-cêi-te de o-lí-va' }, fr: { w: "huile d'olive", p: 'uíl do-lív' }, en: { w: 'olive oil', p: 'ó-liv óil' }, it: { w: 'olio d’oliva', p: 'ô-lio do-lí-va' } },
-      { pt: 'pimenta', es: { w: 'pimienta', p: 'pi-mi-ên-ta' }, fr: { w: 'poivre', p: 'puá-vrê' }, en: { w: 'pepper', p: 'pé-per' }, it: { w: 'pepe', p: 'pê-pe' } },
-      { pt: 'doce', es: { w: 'dulce', p: 'dúl-ce' }, fr: { w: 'sucré', p: 'siu-crê' }, en: { w: 'sweet', p: 'suít' }, it: { w: 'dolce', p: 'dôl-tche' } },
-      { pt: 'salgado', es: { w: 'salado', p: 'sa-lá-do' }, fr: { w: 'salé', p: 'sa-lê' }, en: { w: 'salty', p: 'sól-ti' }, it: { w: 'salato', p: 'sa-lá-to' } },
-      { pt: 'avião', es: { w: 'avión', p: 'a-vi-ôn' }, fr: { w: 'avion', p: 'a-vi-ôn' }, en: { w: 'airplane', p: 'ér-plêin' }, it: { w: 'aereo', p: 'a-ê-reo' } },
-      { pt: 'voo', es: { w: 'vuelo', p: 'vuê-lo' }, fr: { w: 'vol', p: 'vól' }, en: { w: 'flight', p: 'fláit' }, it: { w: 'volo', p: 'vô-lo' } },
-      { pt: 'bagagem', es: { w: 'equipaje', p: 'e-ki-pá-he' }, fr: { w: 'bagages', p: 'ba-gáj' }, en: { w: 'luggage', p: 'lâ-gej' }, it: { w: 'bagagli', p: 'ba-gá-lhi' } },
-      { pt: 'táxi', es: { w: 'taxi', p: 'ták-si' }, fr: { w: 'taxi', p: 'ták-si' }, en: { w: 'taxi', p: 'ték-si' }, it: { w: 'taxi', p: 'ták-si' } },
-      { pt: 'carro', es: { w: 'coche', p: 'cô-tche' }, fr: { w: 'voiture', p: 'vuá-tiúr' }, en: { w: 'car', p: 'cár' }, it: { w: 'macchina', p: 'má-ki-na' } },
-      { pt: 'bicicleta', es: { w: 'bicicleta', p: 'bi-ci-clê-ta' }, fr: { w: 'vélo', p: 'vê-lô' }, en: { w: 'bicycle', p: 'bái-ci-col' }, it: { w: 'bicicletta', p: 'bi-tchi-clê-ta' } },
-      { pt: 'mapa', es: { w: 'mapa', p: 'má-pa' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'map', p: 'mép' }, it: { w: 'mappa', p: 'má-pa' } },
-      { pt: 'centro', es: { w: 'centro', p: 'cên-tro' }, fr: { w: 'centre-ville', p: 'sân-trê víl' }, en: { w: 'city centre', p: 'cí-ti cén-ter' }, it: { w: 'centro', p: 'tchên-tro' } },
-      { pt: 'ponte', es: { w: 'puente', p: 'puên-te' }, fr: { w: 'pont', p: 'pôn' }, en: { w: 'bridge', p: 'bríj' }, it: { w: 'ponte', p: 'pôn-te' } },
-      { pt: 'igreja', es: { w: 'iglesia', p: 'i-glê-sia' }, fr: { w: 'église', p: 'ê-glíz' }, en: { w: 'church', p: 'tchârtch' }, it: { w: 'chiesa', p: 'kiê-za' } },
-      { pt: 'praia', es: { w: 'playa', p: 'plá-ia' }, fr: { w: 'plage', p: 'pláj' }, en: { w: 'beach', p: 'bítch' }, it: { w: 'spiaggia', p: 'spi-á-dja' } },
-      { pt: 'parque', es: { w: 'parque', p: 'pár-ke' }, fr: { w: 'parc', p: 'párk' }, en: { w: 'park', p: 'párk' }, it: { w: 'parco', p: 'pár-co' } },
-      { pt: 'hotel', es: { w: 'hotel', p: 'o-tél' }, fr: { w: 'hôtel', p: 'ô-tél' }, en: { w: 'hotel', p: 'rôu-tél' }, it: { w: 'hotel', p: 'o-tél' } },
-      { pt: 'reserva', es: { w: 'reserva', p: 're-sér-va' }, fr: { w: 'réservation', p: 'rê-zer-va-si-ôn' }, en: { w: 'reservation', p: 're-zer-vêi-shân' }, it: { w: 'prenotazione', p: 'pre-no-ta-tzi-ô-ne' } },
-      { pt: 'chuveiro', es: { w: 'ducha', p: 'dú-tcha' }, fr: { w: 'douche', p: 'dúsh' }, en: { w: 'shower', p: 'sháu-er' }, it: { w: 'doccia', p: 'dô-tcha' } },
-      { pt: 'travesseiro', es: { w: 'almohada', p: 'al-mo-á-da' }, fr: { w: 'oreiller', p: 'o-rê-iê' }, en: { w: 'pillow', p: 'pí-lou' }, it: { w: 'cuscino', p: 'cu-shí-no' } },
-      { pt: 'elevador', es: { w: 'ascensor', p: 'as-cen-sór' }, fr: { w: 'ascenseur', p: 'a-san-sêr' }, en: { w: 'lift', p: 'líft' }, it: { w: 'ascensore', p: 'a-shen-sô-re' } },
-      { pt: 'escada', es: { w: 'escalera', p: 'es-ca-lê-ra' }, fr: { w: 'escalier', p: 'es-ca-li-ê' }, en: { w: 'stairs', p: 'stérs' }, it: { w: 'scale', p: 'scá-le' } },
-      { pt: 'porta', es: { w: 'puerta', p: 'puêr-ta' }, fr: { w: 'porte', p: 'pórt' }, en: { w: 'door', p: 'dór' }, it: { w: 'porta', p: 'pór-ta' } },
-      { pt: 'janela', es: { w: 'ventana', p: 'ven-tá-na' }, fr: { w: 'fenêtre', p: 'fê-nê-trê' }, en: { w: 'window', p: 'uín-dou' }, it: { w: 'finestra', p: 'fi-nês-tra' } },
-      { pt: 'roupa', es: { w: 'ropa', p: 'rô-pa' }, fr: { w: 'vêtements', p: 'vêt-mân' }, en: { w: 'clothes', p: 'clôudhs' }, it: { w: 'vestiti', p: 'ves-tí-ti' } },
-      { pt: 'sapato', es: { w: 'zapato', p: 'za-pá-to' }, fr: { w: 'chaussure', p: 'shô-siúr' }, en: { w: 'shoe', p: 'shú' }, it: { w: 'scarpa', p: 'scár-pa' } },
-      { pt: 'casaco', es: { w: 'abrigo', p: 'a-brí-go' }, fr: { w: 'manteau', p: 'man-tô' }, en: { w: 'coat', p: 'côut' }, it: { w: 'cappotto', p: 'ca-pô-to' } },
-      { pt: 'camiseta', es: { w: 'camiseta', p: 'ca-mi-sê-ta' }, fr: { w: 't-shirt', p: 'ti-chârt' }, en: { w: 't-shirt', p: 'tí-shârt' }, it: { w: 'maglietta', p: 'ma-lhi-ê-ta' } },
-      { pt: 'tamanho', es: { w: 'talla', p: 'tá-lha' }, fr: { w: 'taille', p: 'tái' }, en: { w: 'size', p: 'sáiz' }, it: { w: 'taglia', p: 'tá-lha' } },
-      { pt: 'cor', es: { w: 'color', p: 'co-lór' }, fr: { w: 'couleur', p: 'cu-lêr' }, en: { w: 'colour', p: 'câ-ler' }, it: { w: 'colore', p: 'co-lô-re' } },
-      { pt: 'presente', es: { w: 'regalo', p: 're-gá-lo' }, fr: { w: 'cadeau', p: 'ca-dô' }, en: { w: 'gift', p: 'guíft' }, it: { w: 'regalo', p: 're-gá-lo' } },
-      { pt: 'desconto', es: { w: 'descuento', p: 'des-cuên-to' }, fr: { w: 'réduction', p: 'rê-diuk-si-ôn' }, en: { w: 'discount', p: 'dís-caunt' }, it: { w: 'sconto', p: 'scôn-to' } },
-      { pt: 'troco', es: { w: 'cambio', p: 'câm-bio' }, fr: { w: 'monnaie', p: 'mo-né' }, en: { w: 'change', p: 'tchêinj' }, it: { w: 'resto', p: 'rés-to' } },
-      { pt: 'recibo', es: { w: 'recibo', p: 're-cí-bo' }, fr: { w: 'reçu', p: 'rê-siú' }, en: { w: 'receipt', p: 'ri-sít' }, it: { w: 'scontrino', p: 'scon-trí-no' } },
-      { pt: 'dor', es: { w: 'dolor', p: 'do-lór' }, fr: { w: 'douleur', p: 'du-lêr' }, en: { w: 'pain', p: 'pêin' }, it: { w: 'dolore', p: 'do-lô-re' } },
-      { pt: 'cabeça', es: { w: 'cabeza', p: 'ca-bê-ça' }, fr: { w: 'tête', p: 'tét' }, en: { w: 'head', p: 'réd' }, it: { w: 'testa', p: 'tês-ta' } },
-      { pt: 'febre', es: { w: 'fiebre', p: 'fi-ê-bre' }, fr: { w: 'fièvre', p: 'fi-é-vrê' }, en: { w: 'fever', p: 'fí-ver' }, it: { w: 'febbre', p: 'fê-bre' } },
-      { pt: 'ambulância', es: { w: 'ambulancia', p: 'am-bu-lân-cia' }, fr: { w: 'ambulance', p: 'am-biu-lân-sê' }, en: { w: 'ambulance', p: 'ém-biu-lâns' }, it: { w: 'ambulanza', p: 'am-bu-lán-tza' } },
-      { pt: 'celular', es: { w: 'móvil', p: 'mô-vil' }, fr: { w: 'téléphone', p: 'tê-lê-fôn' }, en: { w: 'phone', p: 'fôun' }, it: { w: 'cellulare', p: 'tche-lu-lá-re' } },
-      { pt: 'carregador', es: { w: 'cargador', p: 'car-ga-dór' }, fr: { w: 'chargeur', p: 'char-jêr' }, en: { w: 'charger', p: 'tchár-jer' }, it: { w: 'caricatore', p: 'ca-ri-ca-tô-re' } },
-      { pt: 'bateria', es: { w: 'batería', p: 'ba-te-rí-a' }, fr: { w: 'batterie', p: 'ba-te-rí' }, en: { w: 'battery', p: 'bé-te-ri' }, it: { w: 'batteria', p: 'ba-te-rí-a' } },
-      { pt: 'sol', es: { w: 'sol', p: 'sól' }, fr: { w: 'soleil', p: 'so-lêi' }, en: { w: 'sun', p: 'sân' }, it: { w: 'sole', p: 'sô-le' } },
-      { pt: 'chuva', es: { w: 'lluvia', p: 'lhú-via' }, fr: { w: 'pluie', p: 'pluí' }, en: { w: 'rain', p: 'rêin' }, it: { w: 'pioggia', p: 'pi-ô-dja' } },
-      { pt: 'um', es: { w: 'uno', p: 'ú-no' }, fr: { w: 'un', p: 'an' }, en: { w: 'one', p: 'uân' }, it: { w: 'uno', p: 'ú-no' } },
-      { pt: 'dois', es: { w: 'dos', p: 'dôs' }, fr: { w: 'deux', p: 'dê' }, en: { w: 'two', p: 'tú' }, it: { w: 'due', p: 'dú-e' } },
-      { pt: 'três', es: { w: 'tres', p: 'três' }, fr: { w: 'trois', p: 'truá' }, en: { w: 'three', p: 'thrí' }, it: { w: 'tre', p: 'trê' } },
-      { pt: 'quatro', es: { w: 'cuatro', p: 'cuá-tro' }, fr: { w: 'quatre', p: 'cá-trê' }, en: { w: 'four', p: 'fór' }, it: { w: 'quattro', p: 'quá-tro' } },
-      { pt: 'cinco', es: { w: 'cinco', p: 'cín-co' }, fr: { w: 'cinq', p: 'cânk' }, en: { w: 'five', p: 'fáiv' }, it: { w: 'cinque', p: 'tchín-que' } },
-      { pt: 'dez', es: { w: 'diez', p: 'di-ês' }, fr: { w: 'dix', p: 'dís' }, en: { w: 'ten', p: 'tén' }, it: { w: 'dieci', p: 'di-ê-tchi' } },
-      { pt: 'cem', es: { w: 'cien', p: 'ci-ên' }, fr: { w: 'cent', p: 'sân' }, en: { w: 'hundred', p: 'rân-dred' }, it: { w: 'cento', p: 'tchên-to' } },
-      { pt: 'água sem gás', es: { w: 'agua sin gas', p: 'á-gua sin gás' }, fr: { w: 'eau plate', p: 'ô plát' }, en: { w: 'still water', p: 'stíl uó-ter' }, it: { w: 'acqua naturale', p: 'ác-qua na-tu-rá-le' } },
-      { pt: 'água com gás', es: { w: 'agua con gas', p: 'á-gua con gás' }, fr: { w: 'eau gazeuse', p: 'ô ga-zêz' }, en: { w: 'sparkling water', p: 'spár-klin uó-ter' }, it: { w: 'acqua frizzante', p: 'ác-qua fri-tzán-te' } },
-      { pt: 'suco de laranja', es: { w: 'zumo de naranja', p: 'zú-mo de na-rán-ha' }, fr: { w: 'jus d\'orange', p: 'jiú do-rânj' }, en: { w: 'orange juice', p: 'ó-rânj jús' }, it: { w: 'succo d\'arancia', p: 'sú-co da-rán-tcha' } },
-      { pt: 'suco de limão', es: { w: 'zumo de limón', p: 'zú-mo de li-môn' }, fr: { w: 'jus de citron', p: 'jiú dê si-trôn' }, en: { w: 'lemon juice', p: 'lé-mân jús' }, it: { w: 'succo di limone', p: 'sú-co di li-mô-ne' } },
-      { pt: 'vinho tinto', es: { w: 'vino tinto', p: 'ví-no tín-to' }, fr: { w: 'vin rouge', p: 'vân rúj' }, en: { w: 'red wine', p: 'réd uáin' }, it: { w: 'vino rosso', p: 'ví-no rô-so' } },
-      { pt: 'vinho branco', es: { w: 'vino blanco', p: 'ví-no blán-co' }, fr: { w: 'vin blanc', p: 'vân blân' }, en: { w: 'white wine', p: 'uáit uáin' }, it: { w: 'vino bianco', p: 'ví-no bián-co' } },
-      { pt: 'espumante', es: { w: 'vino espumoso', p: 'ví-no es-pu-mô-so' }, fr: { w: 'vin mousseux', p: 'vân mu-sê' }, en: { w: 'sparkling wine', p: 'spár-klin uáin' }, it: { w: 'spumante', p: 'spu-mán-te' } },
-      { pt: 'café expresso', es: { w: 'café solo', p: 'ca-fé sô-lo' }, fr: { w: 'café expresso', p: 'ca-fé eks-pre-sô' }, en: { w: 'espresso', p: 'es-pré-sou' }, it: { w: 'caffè espresso', p: 'ca-fé es-pré-so' } },
-      { pt: 'café com leite', es: { w: 'café con leche', p: 'ca-fé con lê-tche' }, fr: { w: 'café au lait', p: 'ca-fé ô lé' }, en: { w: 'coffee with milk', p: 'có-fi uíth mílk' }, it: { w: 'caffèlatte', p: 'ca-fe-lá-te' } },
-      { pt: 'chocolate quente', es: { w: 'chocolate caliente', p: 'tcho-co-lá-te ca-li-ên-te' }, fr: { w: 'chocolat chaud', p: 'sho-co-lá chô' }, en: { w: 'hot chocolate', p: 'rót tchó-co-lat' }, it: { w: 'cioccolata calda', p: 'tcho-co-lá-ta cál-da' } },
-      { pt: 'iogurte', es: { w: 'yogur', p: 'io-gúr' }, fr: { w: 'yaourt', p: 'ia-úrt' }, en: { w: 'yogurt', p: 'iôu-gârt' }, it: { w: 'yogurt', p: 'io-gúrt' } },
-      { pt: 'manteiga', es: { w: 'mantequilla', p: 'man-te-kí-lha' }, fr: { w: 'beurre', p: 'bêr' }, en: { w: 'butter', p: 'bâ-ter' }, it: { w: 'burro', p: 'bú-ro' } },
-      { pt: 'presunto', es: { w: 'jamón', p: 'ha-môn' }, fr: { w: 'jambon', p: 'jam-bôn' }, en: { w: 'ham', p: 'rém' }, it: { w: 'prosciutto', p: 'pro-shú-to' } },
-      { pt: 'salame', es: { w: 'salchichón', p: 'sal-tchi-tchôn' }, fr: { w: 'saucisson', p: 'sô-si-sôn' }, en: { w: 'salami', p: 'sa-lá-mi' }, it: { w: 'salame', p: 'sa-lá-me' } },
-      { pt: 'bacon', es: { w: 'tocino', p: 'to-cí-no' }, fr: { w: 'lardons', p: 'lar-dôn' }, en: { w: 'bacon', p: 'bêi-kân' }, it: { w: 'pancetta', p: 'pan-tchê-ta' } },
-      { pt: 'linguiça', es: { w: 'salchicha', p: 'sal-tchí-tcha' }, fr: { w: 'saucisse', p: 'sô-sís' }, en: { w: 'sausage', p: 'só-sêj' }, it: { w: 'salsiccia', p: 'sal-sí-tcha' } },
-      { pt: 'bife', es: { w: 'filete', p: 'fi-lê-te' }, fr: { w: 'steak', p: 'sték' }, en: { w: 'steak', p: 'stêik' }, it: { w: 'bistecca', p: 'bis-tê-ca' } },
-      { pt: 'porco', es: { w: 'cerdo', p: 'cêr-do' }, fr: { w: 'porc', p: 'pórk' }, en: { w: 'pork', p: 'pórk' }, it: { w: 'maiale', p: 'ma-iá-le' } },
-      { pt: 'cordeiro', es: { w: 'cordero', p: 'cor-dê-ro' }, fr: { w: 'agneau', p: 'a-nhô' }, en: { w: 'lamb', p: 'lém' }, it: { w: 'agnello', p: 'a-nhê-lo' } },
-      { pt: 'pato', es: { w: 'pato', p: 'pá-to' }, fr: { w: 'canard', p: 'ca-nár' }, en: { w: 'duck', p: 'dâk' }, it: { w: 'anatra', p: 'á-na-tra' } },
-      { pt: 'camarão', es: { w: 'gamba', p: 'gám-ba' }, fr: { w: 'crevette', p: 'crê-vét' }, en: { w: 'shrimp', p: 'shrímp' }, it: { w: 'gambero', p: 'gám-be-ro' } },
-      { pt: 'salmão', es: { w: 'salmón', p: 'sal-môn' }, fr: { w: 'saumon', p: 'sô-môn' }, en: { w: 'salmon', p: 'sé-mân' }, it: { w: 'salmone', p: 'sal-mô-ne' } },
-      { pt: 'atum', es: { w: 'atún', p: 'a-tún' }, fr: { w: 'thon', p: 'tôn' }, en: { w: 'tuna', p: 'tiú-na' }, it: { w: 'tonno', p: 'tô-no' } },
-      { pt: 'lula', es: { w: 'calamar', p: 'ca-la-már' }, fr: { w: 'calamar', p: 'ca-la-már' }, en: { w: 'squid', p: 'skuíd' }, it: { w: 'calamaro', p: 'ca-la-má-ro' } },
-      { pt: 'marisco', es: { w: 'marisco', p: 'ma-rís-co' }, fr: { w: 'fruits de mer', p: 'fruí dê mér' }, en: { w: 'seafood', p: 'sí-fúd' }, it: { w: 'frutti di mare', p: 'frú-ti di má-re' } },
-      { pt: 'macarrão', es: { w: 'pasta', p: 'pás-ta' }, fr: { w: 'pâtes', p: 'pát' }, en: { w: 'pasta', p: 'pás-ta' }, it: { w: 'pasta', p: 'pás-ta' } },
-      { pt: 'pizza', es: { w: 'pizza', p: 'pít-za' }, fr: { w: 'pizza', p: 'pít-za' }, en: { w: 'pizza', p: 'pít-sa' }, it: { w: 'pizza', p: 'pít-tza' } },
-      { pt: 'hambúrguer', es: { w: 'hamburguesa', p: 'am-bur-guê-sa' }, fr: { w: 'hamburger', p: 'am-biur-guêr' }, en: { w: 'burger', p: 'bâr-guer' }, it: { w: 'hamburger', p: 'am-bur-guêr' } },
-      { pt: 'sanduíche', es: { w: 'bocadillo', p: 'bo-ca-dí-lho' }, fr: { w: 'sandwich', p: 'sând-uítch' }, en: { w: 'sandwich', p: 'sénd-uítch' }, it: { w: 'panino', p: 'pa-ní-no' } },
-      { pt: 'torrada', es: { w: 'tostada', p: 'tos-tá-da' }, fr: { w: 'pain grillé', p: 'pân gri-iê' }, en: { w: 'toast', p: 'tôust' }, it: { w: 'pane tostato', p: 'pá-ne tos-tá-to' } },
-      { pt: 'bolo', es: { w: 'tarta', p: 'tár-ta' }, fr: { w: 'gâteau', p: 'ga-tô' }, en: { w: 'cake', p: 'kêik' }, it: { w: 'torta', p: 'tór-ta' } },
-      { pt: 'biscoito', es: { w: 'galleta', p: 'ga-lhê-ta' }, fr: { w: 'biscuit', p: 'bis-kuí' }, en: { w: 'biscuit', p: 'bís-kit' }, it: { w: 'biscotto', p: 'bis-cô-to' } },
-      { pt: 'chocolate', es: { w: 'chocolate', p: 'tcho-co-lá-te' }, fr: { w: 'chocolat', p: 'sho-co-lá' }, en: { w: 'chocolate', p: 'tchó-co-lat' }, it: { w: 'cioccolato', p: 'tcho-co-lá-to' } },
-      { pt: 'mel', es: { w: 'miel', p: 'mi-él' }, fr: { w: 'miel', p: 'mi-él' }, en: { w: 'honey', p: 'râ-ni' }, it: { w: 'miele', p: 'mi-ê-le' } },
-      { pt: 'geleia', es: { w: 'mermelada', p: 'mer-me-lá-da' }, fr: { w: 'confiture', p: 'con-fi-tiúr' }, en: { w: 'jam', p: 'jém' }, it: { w: 'marmellata', p: 'mar-me-lá-ta' } },
-      { pt: 'molho', es: { w: 'salsa', p: 'sál-sa' }, fr: { w: 'sauce', p: 'sôs' }, en: { w: 'sauce', p: 'sós' }, it: { w: 'salsa', p: 'sál-sa' } },
-      { pt: 'maionese', es: { w: 'mayonesa', p: 'ma-io-nê-sa' }, fr: { w: 'mayonnaise', p: 'ma-io-néz' }, en: { w: 'mayonnaise', p: 'mêi-o-nêiz' }, it: { w: 'maionese', p: 'ma-io-nê-ze' } },
-      { pt: 'mostarda', es: { w: 'mostaza', p: 'mos-tá-za' }, fr: { w: 'moutarde', p: 'mu-tárd' }, en: { w: 'mustard', p: 'mâs-tard' }, it: { w: 'senape', p: 'sê-na-pe' } },
-      { pt: 'vinagre', es: { w: 'vinagre', p: 'vi-ná-gre' }, fr: { w: 'vinaigre', p: 'vi-né-grê' }, en: { w: 'vinegar', p: 'ví-ni-gar' }, it: { w: 'aceto', p: 'a-tchê-to' } },
-      { pt: 'alho', es: { w: 'ajo', p: 'á-ho' }, fr: { w: 'ail', p: 'ái' }, en: { w: 'garlic', p: 'gár-lik' }, it: { w: 'aglio', p: 'á-lho' } },
-      { pt: 'cebola', es: { w: 'cebolla', p: 'ce-bô-lha' }, fr: { w: 'oignon', p: 'o-nhôn' }, en: { w: 'onion', p: 'â-niân' }, it: { w: 'cipolla', p: 'tchi-pô-la' } },
-      { pt: 'tomate', es: { w: 'tomate', p: 'to-má-te' }, fr: { w: 'tomate', p: 'to-mát' }, en: { w: 'tomato', p: 'to-má-tou' }, it: { w: 'pomodoro', p: 'po-mo-dô-ro' } },
-      { pt: 'alface', es: { w: 'lechuga', p: 'le-tchú-ga' }, fr: { w: 'laitue', p: 'le-tiú' }, en: { w: 'lettuce', p: 'lé-tis' }, it: { w: 'lattuga', p: 'la-tú-ga' } },
-      { pt: 'cenoura', es: { w: 'zanahoria', p: 'za-na-ô-ria' }, fr: { w: 'carotte', p: 'ca-rót' }, en: { w: 'carrot', p: 'ké-rât' }, it: { w: 'carota', p: 'ca-rô-ta' } },
-      { pt: 'pepino', es: { w: 'pepino', p: 'pe-pí-no' }, fr: { w: 'concombre', p: 'con-côm-brê' }, en: { w: 'cucumber', p: 'kiú-câm-ber' }, it: { w: 'cetriolo', p: 'tche-tri-ô-lo' } },
-      { pt: 'cogumelo', es: { w: 'champiñón', p: 'tcham-pi-nhôn' }, fr: { w: 'champignon', p: 'cham-pi-nhôn' }, en: { w: 'mushroom', p: 'mâsh-rum' }, it: { w: 'fungo', p: 'fún-go' } },
-      { pt: 'berinjela', es: { w: 'berenjena', p: 'be-ren-hê-na' }, fr: { w: 'aubergine', p: 'ô-ber-jín' }, en: { w: 'aubergine', p: 'ôu-ber-jín' }, it: { w: 'melanzana', p: 'me-lan-dzá-na' } },
-      { pt: 'abobrinha', es: { w: 'calabacín', p: 'ca-la-ba-cín' }, fr: { w: 'courgette', p: 'cur-jét' }, en: { w: 'courgette', p: 'cur-jét' }, it: { w: 'zucchina', p: 'dzú-ki-na' } },
-      { pt: 'milho', es: { w: 'maíz', p: 'ma-íz' }, fr: { w: 'maïs', p: 'ma-ís' }, en: { w: 'sweetcorn', p: 'suít-córn' }, it: { w: 'mais', p: 'má-is' } },
-      { pt: 'maçã', es: { w: 'manzana', p: 'man-zá-na' }, fr: { w: 'pomme', p: 'póm' }, en: { w: 'apple', p: 'é-pol' }, it: { w: 'mela', p: 'mê-la' } },
-      { pt: 'banana', es: { w: 'plátano', p: 'plá-ta-no' }, fr: { w: 'banane', p: 'ba-nán' }, en: { w: 'banana', p: 'ba-ná-na' }, it: { w: 'banana', p: 'ba-ná-na' } },
-      { pt: 'laranja', es: { w: 'naranja', p: 'na-rán-ha' }, fr: { w: 'orange', p: 'o-rânj' }, en: { w: 'orange', p: 'ó-rânj' }, it: { w: 'arancia', p: 'a-rán-tcha' } },
-      { pt: 'limão', es: { w: 'limón', p: 'li-môn' }, fr: { w: 'citron', p: 'si-trôn' }, en: { w: 'lemon', p: 'lé-mân' }, it: { w: 'limone', p: 'li-mô-ne' } },
-      { pt: 'morango', es: { w: 'fresa', p: 'frê-sa' }, fr: { w: 'fraise', p: 'fréz' }, en: { w: 'strawberry', p: 'stró-be-ri' }, it: { w: 'fragola', p: 'frá-go-la' } },
-      { pt: 'uva', es: { w: 'uva', p: 'ú-va' }, fr: { w: 'raisin', p: 're-zân' }, en: { w: 'grape', p: 'grêip' }, it: { w: 'uva', p: 'ú-va' } },
-      { pt: 'melancia', es: { w: 'sandía', p: 'san-dí-a' }, fr: { w: 'pastèque', p: 'pas-ték' }, en: { w: 'watermelon', p: 'uó-ter-mé-lân' }, it: { w: 'anguria', p: 'an-gú-ria' } },
-      { pt: 'abacaxi', es: { w: 'piña', p: 'pí-nha' }, fr: { w: 'ananas', p: 'a-na-nás' }, en: { w: 'pineapple', p: 'pái-né-pol' }, it: { w: 'ananas', p: 'á-na-nas' } },
-      { pt: 'azeitona', es: { w: 'aceituna', p: 'a-cêi-tú-na' }, fr: { w: 'olive', p: 'o-lív' }, en: { w: 'olive', p: 'ó-liv' }, it: { w: 'oliva', p: 'o-lí-va' } },
-      { pt: 'amendoim', es: { w: 'cacahuete', p: 'ca-ca-uê-te' }, fr: { w: 'cacahuète', p: 'ca-ca-uét' }, en: { w: 'peanut', p: 'pí-nât' }, it: { w: 'arachide', p: 'a-rá-ki-de' } },
-      { pt: 'nozes', es: { w: 'nueces', p: 'nuê-ces' }, fr: { w: 'noix', p: 'nuá' }, en: { w: 'walnuts', p: 'uól-nâts' }, it: { w: 'noci', p: 'nô-tchi' } },
-      { pt: 'castanha', es: { w: 'castaña', p: 'cas-tá-nha' }, fr: { w: 'châtaigne', p: 'sha-té-nhê' }, en: { w: 'chestnut', p: 'tchés-nât' }, it: { w: 'castagna', p: 'cas-tá-nha' } },
-      { pt: 'aveia', es: { w: 'avena', p: 'a-vê-na' }, fr: { w: 'avoine', p: 'a-vuán' }, en: { w: 'oats', p: 'ôuts' }, it: { w: 'avena', p: 'a-vê-na' } },
-      { pt: 'sem glúten', es: { w: 'sin gluten', p: 'sin glú-ten' }, fr: { w: 'sans gluten', p: 'sân gliu-tén' }, en: { w: 'gluten-free', p: 'glú-ten frí' }, it: { w: 'senza glutine', p: 'sên-tza glú-ti-ne' } },
-      { pt: 'sem lactose', es: { w: 'sin lactosa', p: 'sin lac-tô-sa' }, fr: { w: 'sans lactose', p: 'sân lac-tôz' }, en: { w: 'lactose-free', p: 'lék-tôuz frí' }, it: { w: 'senza lattosio', p: 'sên-tza la-tô-zio' } },
-      { pt: 'picante', es: { w: 'picante', p: 'pi-cán-te' }, fr: { w: 'épicé', p: 'ê-pi-sê' }, en: { w: 'spicy', p: 'spái-si' }, it: { w: 'piccante', p: 'pi-cán-te' } },
-      { pt: 'assado', es: { w: 'asado', p: 'a-sá-do' }, fr: { w: 'rôti', p: 'ro-tí' }, en: { w: 'roasted', p: 'rôus-ted' }, it: { w: 'arrosto', p: 'a-rôs-to' } },
-      { pt: 'frito', es: { w: 'frito', p: 'frí-to' }, fr: { w: 'frit', p: 'frí' }, en: { w: 'fried', p: 'fráid' }, it: { w: 'fritto', p: 'frí-to' } },
-      { pt: 'grelhado', es: { w: 'a la plancha', p: 'a la plán-tcha' }, fr: { w: 'grillé', p: 'gri-iê' }, en: { w: 'grilled', p: 'gríld' }, it: { w: 'alla griglia', p: 'á-la grí-lha' } },
-      { pt: 'cozido', es: { w: 'hervido', p: 'er-ví-do' }, fr: { w: 'bouilli', p: 'bu-ií' }, en: { w: 'boiled', p: 'bóild' }, it: { w: 'bollito', p: 'bo-lí-to' } },
-      { pt: 'cru', es: { w: 'crudo', p: 'crú-do' }, fr: { w: 'cru', p: 'criú' }, en: { w: 'raw', p: 'ró' }, it: { w: 'crudo', p: 'crú-do' } },
-      { pt: 'bem passado', es: { w: 'muy hecho', p: 'múi ê-tcho' }, fr: { w: 'bien cuit', p: 'biân cuí' }, en: { w: 'well done', p: 'uél dân' }, it: { w: 'ben cotto', p: 'bên cô-to' } },
-      { pt: 'ao ponto', es: { w: 'al punto', p: 'al pún-to' }, fr: { w: 'à point', p: 'a puân' }, en: { w: 'medium', p: 'mí-diâm' }, it: { w: 'a puntino', p: 'a pun-tí-no' } },
-      { pt: 'mal passado', es: { w: 'poco hecho', p: 'pô-co ê-tcho' }, fr: { w: 'saignant', p: 'se-nhân' }, en: { w: 'rare', p: 'rér' }, it: { w: 'al sangue', p: 'al sán-gue' } },
-      { pt: 'analgésico', es: { w: 'analgésico', p: 'a-nal-hê-si-co' }, fr: { w: 'analgésique', p: 'a-nal-jê-zík' }, en: { w: 'painkiller', p: 'pêin-kí-ler' }, it: { w: 'analgesico', p: 'a-nal-jê-zi-co' } },
-      { pt: 'anti-inflamatório', es: { w: 'antiinflamatorio', p: 'an-ti-in-fla-ma-tô-rio' }, fr: { w: 'anti-inflammatoire', p: 'an-ti-an-fla-ma-tuár' }, en: { w: 'anti-inflammatory', p: 'én-ti in-flé-ma-to-ri' }, it: { w: 'antinfiammatorio', p: 'an-tin-fia-ma-tô-rio' } },
-      { pt: 'antibiótico', es: { w: 'antibiótico', p: 'an-ti-bi-ô-ti-co' }, fr: { w: 'antibiotique', p: 'an-ti-bi-o-tík' }, en: { w: 'antibiotic', p: 'én-ti-bai-ó-tik' }, it: { w: 'antibiotico', p: 'an-ti-bi-ô-ti-co' } },
-      { pt: 'antitérmico', es: { w: 'antipirético', p: 'an-ti-pi-rê-ti-co' }, fr: { w: 'antipyrétique', p: 'an-ti-pi-rê-tík' }, en: { w: 'fever reducer', p: 'fí-ver ri-diú-ser' }, it: { w: 'antipiretico', p: 'an-ti-pi-rê-ti-co' } },
-      { pt: 'antialérgico', es: { w: 'antihistamínico', p: 'an-ti-is-ta-mí-ni-co' }, fr: { w: 'antihistaminique', p: 'an-ti-is-ta-mi-ník' }, en: { w: 'antihistamine', p: 'én-ti-rís-ta-min' }, it: { w: 'antistaminico', p: 'an-tis-ta-mí-ni-co' } },
-      { pt: 'antisséptico', es: { w: 'antiséptico', p: 'an-ti-sép-ti-co' }, fr: { w: 'antiseptique', p: 'an-ti-sep-tík' }, en: { w: 'antiseptic', p: 'én-ti-sép-tik' }, it: { w: 'antisettico', p: 'an-ti-sê-ti-co' } },
-      { pt: 'pomada', es: { w: 'pomada', p: 'po-má-da' }, fr: { w: 'pommade', p: 'po-mád' }, en: { w: 'ointment', p: 'óint-ment' }, it: { w: 'pomata', p: 'po-má-ta' } },
-      { pt: 'creme', es: { w: 'crema', p: 'crê-ma' }, fr: { w: 'crème', p: 'crém' }, en: { w: 'cream', p: 'crím' }, it: { w: 'crema', p: 'crê-ma' } },
-      { pt: 'xarope', es: { w: 'jarabe', p: 'ha-rá-be' }, fr: { w: 'sirop', p: 'si-rô' }, en: { w: 'syrup', p: 'sí-râp' }, it: { w: 'sciroppo', p: 'shi-rô-po' } },
-      { pt: 'comprimido', es: { w: 'pastilla', p: 'pas-tí-lha' }, fr: { w: 'comprimé', p: 'con-pri-mê' }, en: { w: 'tablet', p: 'té-blet' }, it: { w: 'compressa', p: 'com-prê-sa' } },
-      { pt: 'cápsula', es: { w: 'cápsula', p: 'cáp-su-la' }, fr: { w: 'gélule', p: 'jê-liúl' }, en: { w: 'capsule', p: 'kép-siul' }, it: { w: 'capsula', p: 'cáp-su-la' } },
-      { pt: 'gota', es: { w: 'gota', p: 'gô-ta' }, fr: { w: 'goutte', p: 'gút' }, en: { w: 'drop', p: 'dróp' }, it: { w: 'goccia', p: 'gô-tcha' } },
-      { pt: 'spray nasal', es: { w: 'espray nasal', p: 'es-prái na-sál' }, fr: { w: 'spray nasal', p: 'spré na-zál' }, en: { w: 'nasal spray', p: 'nêi-zal sprêi' }, it: { w: 'spray nasale', p: 'sprái na-zá-le' } },
-      { pt: 'colírio', es: { w: 'colirio', p: 'co-lí-rio' }, fr: { w: 'collyre', p: 'co-lír' }, en: { w: 'eye drops', p: 'ái dróps' }, it: { w: 'collirio', p: 'co-lí-rio' } },
-      { pt: 'curativo', es: { w: 'tirita', p: 'ti-rí-ta' }, fr: { w: 'pansement', p: 'pan-sê-mân' }, en: { w: 'plaster', p: 'plás-ter' }, it: { w: 'cerotto', p: 'tche-rô-to' } },
-      { pt: 'gaze', es: { w: 'gasa', p: 'gá-sa' }, fr: { w: 'gaze', p: 'gáz' }, en: { w: 'gauze', p: 'góz' }, it: { w: 'garza', p: 'gár-dza' } },
-      { pt: 'esparadrapo', es: { w: 'esparadrapo', p: 'es-pa-ra-drá-po' }, fr: { w: 'sparadrap', p: 'spa-ra-drá' }, en: { w: 'medical tape', p: 'mé-di-col têip' }, it: { w: 'cerotto a nastro', p: 'tche-rô-to a nás-tro' } },
-      { pt: 'algodão', es: { w: 'algodón', p: 'al-go-dôn' }, fr: { w: 'coton', p: 'co-tôn' }, en: { w: 'cotton wool', p: 'có-tân uúl' }, it: { w: 'cotone', p: 'co-tô-ne' } },
-      { pt: 'álcool', es: { w: 'alcohol', p: 'al-co-ól' }, fr: { w: 'alcool', p: 'al-cól' }, en: { w: 'rubbing alcohol', p: 'râ-bin él-co-rol' }, it: { w: 'alcol', p: 'ál-col' } },
-      { pt: 'álcool em gel', es: { w: 'gel hidroalcohólico', p: 'hél i-dro-al-co-ô-li-co' }, fr: { w: 'gel hydroalcoolique', p: 'jél i-dro-al-co-o-lík' }, en: { w: 'hand sanitiser', p: 'rénd sé-ni-tai-zer' }, it: { w: 'gel igienizzante', p: 'jél i-dje-ni-tzán-te' } },
-      { pt: 'termômetro', es: { w: 'termómetro', p: 'ter-mô-me-tro' }, fr: { w: 'thermomètre', p: 'ter-mo-mé-trê' }, en: { w: 'thermometer', p: 'ther-mó-me-ter' }, it: { w: 'termometro', p: 'ter-mô-me-tro' } },
-      { pt: 'receita médica', es: { w: 'receta médica', p: 're-cê-ta mê-di-ca' }, fr: { w: 'ordonnance', p: 'or-do-nân-sê' }, en: { w: 'prescription', p: 'pris-kríp-shân' }, it: { w: 'ricetta medica', p: 'ri-tchê-ta mê-di-ca' } },
-      { pt: 'dor de cabeça', es: { w: 'dolor de cabeza', p: 'do-lór de ca-bê-ça' }, fr: { w: 'mal de tête', p: 'mál dê tét' }, en: { w: 'headache', p: 'ré-dêik' }, it: { w: 'mal di testa', p: 'mál di tês-ta' } },
-      { pt: 'dor de garganta', es: { w: 'dolor de garganta', p: 'do-lór de gar-gán-ta' }, fr: { w: 'mal de gorge', p: 'mál dê górj' }, en: { w: 'sore throat', p: 'sór thrôut' }, it: { w: 'mal di gola', p: 'mál di gô-la' } },
-      { pt: 'dor de estômago', es: { w: 'dolor de estómago', p: 'do-lór de es-tô-ma-go' }, fr: { w: 'mal d\'estomac', p: 'mál des-to-má' }, en: { w: 'stomach ache', p: 'stâ-mak êik' }, it: { w: 'mal di stomaco', p: 'mál di stô-ma-co' } },
-      { pt: 'dor nas costas', es: { w: 'dolor de espalda', p: 'do-lór de es-pál-da' }, fr: { w: 'mal de dos', p: 'mál dê dô' }, en: { w: 'backache', p: 'bék-êik' }, it: { w: 'mal di schiena', p: 'mál di skiê-na' } },
-      { pt: 'dor de dente', es: { w: 'dolor de muelas', p: 'do-lór de muê-las' }, fr: { w: 'mal aux dents', p: 'mál ô dân' }, en: { w: 'toothache', p: 'túth-êik' }, it: { w: 'mal di denti', p: 'mál di dên-ti' } },
-      { pt: 'náusea', es: { w: 'náuseas', p: 'náu-se-as' }, fr: { w: 'nausée', p: 'nô-zê' }, en: { w: 'nausea', p: 'nó-zia' }, it: { w: 'nausea', p: 'náu-ze-a' } },
-      { pt: 'vômito', es: { w: 'vómito', p: 'vô-mi-to' }, fr: { w: 'vomissement', p: 'vo-mis-mân' }, en: { w: 'vomiting', p: 'vó-mi-tin' }, it: { w: 'vomito', p: 'vô-mi-to' } },
-      { pt: 'diarreia', es: { w: 'diarrea', p: 'di-a-rê-a' }, fr: { w: 'diarrhée', p: 'di-a-rê' }, en: { w: 'diarrhoea', p: 'dai-a-rí-a' }, it: { w: 'diarrea', p: 'di-a-rê-a' } },
-      { pt: 'azia', es: { w: 'acidez', p: 'a-ci-dês' }, fr: { w: 'brûlures d\'estomac', p: 'briu-liúr des-to-má' }, en: { w: 'heartburn', p: 'rárt-bârn' }, it: { w: 'bruciore di stomaco', p: 'bru-tchô-re di stô-ma-co' } },
-      { pt: 'tosse', es: { w: 'tos', p: 'tôs' }, fr: { w: 'toux', p: 'tú' }, en: { w: 'cough', p: 'cóf' }, it: { w: 'tosse', p: 'tô-se' } },
-      { pt: 'gripe', es: { w: 'gripe', p: 'grí-pe' }, fr: { w: 'grippe', p: 'gríp' }, en: { w: 'flu', p: 'flú' }, it: { w: 'influenza', p: 'in-flu-ên-tza' } },
-      { pt: 'resfriado', es: { w: 'resfriado', p: 'res-fri-á-do' }, fr: { w: 'rhume', p: 'riúm' }, en: { w: 'cold', p: 'côuld' }, it: { w: 'raffreddore', p: 'ra-fre-dô-re' } },
-      { pt: 'picada de inseto', es: { w: 'picadura de insecto', p: 'pi-ca-dú-ra de in-séc-to' }, fr: { w: 'piqûre d\'insecte', p: 'pi-kiúr dan-séct' }, en: { w: 'insect bite', p: 'ín-sect báit' }, it: { w: 'puntura d\'insetto', p: 'pun-tú-ra din-sê-to' } },
-      { pt: 'queimadura', es: { w: 'quemadura', p: 'ke-ma-dú-ra' }, fr: { w: 'brûlure', p: 'briu-liúr' }, en: { w: 'burn', p: 'bârn' }, it: { w: 'scottatura', p: 'sco-ta-tú-ra' } },
-      { pt: 'bolha no pé', es: { w: 'ampolla', p: 'am-pô-lha' }, fr: { w: 'ampoule', p: 'am-púl' }, en: { w: 'blister', p: 'blís-ter' }, it: { w: 'vescica', p: 've-shí-ca' } },
-      { pt: 'torção', es: { w: 'esguince', p: 'es-guín-ce' }, fr: { w: 'entorse', p: 'an-tórs' }, en: { w: 'sprain', p: 'sprêin' }, it: { w: 'distorsione', p: 'dis-tor-si-ô-ne' } },
-      { pt: 'tontura', es: { w: 'mareo', p: 'ma-rê-o' }, fr: { w: 'vertige', p: 'ver-tíj' }, en: { w: 'dizziness', p: 'dí-zi-nes' }, it: { w: 'vertigine', p: 'ver-tí-dji-ne' } },
-      { pt: 'insônia', es: { w: 'insomnio', p: 'in-sôm-nio' }, fr: { w: 'insomnie', p: 'an-som-ní' }, en: { w: 'insomnia', p: 'in-sóm-nia' }, it: { w: 'insonnia', p: 'in-sô-nia' } },
-      { pt: 'pressão alta', es: { w: 'tensión alta', p: 'ten-si-ôn ál-ta' }, fr: { w: 'hypertension', p: 'i-per-tan-si-ôn' }, en: { w: 'high blood pressure', p: 'rái blâd pré-sher' }, it: { w: 'pressione alta', p: 'pre-si-ô-ne ál-ta' } },
-      { pt: 'inalador', es: { w: 'inhalador', p: 'i-na-la-dór' }, fr: { w: 'inhalateur', p: 'i-na-la-têr' }, en: { w: 'inhaler', p: 'in-rêi-ler' }, it: { w: 'inalatore', p: 'i-na-la-tô-re' } },
-      { pt: 'protetor solar', es: { w: 'protector solar', p: 'pro-tec-tór so-lár' }, fr: { w: 'crème solaire', p: 'crém so-lér' }, en: { w: 'sunscreen', p: 'sân-scrín' }, it: { w: 'crema solare', p: 'crê-ma so-lá-re' } },
-      { pt: 'hidratante', es: { w: 'crema hidratante', p: 'crê-ma i-dra-tán-te' }, fr: { w: 'crème hydratante', p: 'crém i-dra-tânt' }, en: { w: 'moisturiser', p: 'móis-tche-rai-zer' }, it: { w: 'crema idratante', p: 'crê-ma i-dra-tán-te' } },
-      { pt: 'protetor labial', es: { w: 'bálsamo labial', p: 'bál-sa-mo la-bi-ál' }, fr: { w: 'baume à lèvres', p: 'bôm a lé-vrê' }, en: { w: 'lip balm', p: 'líp bám' }, it: { w: 'burrocacao', p: 'bu-ro-ca-cáo' } },
-      { pt: 'repelente', es: { w: 'repelente', p: 're-pe-lên-te' }, fr: { w: 'répulsif', p: 'rê-piul-síf' }, en: { w: 'insect repellent', p: 'ín-sect ri-pé-lent' }, it: { w: 'repellente', p: 're-pe-lên-te' } },
-      { pt: 'desodorante', es: { w: 'desodorante', p: 'de-so-do-rán-te' }, fr: { w: 'déodorant', p: 'dê-o-do-rân' }, en: { w: 'deodorant', p: 'di-ôu-do-rant' }, it: { w: 'deodorante', p: 'de-o-do-rán-te' } },
-      { pt: 'shampoo', es: { w: 'champú', p: 'tcham-pú' }, fr: { w: 'shampooing', p: 'cham-puân' }, en: { w: 'shampoo', p: 'shém-pú' }, it: { w: 'shampoo', p: 'shám-pu' } },
-      { pt: 'condicionador', es: { w: 'acondicionador', p: 'a-con-di-cio-na-dór' }, fr: { w: 'après-shampooing', p: 'a-pré cham-puân' }, en: { w: 'conditioner', p: 'kân-dí-shâ-ner' }, it: { w: 'balsamo', p: 'bál-sa-mo' } },
-      { pt: 'sabonete', es: { w: 'jabón', p: 'ha-bôn' }, fr: { w: 'savon', p: 'sa-vôn' }, en: { w: 'soap', p: 'sôup' }, it: { w: 'sapone', p: 'sa-pô-ne' } },
-      { pt: 'pasta de dente', es: { w: 'pasta de dientes', p: 'pás-ta de di-ên-tes' }, fr: { w: 'dentifrice', p: 'dan-ti-frís' }, en: { w: 'toothpaste', p: 'túth-pêist' }, it: { w: 'dentifricio', p: 'den-ti-frí-tcho' } },
-      { pt: 'escova de dente', es: { w: 'cepillo de dientes', p: 'ce-pí-lho de di-ên-tes' }, fr: { w: 'brosse à dents', p: 'brós a dân' }, en: { w: 'toothbrush', p: 'túth-brâsh' }, it: { w: 'spazzolino', p: 'spa-tzo-lí-no' } },
-      { pt: 'fio dental', es: { w: 'hilo dental', p: 'í-lo den-tál' }, fr: { w: 'fil dentaire', p: 'fíl dan-tér' }, en: { w: 'dental floss', p: 'dén-tal flós' }, it: { w: 'filo interdentale', p: 'fí-lo in-ter-den-tá-le' } },
-      { pt: 'absorvente', es: { w: 'compresa', p: 'com-prê-sa' }, fr: { w: 'serviette hygiénique', p: 'ser-vi-ét i-ji-ê-ník' }, en: { w: 'sanitary pad', p: 'sé-ni-te-ri péd' }, it: { w: 'assorbente', p: 'a-sor-bên-te' } },
-      { pt: 'tampão', es: { w: 'tampón', p: 'tam-pôn' }, fr: { w: 'tampon', p: 'tam-pôn' }, en: { w: 'tampon', p: 'tém-pân' }, it: { w: 'tampone', p: 'tam-pô-ne' } },
-      { pt: 'preservativo', es: { w: 'preservativo', p: 'pre-ser-va-tí-vo' }, fr: { w: 'préservatif', p: 'prê-zer-va-tíf' }, en: { w: 'condom', p: 'cón-dâm' }, it: { w: 'preservativo', p: 'pre-zer-va-tí-vo' } },
-      { pt: 'lenço de papel', es: { w: 'pañuelo de papel', p: 'pa-nhuê-lo de pa-pél' }, fr: { w: 'mouchoir en papier', p: 'mu-chuár an pa-pi-ê' }, en: { w: 'tissue', p: 'tí-shú' }, it: { w: 'fazzoletto', p: 'fa-tzo-lê-to' } },
-      { pt: 'lenço umedecido', es: { w: 'toallita húmeda', p: 'to-a-lhí-ta ú-me-da' }, fr: { w: 'lingette humide', p: 'lan-jét iu-míd' }, en: { w: 'wet wipes', p: 'uét uáips' }, it: { w: 'salvietta umidificata', p: 'sal-vi-ê-ta u-mi-di-fi-cá-ta' } },
-      { pt: 'pinça', es: { w: 'pinzas', p: 'pín-zas' }, fr: { w: 'pince à épiler', p: 'pâns a ê-pi-lê' }, en: { w: 'tweezers', p: 'tuí-zers' }, it: { w: 'pinzette', p: 'pin-dzê-te' } },
-      { pt: 'tesoura', es: { w: 'tijeras', p: 'ti-hê-ras' }, fr: { w: 'ciseaux', p: 'si-zô' }, en: { w: 'scissors', p: 'sí-zors' }, it: { w: 'forbici', p: 'fór-bi-tchi' } },
-      { pt: 'lixa de unha', es: { w: 'lima de uñas', p: 'lí-ma de ú-nhas' }, fr: { w: 'lime à ongles', p: 'lím a ôn-glê' }, en: { w: 'nail file', p: 'nêil fáil' }, it: { w: 'lima per unghie', p: 'lí-ma per ún-guie' } },
-      { pt: 'lente de contato', es: { w: 'lentilla', p: 'len-tí-lha' }, fr: { w: 'lentille de contact', p: 'lan-tí dê con-táct' }, en: { w: 'contact lens', p: 'cón-tect léns' }, it: { w: 'lente a contatto', p: 'lên-te a con-tá-to' } },
-      { pt: 'solução para lentes', es: { w: 'líquido para lentillas', p: 'lí-ki-do pá-ra len-tí-lhas' }, fr: { w: 'solution pour lentilles', p: 'so-liu-si-ôn pur lan-tí' }, en: { w: 'contact lens solution', p: 'cón-tect léns so-lú-shân' }, it: { w: 'soluzione per lenti', p: 'so-lu-tzi-ô-ne per lên-ti' } },
-      { pt: 'óculos', es: { w: 'gafas', p: 'gá-fas' }, fr: { w: 'lunettes', p: 'liu-nét' }, en: { w: 'glasses', p: 'glé-sis' }, it: { w: 'occhiali', p: 'o-kiá-li' } }
+      { pt: 'água', es: { w: 'agua', p: 'á-gua' }, ca: { w: 'aigua', p: 'ái-gua' }, fr: { w: 'eau', p: 'ô' }, en: { w: 'water', p: 'uó-ter' }, it: { w: 'acqua', p: 'ác-qua' } },
+      { pt: 'banheiro', es: { w: 'baño', p: 'bâ-nho' }, ca: { w: 'bany', p: 'bênh' }, fr: { w: 'toilettes', p: 'tuá-lét' }, en: { w: 'toilet', p: 'tói-let' }, it: { w: 'bagno', p: 'bâ-nho' } },
+      { pt: 'obrigado', es: { w: 'gracias', p: 'grá-ci-as' }, ca: { w: 'gràcies', p: 'grá-si-es' }, fr: { w: 'merci', p: 'mer-sí' }, en: { w: 'thank you', p: 'thénk iu' }, it: { w: 'grazie', p: 'grá-tzie' } },
+      { pt: 'por favor', es: { w: 'por favor', p: 'por fa-vór' }, ca: { w: 'si us plau', p: 'si us pláu' }, fr: { w: "s'il vous plaît", p: 'sil vu plé' }, en: { w: 'please', p: 'plíz' }, it: { w: 'per favore', p: 'per fa-vô-re' } },
+      { pt: 'desculpe', es: { w: 'disculpe', p: 'dis-cúl-pe' }, ca: { w: 'disculpi', p: 'dis-cúl-pi' }, fr: { w: 'pardon', p: 'par-dôn' }, en: { w: 'sorry', p: 'só-ri' }, it: { w: 'mi scusi', p: 'mi scú-zi' } },
+      { pt: 'olá', es: { w: 'hola', p: 'ô-la' }, ca: { w: 'hola', p: 'ô-la' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'hello', p: 're-lôu' }, it: { w: 'ciao', p: 'tcháo' } },
+      { pt: 'tchau', es: { w: 'adiós', p: 'a-di-ôs' }, ca: { w: 'adéu', p: 'a-dêu' }, fr: { w: 'au revoir', p: 'ô rê-vuár' }, en: { w: 'goodbye', p: 'gud-bái' }, it: { w: 'arrivederci', p: 'a-ri-ve-dêr-tchi' } },
+      { pt: 'sim', es: { w: 'sí', p: 'sí' }, ca: { w: 'sí', p: 'sí' }, fr: { w: 'oui', p: 'uí' }, en: { w: 'yes', p: 'iés' }, it: { w: 'sì', p: 'sí' } },
+      { pt: 'não', es: { w: 'no', p: 'nô' }, ca: { w: 'no', p: 'nô' }, fr: { w: 'non', p: 'nôn' }, en: { w: 'no', p: 'nôu' }, it: { w: 'no', p: 'nô' } },
+      { pt: 'ajuda', es: { w: 'ayuda', p: 'a-iú-da' }, ca: { w: 'ajuda', p: 'a-jú-da' }, fr: { w: 'aide', p: 'éd' }, en: { w: 'help', p: 'rélp' }, it: { w: 'aiuto', p: 'a-iú-to' } },
+      { pt: 'hoje', es: { w: 'hoy', p: 'ôi' }, ca: { w: 'avui', p: 'a-vúi' }, fr: { w: "aujourd'hui", p: 'ô-jur-duí' }, en: { w: 'today', p: 'tu-dêi' }, it: { w: 'oggi', p: 'ô-dji' } },
+      { pt: 'amanhã', es: { w: 'mañana', p: 'ma-nhá-na' }, ca: { w: 'demà', p: 'de-má' }, fr: { w: 'demain', p: 'dê-mân' }, en: { w: 'tomorrow', p: 'tu-mó-rou' }, it: { w: 'domani', p: 'do-má-ni' } },
+      { pt: 'ontem', es: { w: 'ayer', p: 'a-iêr' }, ca: { w: 'ahir', p: 'a-ír' }, fr: { w: 'hier', p: 'i-ér' }, en: { w: 'yesterday', p: 'iés-ter-dêi' }, it: { w: 'ieri', p: 'i-ê-ri' } },
+      { pt: 'agora', es: { w: 'ahora', p: 'a-ô-ra' }, ca: { w: 'ara', p: 'á-ra' }, fr: { w: 'maintenant', p: 'mân-tê-nân' }, en: { w: 'now', p: 'náu' }, it: { w: 'adesso', p: 'a-dê-so' } },
+      { pt: 'cerveja', es: { w: 'cerveza', p: 'cer-vê-ça' }, ca: { w: 'cervesa', p: 'cer-vê-za' }, fr: { w: 'bière', p: 'bi-ér' }, en: { w: 'beer', p: 'bír' }, it: { w: 'birra', p: 'bí-ra' } },
+      { pt: 'vinho', es: { w: 'vino', p: 'ví-no' }, ca: { w: 'vi', p: 'ví' }, fr: { w: 'vin', p: 'vân' }, en: { w: 'wine', p: 'uáin' }, it: { w: 'vino', p: 'ví-no' } },
+      { pt: 'refrigerante', es: { w: 'refresco', p: 're-frês-co' }, ca: { w: 'refresc', p: 're-frésk' }, fr: { w: 'soda', p: 'sô-dá' }, en: { w: 'soft drink', p: 'sóft drínk' }, it: { w: 'bibita', p: 'bí-bi-ta' } },
+      { pt: 'café', es: { w: 'café', p: 'ca-fé' }, ca: { w: 'cafè', p: 'ca-fé' }, fr: { w: 'café', p: 'ca-fé' }, en: { w: 'coffee', p: 'có-fi' }, it: { w: 'caffè', p: 'ca-fé' } },
+      { pt: 'chá', es: { w: 'té', p: 'tê' }, ca: { w: 'te', p: 'tê' }, fr: { w: 'thé', p: 'tê' }, en: { w: 'tea', p: 'tí' }, it: { w: 'tè', p: 'tê' } },
+      { pt: 'leite', es: { w: 'leche', p: 'lê-tche' }, ca: { w: 'llet', p: 'lhêt' }, fr: { w: 'lait', p: 'lé' }, en: { w: 'milk', p: 'mílk' }, it: { w: 'latte', p: 'lá-te' } },
+      { pt: 'pão', es: { w: 'pan', p: 'pân' }, ca: { w: 'pa', p: 'pá' }, fr: { w: 'pain', p: 'pân' }, en: { w: 'bread', p: 'bréd' }, it: { w: 'pane', p: 'pá-ne' } },
+      { pt: 'queijo', es: { w: 'queso', p: 'kê-so' }, ca: { w: 'formatge', p: 'for-má-tje' }, fr: { w: 'fromage', p: 'fro-máj' }, en: { w: 'cheese', p: 'tchíz' }, it: { w: 'formaggio', p: 'for-má-djo' } },
+      { pt: 'carne', es: { w: 'carne', p: 'cár-ne' }, ca: { w: 'carn', p: 'cárn' }, fr: { w: 'viande', p: 'vi-ând' }, en: { w: 'meat', p: 'mít' }, it: { w: 'carne', p: 'cár-ne' } },
+      { pt: 'frango', es: { w: 'pollo', p: 'pô-lho' }, ca: { w: 'pollastre', p: 'po-lhás-tre' }, fr: { w: 'poulet', p: 'pu-lé' }, en: { w: 'chicken', p: 'tchí-ken' }, it: { w: 'pollo', p: 'pô-lo' } },
+      { pt: 'peixe', es: { w: 'pescado', p: 'pes-cá-do' }, ca: { w: 'peix', p: 'pêish' }, fr: { w: 'poisson', p: 'puá-sôn' }, en: { w: 'fish', p: 'físh' }, it: { w: 'pesce', p: 'pê-she' } },
+      { pt: 'ovo', es: { w: 'huevo', p: 'uê-vo' }, ca: { w: 'ou', p: 'ôu' }, fr: { w: 'œuf', p: 'êf' }, en: { w: 'egg', p: 'ég' }, it: { w: 'uovo', p: 'uô-vo' } },
+      { pt: 'salada', es: { w: 'ensalada', p: 'en-sa-lá-da' }, ca: { w: 'amanida', p: 'a-ma-ní-da' }, fr: { w: 'salade', p: 'sa-lád' }, en: { w: 'salad', p: 'sé-lâd' }, it: { w: 'insalata', p: 'in-sa-lá-ta' } },
+      { pt: 'fruta', es: { w: 'fruta', p: 'frú-ta' }, ca: { w: 'fruita', p: 'frúi-ta' }, fr: { w: 'fruit', p: 'fruí' }, en: { w: 'fruit', p: 'frút' }, it: { w: 'frutta', p: 'frú-ta' } },
+      { pt: 'sobremesa', es: { w: 'postre', p: 'pôs-tre' }, ca: { w: 'postres', p: 'pós-tres' }, fr: { w: 'dessert', p: 'dê-sér' }, en: { w: 'dessert', p: 'di-zêrt' }, it: { w: 'dolce', p: 'dôl-tche' } },
+      { pt: 'sorvete', es: { w: 'helado', p: 'e-lá-do' }, ca: { w: 'gelat', p: 'je-lát' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice cream', p: 'áis crím' }, it: { w: 'gelato', p: 'je-lá-to' } },
+      { pt: 'açúcar', es: { w: 'azúcar', p: 'a-zú-car' }, ca: { w: 'sucre', p: 'sú-cre' }, fr: { w: 'sucre', p: 'siú-crê' }, en: { w: 'sugar', p: 'shú-gar' }, it: { w: 'zucchero', p: 'dzú-ke-ro' } },
+      { pt: 'sal', es: { w: 'sal', p: 'sál' }, ca: { w: 'sal', p: 'sál' }, fr: { w: 'sel', p: 'sél' }, en: { w: 'salt', p: 'sólt' }, it: { w: 'sale', p: 'sá-le' } },
+      { pt: 'suco', es: { w: 'zumo', p: 'zú-mo' }, ca: { w: 'suc', p: 'súk' }, fr: { w: 'jus', p: 'jiú' }, en: { w: 'juice', p: 'jús' }, it: { w: 'succo', p: 'sú-co' } },
+      { pt: 'gelo', es: { w: 'hielo', p: 'iê-lo' }, ca: { w: 'gel', p: 'jél' }, fr: { w: 'glace', p: 'glás' }, en: { w: 'ice', p: 'áis' }, it: { w: 'ghiaccio', p: 'guiá-tcho' } },
+      { pt: 'cardápio', es: { w: 'carta', p: 'cár-ta' }, ca: { w: 'carta', p: 'cár-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'menu', p: 'mé-niu' }, it: { w: 'menu', p: 'me-nú' } },
+      { pt: 'conta', es: { w: 'cuenta', p: 'cuên-ta' }, ca: { w: 'compte', p: 'côm-te' }, fr: { w: 'addition', p: 'a-di-si-ôn' }, en: { w: 'bill', p: 'bíl' }, it: { w: 'conto', p: 'côn-to' } },
+      { pt: 'mesa', es: { w: 'mesa', p: 'mê-sa' }, ca: { w: 'taula', p: 'táu-la' }, fr: { w: 'table', p: 'tá-blê' }, en: { w: 'table', p: 'têi-bol' }, it: { w: 'tavolo', p: 'tá-vo-lo' } },
+      { pt: 'vegano', es: { w: 'vegano', p: 've-gá-no' }, ca: { w: 'vegà', p: 've-gá' }, fr: { w: 'végane', p: 'vê-gán' }, en: { w: 'vegan', p: 'ví-gân' }, it: { w: 'vegano', p: 've-gá-no' } },
+      { pt: 'alergia', es: { w: 'alergia', p: 'a-lér-hia' }, ca: { w: 'al·lèrgia', p: 'a-lér-ji-a' }, fr: { w: 'allergie', p: 'a-ler-jí' }, en: { w: 'allergy', p: 'á-ler-ji' }, it: { w: 'allergia', p: 'a-ler-jí-a' } },
+      { pt: 'aeroporto', es: { w: 'aeropuerto', p: 'a-e-ro-puêr-to' }, ca: { w: 'aeroport', p: 'a-e-ro-pórt' }, fr: { w: 'aéroport', p: 'a-ê-ro-pór' }, en: { w: 'airport', p: 'ér-pórt' }, it: { w: 'aeroporto', p: 'a-e-ro-pór-to' } },
+      { pt: 'passaporte', es: { w: 'pasaporte', p: 'pa-sa-pór-te' }, ca: { w: 'passaport', p: 'pa-sa-pórt' }, fr: { w: 'passeport', p: 'pas-pór' }, en: { w: 'passport', p: 'pás-pórt' }, it: { w: 'passaporto', p: 'pa-sa-pór-to' } },
+      { pt: 'mala', es: { w: 'maleta', p: 'ma-lê-ta' }, ca: { w: 'maleta', p: 'ma-lê-ta' }, fr: { w: 'valise', p: 'va-líz' }, en: { w: 'suitcase', p: 'sút-kêis' }, it: { w: 'valigia', p: 'va-lí-ja' } },
+      { pt: 'trem', es: { w: 'tren', p: 'trên' }, ca: { w: 'tren', p: 'trên' }, fr: { w: 'train', p: 'trân' }, en: { w: 'train', p: 'trêin' }, it: { w: 'treno', p: 'trê-no' } },
+      { pt: 'metrô', es: { w: 'metro', p: 'mê-tro' }, ca: { w: 'metro', p: 'mê-tro' }, fr: { w: 'métro', p: 'mê-trô' }, en: { w: 'underground', p: 'an-der-gráund' }, it: { w: 'metropolitana', p: 'me-tro-po-li-tá-na' } },
+      { pt: 'ônibus', es: { w: 'autobús', p: 'au-to-bús' }, ca: { w: 'autobús', p: 'au-to-bús' }, fr: { w: 'bus', p: 'biús' }, en: { w: 'bus', p: 'bâs' }, it: { w: 'autobus', p: 'áu-to-bus' } },
+      { pt: 'bilhete', es: { w: 'billete', p: 'bi-lhê-te' }, ca: { w: 'bitllet', p: 'bi-lhét' }, fr: { w: 'billet', p: 'bi-iê' }, en: { w: 'ticket', p: 'tí-ket' }, it: { w: 'biglietto', p: 'bi-lhê-to' } },
+      { pt: 'estação', es: { w: 'estación', p: 'es-ta-ci-ôn' }, ca: { w: 'estació', p: 'es-ta-si-ô' }, fr: { w: 'gare', p: 'gár' }, en: { w: 'station', p: 'stêi-shân' }, it: { w: 'stazione', p: 'sta-tzi-ô-ne' } },
+      { pt: 'esquerda', es: { w: 'izquierda', p: 'is-ki-êr-da' }, ca: { w: 'esquerra', p: 'es-kê-ra' }, fr: { w: 'gauche', p: 'gôsh' }, en: { w: 'left', p: 'léft' }, it: { w: 'sinistra', p: 'si-nís-tra' } },
+      { pt: 'direita', es: { w: 'derecha', p: 'de-rê-tcha' }, ca: { w: 'dreta', p: 'drê-ta' }, fr: { w: 'droite', p: 'druát' }, en: { w: 'right', p: 'ráit' }, it: { w: 'destra', p: 'dés-tra' } },
+      { pt: 'rua', es: { w: 'calle', p: 'cá-lhe' }, ca: { w: 'carrer', p: 'ca-rê' }, fr: { w: 'rue', p: 'riú' }, en: { w: 'street', p: 'strít' }, it: { w: 'via', p: 'ví-a' } },
+      { pt: 'praça', es: { w: 'plaza', p: 'plá-za' }, ca: { w: 'plaça', p: 'plá-sa' }, fr: { w: 'place', p: 'plás' }, en: { w: 'square', p: 'squér' }, it: { w: 'piazza', p: 'pi-á-tza' } },
+      { pt: 'perto', es: { w: 'cerca', p: 'cér-ca' }, ca: { w: 'a prop', p: 'a próp' }, fr: { w: 'près', p: 'pré' }, en: { w: 'near', p: 'nír' }, it: { w: 'vicino', p: 'vi-tchí-no' } },
+      { pt: 'longe', es: { w: 'lejos', p: 'lê-hos' }, ca: { w: 'lluny', p: 'lhúnh' }, fr: { w: 'loin', p: 'luân' }, en: { w: 'far', p: 'fár' }, it: { w: 'lontano', p: 'lon-tá-no' } },
+      { pt: 'entrada', es: { w: 'entrada', p: 'en-trá-da' }, ca: { w: 'entrada', p: 'en-trá-da' }, fr: { w: 'entrée', p: 'an-trê' }, en: { w: 'entrance', p: 'én-trâns' }, it: { w: 'entrata', p: 'en-trá-ta' } },
+      { pt: 'saída', es: { w: 'salida', p: 'sa-lí-da' }, ca: { w: 'sortida', p: 'sor-tí-da' }, fr: { w: 'sortie', p: 'sor-tí' }, en: { w: 'exit', p: 'ég-zit' }, it: { w: 'uscita', p: 'u-shí-ta' } },
+      { pt: 'quarto', es: { w: 'habitación', p: 'a-bi-ta-ci-ôn' }, ca: { w: 'habitació', p: 'a-bi-ta-si-ô' }, fr: { w: 'chambre', p: 'châm-brê' }, en: { w: 'room', p: 'rúm' }, it: { w: 'camera', p: 'cá-me-ra' } },
+      { pt: 'chave', es: { w: 'llave', p: 'lhá-ve' }, ca: { w: 'clau', p: 'cláu' }, fr: { w: 'clé', p: 'clê' }, en: { w: 'key', p: 'kí' }, it: { w: 'chiave', p: 'kiá-ve' } },
+      { pt: 'toalha', es: { w: 'toalla', p: 'to-á-lha' }, ca: { w: 'tovallola', p: 'to-va-lhô-la' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'towel', p: 'táu-el' }, it: { w: 'asciugamano', p: 'a-shu-ga-má-no' } },
+      { pt: 'cama', es: { w: 'cama', p: 'cá-ma' }, ca: { w: 'llit', p: 'lhít' }, fr: { w: 'lit', p: 'lí' }, en: { w: 'bed', p: 'béd' }, it: { w: 'letto', p: 'lê-to' } },
+      { pt: 'dinheiro', es: { w: 'dinero', p: 'di-nê-ro' }, ca: { w: 'diners', p: 'di-nês' }, fr: { w: 'argent', p: 'ar-jân' }, en: { w: 'money', p: 'mâ-ni' }, it: { w: 'soldi', p: 'sôl-di' } },
+      { pt: 'cartão', es: { w: 'tarjeta', p: 'tar-hê-ta' }, ca: { w: 'targeta', p: 'tar-jê-ta' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'card', p: 'cárd' }, it: { w: 'carta', p: 'cár-ta' } },
+      { pt: 'preço', es: { w: 'precio', p: 'prê-cio' }, ca: { w: 'preu', p: 'prêu' }, fr: { w: 'prix', p: 'prí' }, en: { w: 'price', p: 'práis' }, it: { w: 'prezzo', p: 'prê-tzo' } },
+      { pt: 'caro', es: { w: 'caro', p: 'cá-ro' }, ca: { w: 'car', p: 'cár' }, fr: { w: 'cher', p: 'chér' }, en: { w: 'expensive', p: 'eks-pén-siv' }, it: { w: 'caro', p: 'cá-ro' } },
+      { pt: 'barato', es: { w: 'barato', p: 'ba-rá-to' }, ca: { w: 'barat', p: 'ba-rát' }, fr: { w: 'pas cher', p: 'pá chér' }, en: { w: 'cheap', p: 'tchíp' }, it: { w: 'economico', p: 'e-co-nô-mi-co' } },
+      { pt: 'loja', es: { w: 'tienda', p: 'ti-ên-da' }, ca: { w: 'botiga', p: 'bo-tí-ga' }, fr: { w: 'magasin', p: 'ma-ga-zân' }, en: { w: 'shop', p: 'shóp' }, it: { w: 'negozio', p: 'ne-gô-tzio' } },
+      { pt: 'sacola', es: { w: 'bolsa', p: 'bôl-sa' }, ca: { w: 'bossa', p: 'bô-sa' }, fr: { w: 'sac', p: 'sák' }, en: { w: 'bag', p: 'bég' }, it: { w: 'busta', p: 'bús-ta' } },
+      { pt: 'farmácia', es: { w: 'farmacia', p: 'far-má-ci-a' }, ca: { w: 'farmàcia', p: 'far-má-si-a' }, fr: { w: 'pharmacie', p: 'far-ma-sí' }, en: { w: 'pharmacy', p: 'fár-ma-si' }, it: { w: 'farmacia', p: 'far-ma-tchí-a' } },
+      { pt: 'hospital', es: { w: 'hospital', p: 'os-pi-tál' }, ca: { w: 'hospital', p: 'os-pi-tál' }, fr: { w: 'hôpital', p: 'ô-pi-tál' }, en: { w: 'hospital', p: 'rós-pi-tal' }, it: { w: 'ospedale', p: 'os-pe-dá-le' } },
+      { pt: 'médico', es: { w: 'médico', p: 'mê-di-co' }, ca: { w: 'metge', p: 'mê-tje' }, fr: { w: 'médecin', p: 'mê-dê-sân' }, en: { w: 'doctor', p: 'dóc-tor' }, it: { w: 'medico', p: 'mê-di-co' } },
+      { pt: 'remédio', es: { w: 'medicamento', p: 'me-di-ca-mên-to' }, ca: { w: 'medicament', p: 'me-di-ca-mên' }, fr: { w: 'médicament', p: 'mê-di-ca-mân' }, en: { w: 'medicine', p: 'mé-di-sin' }, it: { w: 'medicina', p: 'me-di-tchí-na' } },
+      { pt: 'polícia', es: { w: 'policía', p: 'po-li-cí-a' }, ca: { w: 'policia', p: 'po-li-sí-a' }, fr: { w: 'police', p: 'po-lís' }, en: { w: 'police', p: 'po-lís' }, it: { w: 'polizia', p: 'po-li-tzí-a' } },
+      { pt: 'aberto', es: { w: 'abierto', p: 'a-bi-êr-to' }, ca: { w: 'obert', p: 'o-bért' }, fr: { w: 'ouvert', p: 'u-vér' }, en: { w: 'open', p: 'ôu-pen' }, it: { w: 'aperto', p: 'a-pér-to' } },
+      { pt: 'fechado', es: { w: 'cerrado', p: 'ce-rá-do' }, ca: { w: 'tancat', p: 'tan-cát' }, fr: { w: 'fermé', p: 'fer-mê' }, en: { w: 'closed', p: 'clôuzd' }, it: { w: 'chiuso', p: 'kiú-zo' } },
+      { pt: 'quente', es: { w: 'caliente', p: 'ca-li-ên-te' }, ca: { w: 'calent', p: 'ca-lên' }, fr: { w: 'chaud', p: 'chô' }, en: { w: 'hot', p: 'rót' }, it: { w: 'caldo', p: 'cál-do' } },
+      { pt: 'frio', es: { w: 'frío', p: 'frí-o' }, ca: { w: 'fred', p: 'frét' }, fr: { w: 'froid', p: 'fruá' }, en: { w: 'cold', p: 'côuld' }, it: { w: 'freddo', p: 'frê-do' } },
+      { pt: 'museu', es: { w: 'museo', p: 'mu-sê-o' }, ca: { w: 'museu', p: 'mu-zêu' }, fr: { w: 'musée', p: 'miu-zê' }, en: { w: 'museum', p: 'miu-zí-âm' }, it: { w: 'museo', p: 'mu-zê-o' } },
+      { pt: 'bom dia', es: { w: 'buenos días', p: 'buê-nos dí-as' }, ca: { w: 'bon dia', p: 'bon dí-a' }, fr: { w: 'bonjour', p: 'bon-júr' }, en: { w: 'good morning', p: 'gud mór-nin' }, it: { w: 'buongiorno', p: 'buon-jôr-no' } },
+      { pt: 'boa tarde', es: { w: 'buenas tardes', p: 'buê-nas tár-des' }, ca: { w: 'bona tarda', p: 'bô-na tár-da' }, fr: { w: 'bon après-midi', p: 'bôn a-pré mi-dí' }, en: { w: 'good afternoon', p: 'gud af-ter-nún' }, it: { w: 'buon pomeriggio', p: 'buon po-me-rí-djo' } },
+      { pt: 'boa noite', es: { w: 'buenas noches', p: 'buê-nas nô-tches' }, ca: { w: 'bona nit', p: 'bô-na nít' }, fr: { w: 'bonsoir', p: 'bon-suár' }, en: { w: 'good evening', p: 'gud ív-nin' }, it: { w: 'buonasera', p: 'buo-na-sê-ra' } },
+      { pt: 'amigo', es: { w: 'amigo', p: 'a-mí-go' }, ca: { w: 'amic', p: 'a-mík' }, fr: { w: 'ami', p: 'a-mí' }, en: { w: 'friend', p: 'frénd' }, it: { w: 'amico', p: 'a-mí-co' } },
+      { pt: 'família', es: { w: 'familia', p: 'fa-mí-lia' }, ca: { w: 'família', p: 'fa-mí-li-a' }, fr: { w: 'famille', p: 'fa-mí' }, en: { w: 'family', p: 'fé-mi-li' }, it: { w: 'famiglia', p: 'fa-mí-lha' } },
+      { pt: 'criança', es: { w: 'niño', p: 'ní-nho' }, ca: { w: 'nen', p: 'nên' }, fr: { w: 'enfant', p: 'an-fân' }, en: { w: 'child', p: 'tcháild' }, it: { w: 'bambino', p: 'bam-bí-no' } },
+      { pt: 'homem', es: { w: 'hombre', p: 'ôm-bre' }, ca: { w: 'home', p: 'ô-me' }, fr: { w: 'homme', p: 'ôm' }, en: { w: 'man', p: 'mén' }, it: { w: 'uomo', p: 'uô-mo' } },
+      { pt: 'mulher', es: { w: 'mujer', p: 'mu-hér' }, ca: { w: 'dona', p: 'dô-na' }, fr: { w: 'femme', p: 'fám' }, en: { w: 'woman', p: 'uú-mân' }, it: { w: 'donna', p: 'dô-na' } },
+      { pt: 'nome', es: { w: 'nombre', p: 'nôm-bre' }, ca: { w: 'nom', p: 'nôm' }, fr: { w: 'nom', p: 'nôn' }, en: { w: 'name', p: 'nêim' }, it: { w: 'nome', p: 'nô-me' } },
+      { pt: 'hora', es: { w: 'hora', p: 'ô-ra' }, ca: { w: 'hora', p: 'ô-ra' }, fr: { w: 'heure', p: 'êr' }, en: { w: 'hour', p: 'áu-er' }, it: { w: 'ora', p: 'ô-ra' } },
+      { pt: 'dia', es: { w: 'día', p: 'dí-a' }, ca: { w: 'dia', p: 'dí-a' }, fr: { w: 'jour', p: 'júr' }, en: { w: 'day', p: 'dêi' }, it: { w: 'giorno', p: 'jôr-no' } },
+      { pt: 'noite', es: { w: 'noche', p: 'nô-tche' }, ca: { w: 'nit', p: 'nít' }, fr: { w: 'nuit', p: 'nuí' }, en: { w: 'night', p: 'náit' }, it: { w: 'notte', p: 'nô-te' } },
+      { pt: 'manhã', es: { w: 'mañana', p: 'ma-nhá-na' }, ca: { w: 'matí', p: 'ma-tí' }, fr: { w: 'matin', p: 'ma-tân' }, en: { w: 'morning', p: 'mór-nin' }, it: { w: 'mattina', p: 'ma-tí-na' } },
+      { pt: 'tarde', es: { w: 'tarde', p: 'tár-de' }, ca: { w: 'tarda', p: 'tár-da' }, fr: { w: 'après-midi', p: 'a-pré mi-dí' }, en: { w: 'afternoon', p: 'af-ter-nún' }, it: { w: 'pomeriggio', p: 'po-me-rí-djo' } },
+      { pt: 'semana', es: { w: 'semana', p: 'se-má-na' }, ca: { w: 'setmana', p: 'set-má-na' }, fr: { w: 'semaine', p: 'sê-mén' }, en: { w: 'week', p: 'uík' }, it: { w: 'settimana', p: 'se-ti-má-na' } },
+      { pt: 'comida', es: { w: 'comida', p: 'co-mí-da' }, ca: { w: 'menjar', p: 'men-jár' }, fr: { w: 'nourriture', p: 'nu-ri-tiúr' }, en: { w: 'food', p: 'fúd' }, it: { w: 'cibo', p: 'tchí-bo' } },
+      { pt: 'restaurante', es: { w: 'restaurante', p: 'res-tau-rán-te' }, ca: { w: 'restaurant', p: 'res-tau-rán' }, fr: { w: 'restaurant', p: 'res-to-rân' }, en: { w: 'restaurant', p: 'rés-to-rant' }, it: { w: 'ristorante', p: 'ris-to-rán-te' } },
+      { pt: 'café da manhã', es: { w: 'desayuno', p: 'de-sa-iú-no' }, ca: { w: 'esmorzar', p: 'es-mor-zár' }, fr: { w: 'petit-déjeuner', p: 'pê-tí dê-jê-nê' }, en: { w: 'breakfast', p: 'brék-fast' }, it: { w: 'colazione', p: 'co-la-tzi-ô-ne' } },
+      { pt: 'almoço', es: { w: 'almuerzo', p: 'al-muêr-ço' }, ca: { w: 'dinar', p: 'di-nár' }, fr: { w: 'déjeuner', p: 'dê-jê-nê' }, en: { w: 'lunch', p: 'lântch' }, it: { w: 'pranzo', p: 'prán-tzo' } },
+      { pt: 'jantar', es: { w: 'cena', p: 'cê-na' }, ca: { w: 'sopar', p: 'so-pár' }, fr: { w: 'dîner', p: 'di-nê' }, en: { w: 'dinner', p: 'dí-ner' }, it: { w: 'cena', p: 'tchê-na' } },
+      { pt: 'garçom', es: { w: 'camarero', p: 'ca-ma-rê-ro' }, ca: { w: 'cambrer', p: 'cam-brê' }, fr: { w: 'serveur', p: 'ser-vêr' }, en: { w: 'waiter', p: 'uêi-ter' }, it: { w: 'cameriere', p: 'ca-me-ri-ê-re' } },
+      { pt: 'prato', es: { w: 'plato', p: 'plá-to' }, ca: { w: 'plat', p: 'plát' }, fr: { w: 'assiette', p: 'a-si-ét' }, en: { w: 'plate', p: 'plêit' }, it: { w: 'piatto', p: 'pi-á-to' } },
+      { pt: 'copo', es: { w: 'vaso', p: 'vá-so' }, ca: { w: 'got', p: 'gót' }, fr: { w: 'verre', p: 'vér' }, en: { w: 'glass', p: 'glés' }, it: { w: 'bicchiere', p: 'bi-kiê-re' } },
+      { pt: 'garfo', es: { w: 'tenedor', p: 'te-ne-dór' }, ca: { w: 'forquilla', p: 'for-kí-lha' }, fr: { w: 'fourchette', p: 'fur-chét' }, en: { w: 'fork', p: 'fórk' }, it: { w: 'forchetta', p: 'for-kê-ta' } },
+      { pt: 'faca', es: { w: 'cuchillo', p: 'cu-tchí-lho' }, ca: { w: 'ganivet', p: 'ga-ni-vét' }, fr: { w: 'couteau', p: 'cu-tô' }, en: { w: 'knife', p: 'náif' }, it: { w: 'coltello', p: 'col-tê-lo' } },
+      { pt: 'colher', es: { w: 'cuchara', p: 'cu-tchá-ra' }, ca: { w: 'cullera', p: 'cu-lhê-ra' }, fr: { w: 'cuillère', p: 'cui-iér' }, en: { w: 'spoon', p: 'spún' }, it: { w: 'cucchiaio', p: 'cu-kiái-o' } },
+      { pt: 'guardanapo', es: { w: 'servilleta', p: 'ser-vi-lhê-ta' }, ca: { w: 'tovalló', p: 'to-va-lhô' }, fr: { w: 'serviette', p: 'ser-vi-ét' }, en: { w: 'napkin', p: 'nép-kin' }, it: { w: 'tovagliolo', p: 'to-va-lhi-ô-lo' } },
+      { pt: 'arroz', es: { w: 'arroz', p: 'a-rôs' }, ca: { w: 'arròs', p: 'a-rós' }, fr: { w: 'riz', p: 'rí' }, en: { w: 'rice', p: 'ráis' }, it: { w: 'riso', p: 'rí-zo' } },
+      { pt: 'feijão', es: { w: 'frijoles', p: 'fri-hô-les' }, ca: { w: 'mongetes', p: 'mon-jê-tes' }, fr: { w: 'haricots', p: 'a-ri-cô' }, en: { w: 'beans', p: 'bíns' }, it: { w: 'fagioli', p: 'fa-jô-li' } },
+      { pt: 'batata', es: { w: 'patata', p: 'pa-tá-ta' }, ca: { w: 'patata', p: 'pa-tá-ta' }, fr: { w: 'pomme de terre', p: 'pôm dê tér' }, en: { w: 'potato', p: 'po-têi-tou' }, it: { w: 'patata', p: 'pa-tá-ta' } },
+      { pt: 'massa', es: { w: 'pasta', p: 'pás-ta' }, ca: { w: 'pasta', p: 'pás-ta' }, fr: { w: 'pâtes', p: 'pát' }, en: { w: 'pasta', p: 'pás-ta' }, it: { w: 'pasta', p: 'pás-ta' } },
+      { pt: 'sopa', es: { w: 'sopa', p: 'sô-pa' }, ca: { w: 'sopa', p: 'sô-pa' }, fr: { w: 'soupe', p: 'súp' }, en: { w: 'soup', p: 'súp' }, it: { w: 'zuppa', p: 'dzú-pa' } },
+      { pt: 'legumes', es: { w: 'verduras', p: 'ver-dú-ras' }, ca: { w: 'verdures', p: 'ver-dú-res' }, fr: { w: 'légumes', p: 'lê-giúm' }, en: { w: 'vegetables', p: 'vé-je-ta-bols' }, it: { w: 'verdure', p: 'ver-dú-re' } },
+      { pt: 'azeite', es: { w: 'aceite de oliva', p: 'a-cêi-te de o-lí-va' }, ca: { w: 'oli d\'oliva', p: 'ô-li do-lí-va' }, fr: { w: "huile d'olive", p: 'uíl do-lív' }, en: { w: 'olive oil', p: 'ó-liv óil' }, it: { w: 'olio d’oliva', p: 'ô-lio do-lí-va' } },
+      { pt: 'pimenta', es: { w: 'pimienta', p: 'pi-mi-ên-ta' }, ca: { w: 'pebre', p: 'pê-bre' }, fr: { w: 'poivre', p: 'puá-vrê' }, en: { w: 'pepper', p: 'pé-per' }, it: { w: 'pepe', p: 'pê-pe' } },
+      { pt: 'doce', es: { w: 'dulce', p: 'dúl-ce' }, ca: { w: 'dolç', p: 'dôls' }, fr: { w: 'sucré', p: 'siu-crê' }, en: { w: 'sweet', p: 'suít' }, it: { w: 'dolce', p: 'dôl-tche' } },
+      { pt: 'salgado', es: { w: 'salado', p: 'sa-lá-do' }, ca: { w: 'salat', p: 'sa-lát' }, fr: { w: 'salé', p: 'sa-lê' }, en: { w: 'salty', p: 'sól-ti' }, it: { w: 'salato', p: 'sa-lá-to' } },
+      { pt: 'avião', es: { w: 'avión', p: 'a-vi-ôn' }, ca: { w: 'avió', p: 'a-vi-ô' }, fr: { w: 'avion', p: 'a-vi-ôn' }, en: { w: 'airplane', p: 'ér-plêin' }, it: { w: 'aereo', p: 'a-ê-reo' } },
+      { pt: 'voo', es: { w: 'vuelo', p: 'vuê-lo' }, ca: { w: 'vol', p: 'vól' }, fr: { w: 'vol', p: 'vól' }, en: { w: 'flight', p: 'fláit' }, it: { w: 'volo', p: 'vô-lo' } },
+      { pt: 'bagagem', es: { w: 'equipaje', p: 'e-ki-pá-he' }, ca: { w: 'equipatge', p: 'e-ki-pá-tje' }, fr: { w: 'bagages', p: 'ba-gáj' }, en: { w: 'luggage', p: 'lâ-gej' }, it: { w: 'bagagli', p: 'ba-gá-lhi' } },
+      { pt: 'táxi', es: { w: 'taxi', p: 'ták-si' }, ca: { w: 'taxi', p: 'ták-si' }, fr: { w: 'taxi', p: 'ták-si' }, en: { w: 'taxi', p: 'ték-si' }, it: { w: 'taxi', p: 'ták-si' } },
+      { pt: 'carro', es: { w: 'coche', p: 'cô-tche' }, ca: { w: 'cotxe', p: 'cô-tche' }, fr: { w: 'voiture', p: 'vuá-tiúr' }, en: { w: 'car', p: 'cár' }, it: { w: 'macchina', p: 'má-ki-na' } },
+      { pt: 'bicicleta', es: { w: 'bicicleta', p: 'bi-ci-clê-ta' }, ca: { w: 'bicicleta', p: 'bi-si-clê-ta' }, fr: { w: 'vélo', p: 'vê-lô' }, en: { w: 'bicycle', p: 'bái-ci-col' }, it: { w: 'bicicletta', p: 'bi-tchi-clê-ta' } },
+      { pt: 'mapa', es: { w: 'mapa', p: 'má-pa' }, ca: { w: 'mapa', p: 'má-pa' }, fr: { w: 'carte', p: 'cárt' }, en: { w: 'map', p: 'mép' }, it: { w: 'mappa', p: 'má-pa' } },
+      { pt: 'centro', es: { w: 'centro', p: 'cên-tro' }, ca: { w: 'centre', p: 'cên-tre' }, fr: { w: 'centre-ville', p: 'sân-trê víl' }, en: { w: 'city centre', p: 'cí-ti cén-ter' }, it: { w: 'centro', p: 'tchên-tro' } },
+      { pt: 'ponte', es: { w: 'puente', p: 'puên-te' }, ca: { w: 'pont', p: 'pôn' }, fr: { w: 'pont', p: 'pôn' }, en: { w: 'bridge', p: 'bríj' }, it: { w: 'ponte', p: 'pôn-te' } },
+      { pt: 'igreja', es: { w: 'iglesia', p: 'i-glê-sia' }, ca: { w: 'església', p: 'es-glê-zi-a' }, fr: { w: 'église', p: 'ê-glíz' }, en: { w: 'church', p: 'tchârtch' }, it: { w: 'chiesa', p: 'kiê-za' } },
+      { pt: 'praia', es: { w: 'playa', p: 'plá-ia' }, ca: { w: 'platja', p: 'plá-tja' }, fr: { w: 'plage', p: 'pláj' }, en: { w: 'beach', p: 'bítch' }, it: { w: 'spiaggia', p: 'spi-á-dja' } },
+      { pt: 'parque', es: { w: 'parque', p: 'pár-ke' }, ca: { w: 'parc', p: 'párk' }, fr: { w: 'parc', p: 'párk' }, en: { w: 'park', p: 'párk' }, it: { w: 'parco', p: 'pár-co' } },
+      { pt: 'hotel', es: { w: 'hotel', p: 'o-tél' }, ca: { w: 'hotel', p: 'o-tél' }, fr: { w: 'hôtel', p: 'ô-tél' }, en: { w: 'hotel', p: 'rôu-tél' }, it: { w: 'hotel', p: 'o-tél' } },
+      { pt: 'reserva', es: { w: 'reserva', p: 're-sér-va' }, ca: { w: 'reserva', p: 're-zér-va' }, fr: { w: 'réservation', p: 'rê-zer-va-si-ôn' }, en: { w: 'reservation', p: 're-zer-vêi-shân' }, it: { w: 'prenotazione', p: 'pre-no-ta-tzi-ô-ne' } },
+      { pt: 'chuveiro', es: { w: 'ducha', p: 'dú-tcha' }, ca: { w: 'dutxa', p: 'dú-tcha' }, fr: { w: 'douche', p: 'dúsh' }, en: { w: 'shower', p: 'sháu-er' }, it: { w: 'doccia', p: 'dô-tcha' } },
+      { pt: 'travesseiro', es: { w: 'almohada', p: 'al-mo-á-da' }, ca: { w: 'coixí', p: 'co-i-shí' }, fr: { w: 'oreiller', p: 'o-rê-iê' }, en: { w: 'pillow', p: 'pí-lou' }, it: { w: 'cuscino', p: 'cu-shí-no' } },
+      { pt: 'elevador', es: { w: 'ascensor', p: 'as-cen-sór' }, ca: { w: 'ascensor', p: 'as-sen-sór' }, fr: { w: 'ascenseur', p: 'a-san-sêr' }, en: { w: 'lift', p: 'líft' }, it: { w: 'ascensore', p: 'a-shen-sô-re' } },
+      { pt: 'escada', es: { w: 'escalera', p: 'es-ca-lê-ra' }, ca: { w: 'escales', p: 'es-cá-les' }, fr: { w: 'escalier', p: 'es-ca-li-ê' }, en: { w: 'stairs', p: 'stérs' }, it: { w: 'scale', p: 'scá-le' } },
+      { pt: 'porta', es: { w: 'puerta', p: 'puêr-ta' }, ca: { w: 'porta', p: 'pór-ta' }, fr: { w: 'porte', p: 'pórt' }, en: { w: 'door', p: 'dór' }, it: { w: 'porta', p: 'pór-ta' } },
+      { pt: 'janela', es: { w: 'ventana', p: 'ven-tá-na' }, ca: { w: 'finestra', p: 'fi-nês-tra' }, fr: { w: 'fenêtre', p: 'fê-nê-trê' }, en: { w: 'window', p: 'uín-dou' }, it: { w: 'finestra', p: 'fi-nês-tra' } },
+      { pt: 'roupa', es: { w: 'ropa', p: 'rô-pa' }, ca: { w: 'roba', p: 'rô-ba' }, fr: { w: 'vêtements', p: 'vêt-mân' }, en: { w: 'clothes', p: 'clôudhs' }, it: { w: 'vestiti', p: 'ves-tí-ti' } },
+      { pt: 'sapato', es: { w: 'zapato', p: 'za-pá-to' }, ca: { w: 'sabata', p: 'sa-bá-ta' }, fr: { w: 'chaussure', p: 'shô-siúr' }, en: { w: 'shoe', p: 'shú' }, it: { w: 'scarpa', p: 'scár-pa' } },
+      { pt: 'casaco', es: { w: 'abrigo', p: 'a-brí-go' }, ca: { w: 'abric', p: 'a-brík' }, fr: { w: 'manteau', p: 'man-tô' }, en: { w: 'coat', p: 'côut' }, it: { w: 'cappotto', p: 'ca-pô-to' } },
+      { pt: 'camiseta', es: { w: 'camiseta', p: 'ca-mi-sê-ta' }, ca: { w: 'samarreta', p: 'sa-ma-rê-ta' }, fr: { w: 't-shirt', p: 'ti-chârt' }, en: { w: 't-shirt', p: 'tí-shârt' }, it: { w: 'maglietta', p: 'ma-lhi-ê-ta' } },
+      { pt: 'tamanho', es: { w: 'talla', p: 'tá-lha' }, ca: { w: 'talla', p: 'tá-lha' }, fr: { w: 'taille', p: 'tái' }, en: { w: 'size', p: 'sáiz' }, it: { w: 'taglia', p: 'tá-lha' } },
+      { pt: 'cor', es: { w: 'color', p: 'co-lór' }, ca: { w: 'color', p: 'co-lór' }, fr: { w: 'couleur', p: 'cu-lêr' }, en: { w: 'colour', p: 'câ-ler' }, it: { w: 'colore', p: 'co-lô-re' } },
+      { pt: 'presente', es: { w: 'regalo', p: 're-gá-lo' }, ca: { w: 'regal', p: 're-gál' }, fr: { w: 'cadeau', p: 'ca-dô' }, en: { w: 'gift', p: 'guíft' }, it: { w: 'regalo', p: 're-gá-lo' } },
+      { pt: 'desconto', es: { w: 'descuento', p: 'des-cuên-to' }, ca: { w: 'descompte', p: 'des-côm-te' }, fr: { w: 'réduction', p: 'rê-diuk-si-ôn' }, en: { w: 'discount', p: 'dís-caunt' }, it: { w: 'sconto', p: 'scôn-to' } },
+      { pt: 'troco', es: { w: 'cambio', p: 'câm-bio' }, ca: { w: 'canvi', p: 'cán-vi' }, fr: { w: 'monnaie', p: 'mo-né' }, en: { w: 'change', p: 'tchêinj' }, it: { w: 'resto', p: 'rés-to' } },
+      { pt: 'recibo', es: { w: 'recibo', p: 're-cí-bo' }, ca: { w: 'rebut', p: 're-bút' }, fr: { w: 'reçu', p: 'rê-siú' }, en: { w: 'receipt', p: 'ri-sít' }, it: { w: 'scontrino', p: 'scon-trí-no' } },
+      { pt: 'dor', es: { w: 'dolor', p: 'do-lór' }, ca: { w: 'dolor', p: 'do-lór' }, fr: { w: 'douleur', p: 'du-lêr' }, en: { w: 'pain', p: 'pêin' }, it: { w: 'dolore', p: 'do-lô-re' } },
+      { pt: 'cabeça', es: { w: 'cabeza', p: 'ca-bê-ça' }, ca: { w: 'cap', p: 'cáp' }, fr: { w: 'tête', p: 'tét' }, en: { w: 'head', p: 'réd' }, it: { w: 'testa', p: 'tês-ta' } },
+      { pt: 'febre', es: { w: 'fiebre', p: 'fi-ê-bre' }, ca: { w: 'febre', p: 'fê-bre' }, fr: { w: 'fièvre', p: 'fi-é-vrê' }, en: { w: 'fever', p: 'fí-ver' }, it: { w: 'febbre', p: 'fê-bre' } },
+      { pt: 'ambulância', es: { w: 'ambulancia', p: 'am-bu-lân-cia' }, ca: { w: 'ambulància', p: 'am-bu-lán-si-a' }, fr: { w: 'ambulance', p: 'am-biu-lân-sê' }, en: { w: 'ambulance', p: 'ém-biu-lâns' }, it: { w: 'ambulanza', p: 'am-bu-lán-tza' } },
+      { pt: 'celular', es: { w: 'móvil', p: 'mô-vil' }, ca: { w: 'mòbil', p: 'mó-bil' }, fr: { w: 'téléphone', p: 'tê-lê-fôn' }, en: { w: 'phone', p: 'fôun' }, it: { w: 'cellulare', p: 'tche-lu-lá-re' } },
+      { pt: 'carregador', es: { w: 'cargador', p: 'car-ga-dór' }, ca: { w: 'carregador', p: 'ca-re-ga-dór' }, fr: { w: 'chargeur', p: 'char-jêr' }, en: { w: 'charger', p: 'tchár-jer' }, it: { w: 'caricatore', p: 'ca-ri-ca-tô-re' } },
+      { pt: 'bateria', es: { w: 'batería', p: 'ba-te-rí-a' }, ca: { w: 'bateria', p: 'ba-te-rí-a' }, fr: { w: 'batterie', p: 'ba-te-rí' }, en: { w: 'battery', p: 'bé-te-ri' }, it: { w: 'batteria', p: 'ba-te-rí-a' } },
+      { pt: 'sol', es: { w: 'sol', p: 'sól' }, ca: { w: 'sol', p: 'sól' }, fr: { w: 'soleil', p: 'so-lêi' }, en: { w: 'sun', p: 'sân' }, it: { w: 'sole', p: 'sô-le' } },
+      { pt: 'chuva', es: { w: 'lluvia', p: 'lhú-via' }, ca: { w: 'pluja', p: 'plú-ja' }, fr: { w: 'pluie', p: 'pluí' }, en: { w: 'rain', p: 'rêin' }, it: { w: 'pioggia', p: 'pi-ô-dja' } },
+      { pt: 'um', es: { w: 'uno', p: 'ú-no' }, ca: { w: 'un', p: 'un' }, fr: { w: 'un', p: 'an' }, en: { w: 'one', p: 'uân' }, it: { w: 'uno', p: 'ú-no' } },
+      { pt: 'dois', es: { w: 'dos', p: 'dôs' }, ca: { w: 'dos', p: 'dôs' }, fr: { w: 'deux', p: 'dê' }, en: { w: 'two', p: 'tú' }, it: { w: 'due', p: 'dú-e' } },
+      { pt: 'três', es: { w: 'tres', p: 'três' }, ca: { w: 'tres', p: 'três' }, fr: { w: 'trois', p: 'truá' }, en: { w: 'three', p: 'thrí' }, it: { w: 'tre', p: 'trê' } },
+      { pt: 'quatro', es: { w: 'cuatro', p: 'cuá-tro' }, ca: { w: 'quatre', p: 'quá-tre' }, fr: { w: 'quatre', p: 'cá-trê' }, en: { w: 'four', p: 'fór' }, it: { w: 'quattro', p: 'quá-tro' } },
+      { pt: 'cinco', es: { w: 'cinco', p: 'cín-co' }, ca: { w: 'cinc', p: 'cínk' }, fr: { w: 'cinq', p: 'cânk' }, en: { w: 'five', p: 'fáiv' }, it: { w: 'cinque', p: 'tchín-que' } },
+      { pt: 'dez', es: { w: 'diez', p: 'di-ês' }, ca: { w: 'deu', p: 'dêu' }, fr: { w: 'dix', p: 'dís' }, en: { w: 'ten', p: 'tén' }, it: { w: 'dieci', p: 'di-ê-tchi' } },
+      { pt: 'cem', es: { w: 'cien', p: 'ci-ên' }, ca: { w: 'cent', p: 'sên' }, fr: { w: 'cent', p: 'sân' }, en: { w: 'hundred', p: 'rân-dred' }, it: { w: 'cento', p: 'tchên-to' } },
+      { pt: 'água sem gás', es: { w: 'agua sin gas', p: 'á-gua sin gás' }, ca: { w: 'aigua sense gas', p: 'ái-gua sên-se gás' }, fr: { w: 'eau plate', p: 'ô plát' }, en: { w: 'still water', p: 'stíl uó-ter' }, it: { w: 'acqua naturale', p: 'ác-qua na-tu-rá-le' } },
+      { pt: 'água com gás', es: { w: 'agua con gas', p: 'á-gua con gás' }, ca: { w: 'aigua amb gas', p: 'ái-gua am gás' }, fr: { w: 'eau gazeuse', p: 'ô ga-zêz' }, en: { w: 'sparkling water', p: 'spár-klin uó-ter' }, it: { w: 'acqua frizzante', p: 'ác-qua fri-tzán-te' } },
+      { pt: 'suco de laranja', es: { w: 'zumo de naranja', p: 'zú-mo de na-rán-ha' }, ca: { w: 'suc de taronja', p: 'súk de ta-rôn-ja' }, fr: { w: 'jus d\'orange', p: 'jiú do-rânj' }, en: { w: 'orange juice', p: 'ó-rânj jús' }, it: { w: 'succo d\'arancia', p: 'sú-co da-rán-tcha' } },
+      { pt: 'suco de limão', es: { w: 'zumo de limón', p: 'zú-mo de li-môn' }, ca: { w: 'suc de llimona', p: 'súk de lhi-mô-na' }, fr: { w: 'jus de citron', p: 'jiú dê si-trôn' }, en: { w: 'lemon juice', p: 'lé-mân jús' }, it: { w: 'succo di limone', p: 'sú-co di li-mô-ne' } },
+      { pt: 'vinho tinto', es: { w: 'vino tinto', p: 'ví-no tín-to' }, ca: { w: 'vi negre', p: 'ví nê-gre' }, fr: { w: 'vin rouge', p: 'vân rúj' }, en: { w: 'red wine', p: 'réd uáin' }, it: { w: 'vino rosso', p: 'ví-no rô-so' } },
+      { pt: 'vinho branco', es: { w: 'vino blanco', p: 'ví-no blán-co' }, ca: { w: 'vi blanc', p: 'ví blánk' }, fr: { w: 'vin blanc', p: 'vân blân' }, en: { w: 'white wine', p: 'uáit uáin' }, it: { w: 'vino bianco', p: 'ví-no bián-co' } },
+      { pt: 'espumante', es: { w: 'vino espumoso', p: 'ví-no es-pu-mô-so' }, ca: { w: 'cava', p: 'cá-va' }, fr: { w: 'vin mousseux', p: 'vân mu-sê' }, en: { w: 'sparkling wine', p: 'spár-klin uáin' }, it: { w: 'spumante', p: 'spu-mán-te' } },
+      { pt: 'café expresso', es: { w: 'café solo', p: 'ca-fé sô-lo' }, ca: { w: 'cafè sol', p: 'ca-fé sól' }, fr: { w: 'café expresso', p: 'ca-fé eks-pre-sô' }, en: { w: 'espresso', p: 'es-pré-sou' }, it: { w: 'caffè espresso', p: 'ca-fé es-pré-so' } },
+      { pt: 'café com leite', es: { w: 'café con leche', p: 'ca-fé con lê-tche' }, ca: { w: 'cafè amb llet', p: 'ca-fé am lhêt' }, fr: { w: 'café au lait', p: 'ca-fé ô lé' }, en: { w: 'coffee with milk', p: 'có-fi uíth mílk' }, it: { w: 'caffèlatte', p: 'ca-fe-lá-te' } },
+      { pt: 'chocolate quente', es: { w: 'chocolate caliente', p: 'tcho-co-lá-te ca-li-ên-te' }, ca: { w: 'xocolata desfeta', p: 'sho-co-lá-ta des-fê-ta' }, fr: { w: 'chocolat chaud', p: 'sho-co-lá chô' }, en: { w: 'hot chocolate', p: 'rót tchó-co-lat' }, it: { w: 'cioccolata calda', p: 'tcho-co-lá-ta cál-da' } },
+      { pt: 'iogurte', es: { w: 'yogur', p: 'io-gúr' }, ca: { w: 'iogurt', p: 'io-gúrt' }, fr: { w: 'yaourt', p: 'ia-úrt' }, en: { w: 'yogurt', p: 'iôu-gârt' }, it: { w: 'yogurt', p: 'io-gúrt' } },
+      { pt: 'manteiga', es: { w: 'mantequilla', p: 'man-te-kí-lha' }, ca: { w: 'mantega', p: 'man-tê-ga' }, fr: { w: 'beurre', p: 'bêr' }, en: { w: 'butter', p: 'bâ-ter' }, it: { w: 'burro', p: 'bú-ro' } },
+      { pt: 'presunto', es: { w: 'jamón', p: 'ha-môn' }, ca: { w: 'pernil', p: 'per-níl' }, fr: { w: 'jambon', p: 'jam-bôn' }, en: { w: 'ham', p: 'rém' }, it: { w: 'prosciutto', p: 'pro-shú-to' } },
+      { pt: 'salame', es: { w: 'salchichón', p: 'sal-tchi-tchôn' }, ca: { w: 'llonganissa', p: 'lhon-ga-ní-sa' }, fr: { w: 'saucisson', p: 'sô-si-sôn' }, en: { w: 'salami', p: 'sa-lá-mi' }, it: { w: 'salame', p: 'sa-lá-me' } },
+      { pt: 'bacon', es: { w: 'tocino', p: 'to-cí-no' }, ca: { w: 'bacó', p: 'ba-cô' }, fr: { w: 'lardons', p: 'lar-dôn' }, en: { w: 'bacon', p: 'bêi-kân' }, it: { w: 'pancetta', p: 'pan-tchê-ta' } },
+      { pt: 'linguiça', es: { w: 'salchicha', p: 'sal-tchí-tcha' }, ca: { w: 'botifarra', p: 'bo-ti-fá-ra' }, fr: { w: 'saucisse', p: 'sô-sís' }, en: { w: 'sausage', p: 'só-sêj' }, it: { w: 'salsiccia', p: 'sal-sí-tcha' } },
+      { pt: 'bife', es: { w: 'filete', p: 'fi-lê-te' }, ca: { w: 'filet', p: 'fi-lét' }, fr: { w: 'steak', p: 'sték' }, en: { w: 'steak', p: 'stêik' }, it: { w: 'bistecca', p: 'bis-tê-ca' } },
+      { pt: 'porco', es: { w: 'cerdo', p: 'cêr-do' }, ca: { w: 'porc', p: 'pórk' }, fr: { w: 'porc', p: 'pórk' }, en: { w: 'pork', p: 'pórk' }, it: { w: 'maiale', p: 'ma-iá-le' } },
+      { pt: 'cordeiro', es: { w: 'cordero', p: 'cor-dê-ro' }, ca: { w: 'xai', p: 'shái' }, fr: { w: 'agneau', p: 'a-nhô' }, en: { w: 'lamb', p: 'lém' }, it: { w: 'agnello', p: 'a-nhê-lo' } },
+      { pt: 'pato', es: { w: 'pato', p: 'pá-to' }, ca: { w: 'ànec', p: 'á-nek' }, fr: { w: 'canard', p: 'ca-nár' }, en: { w: 'duck', p: 'dâk' }, it: { w: 'anatra', p: 'á-na-tra' } },
+      { pt: 'camarão', es: { w: 'gamba', p: 'gám-ba' }, ca: { w: 'gamba', p: 'gám-ba' }, fr: { w: 'crevette', p: 'crê-vét' }, en: { w: 'shrimp', p: 'shrímp' }, it: { w: 'gambero', p: 'gám-be-ro' } },
+      { pt: 'salmão', es: { w: 'salmón', p: 'sal-môn' }, ca: { w: 'salmó', p: 'sal-mô' }, fr: { w: 'saumon', p: 'sô-môn' }, en: { w: 'salmon', p: 'sé-mân' }, it: { w: 'salmone', p: 'sal-mô-ne' } },
+      { pt: 'atum', es: { w: 'atún', p: 'a-tún' }, ca: { w: 'tonyina', p: 'to-nhí-na' }, fr: { w: 'thon', p: 'tôn' }, en: { w: 'tuna', p: 'tiú-na' }, it: { w: 'tonno', p: 'tô-no' } },
+      { pt: 'lula', es: { w: 'calamar', p: 'ca-la-már' }, ca: { w: 'calamar', p: 'ca-la-már' }, fr: { w: 'calamar', p: 'ca-la-már' }, en: { w: 'squid', p: 'skuíd' }, it: { w: 'calamaro', p: 'ca-la-má-ro' } },
+      { pt: 'marisco', es: { w: 'marisco', p: 'ma-rís-co' }, ca: { w: 'marisc', p: 'ma-rísk' }, fr: { w: 'fruits de mer', p: 'fruí dê mér' }, en: { w: 'seafood', p: 'sí-fúd' }, it: { w: 'frutti di mare', p: 'frú-ti di má-re' } },
+      { pt: 'macarrão', es: { w: 'pasta', p: 'pás-ta' }, ca: { w: 'pasta', p: 'pás-ta' }, fr: { w: 'pâtes', p: 'pát' }, en: { w: 'pasta', p: 'pás-ta' }, it: { w: 'pasta', p: 'pás-ta' } },
+      { pt: 'pizza', es: { w: 'pizza', p: 'pít-za' }, ca: { w: 'pizza', p: 'pít-za' }, fr: { w: 'pizza', p: 'pít-za' }, en: { w: 'pizza', p: 'pít-sa' }, it: { w: 'pizza', p: 'pít-tza' } },
+      { pt: 'hambúrguer', es: { w: 'hamburguesa', p: 'am-bur-guê-sa' }, ca: { w: 'hamburguesa', p: 'am-bur-guê-za' }, fr: { w: 'hamburger', p: 'am-biur-guêr' }, en: { w: 'burger', p: 'bâr-guer' }, it: { w: 'hamburger', p: 'am-bur-guêr' } },
+      { pt: 'sanduíche', es: { w: 'bocadillo', p: 'bo-ca-dí-lho' }, ca: { w: 'entrepà', p: 'en-tre-pá' }, fr: { w: 'sandwich', p: 'sând-uítch' }, en: { w: 'sandwich', p: 'sénd-uítch' }, it: { w: 'panino', p: 'pa-ní-no' } },
+      { pt: 'torrada', es: { w: 'tostada', p: 'tos-tá-da' }, ca: { w: 'torrada', p: 'to-rá-da' }, fr: { w: 'pain grillé', p: 'pân gri-iê' }, en: { w: 'toast', p: 'tôust' }, it: { w: 'pane tostato', p: 'pá-ne tos-tá-to' } },
+      { pt: 'bolo', es: { w: 'tarta', p: 'tár-ta' }, ca: { w: 'pastís', p: 'pas-tís' }, fr: { w: 'gâteau', p: 'ga-tô' }, en: { w: 'cake', p: 'kêik' }, it: { w: 'torta', p: 'tór-ta' } },
+      { pt: 'biscoito', es: { w: 'galleta', p: 'ga-lhê-ta' }, ca: { w: 'galeta', p: 'ga-lê-ta' }, fr: { w: 'biscuit', p: 'bis-kuí' }, en: { w: 'biscuit', p: 'bís-kit' }, it: { w: 'biscotto', p: 'bis-cô-to' } },
+      { pt: 'chocolate', es: { w: 'chocolate', p: 'tcho-co-lá-te' }, ca: { w: 'xocolata', p: 'sho-co-lá-ta' }, fr: { w: 'chocolat', p: 'sho-co-lá' }, en: { w: 'chocolate', p: 'tchó-co-lat' }, it: { w: 'cioccolato', p: 'tcho-co-lá-to' } },
+      { pt: 'mel', es: { w: 'miel', p: 'mi-él' }, ca: { w: 'mel', p: 'mél' }, fr: { w: 'miel', p: 'mi-él' }, en: { w: 'honey', p: 'râ-ni' }, it: { w: 'miele', p: 'mi-ê-le' } },
+      { pt: 'geleia', es: { w: 'mermelada', p: 'mer-me-lá-da' }, ca: { w: 'melmelada', p: 'mel-me-lá-da' }, fr: { w: 'confiture', p: 'con-fi-tiúr' }, en: { w: 'jam', p: 'jém' }, it: { w: 'marmellata', p: 'mar-me-lá-ta' } },
+      { pt: 'molho', es: { w: 'salsa', p: 'sál-sa' }, ca: { w: 'salsa', p: 'sál-sa' }, fr: { w: 'sauce', p: 'sôs' }, en: { w: 'sauce', p: 'sós' }, it: { w: 'salsa', p: 'sál-sa' } },
+      { pt: 'maionese', es: { w: 'mayonesa', p: 'ma-io-nê-sa' }, ca: { w: 'maionesa', p: 'ma-io-nê-za' }, fr: { w: 'mayonnaise', p: 'ma-io-néz' }, en: { w: 'mayonnaise', p: 'mêi-o-nêiz' }, it: { w: 'maionese', p: 'ma-io-nê-ze' } },
+      { pt: 'mostarda', es: { w: 'mostaza', p: 'mos-tá-za' }, ca: { w: 'mostassa', p: 'mos-tá-sa' }, fr: { w: 'moutarde', p: 'mu-tárd' }, en: { w: 'mustard', p: 'mâs-tard' }, it: { w: 'senape', p: 'sê-na-pe' } },
+      { pt: 'vinagre', es: { w: 'vinagre', p: 'vi-ná-gre' }, ca: { w: 'vinagre', p: 'vi-ná-gre' }, fr: { w: 'vinaigre', p: 'vi-né-grê' }, en: { w: 'vinegar', p: 'ví-ni-gar' }, it: { w: 'aceto', p: 'a-tchê-to' } },
+      { pt: 'alho', es: { w: 'ajo', p: 'á-ho' }, ca: { w: 'all', p: 'ái' }, fr: { w: 'ail', p: 'ái' }, en: { w: 'garlic', p: 'gár-lik' }, it: { w: 'aglio', p: 'á-lho' } },
+      { pt: 'cebola', es: { w: 'cebolla', p: 'ce-bô-lha' }, ca: { w: 'ceba', p: 'cê-ba' }, fr: { w: 'oignon', p: 'o-nhôn' }, en: { w: 'onion', p: 'â-niân' }, it: { w: 'cipolla', p: 'tchi-pô-la' } },
+      { pt: 'tomate', es: { w: 'tomate', p: 'to-má-te' }, ca: { w: 'tomàquet', p: 'to-má-ket' }, fr: { w: 'tomate', p: 'to-mát' }, en: { w: 'tomato', p: 'to-má-tou' }, it: { w: 'pomodoro', p: 'po-mo-dô-ro' } },
+      { pt: 'alface', es: { w: 'lechuga', p: 'le-tchú-ga' }, ca: { w: 'enciam', p: 'en-si-ám' }, fr: { w: 'laitue', p: 'le-tiú' }, en: { w: 'lettuce', p: 'lé-tis' }, it: { w: 'lattuga', p: 'la-tú-ga' } },
+      { pt: 'cenoura', es: { w: 'zanahoria', p: 'za-na-ô-ria' }, ca: { w: 'pastanaga', p: 'pas-ta-ná-ga' }, fr: { w: 'carotte', p: 'ca-rót' }, en: { w: 'carrot', p: 'ké-rât' }, it: { w: 'carota', p: 'ca-rô-ta' } },
+      { pt: 'pepino', es: { w: 'pepino', p: 'pe-pí-no' }, ca: { w: 'cogombre', p: 'co-gôm-bre' }, fr: { w: 'concombre', p: 'con-côm-brê' }, en: { w: 'cucumber', p: 'kiú-câm-ber' }, it: { w: 'cetriolo', p: 'tche-tri-ô-lo' } },
+      { pt: 'cogumelo', es: { w: 'champiñón', p: 'tcham-pi-nhôn' }, ca: { w: 'xampinyó', p: 'sham-pi-nhô' }, fr: { w: 'champignon', p: 'cham-pi-nhôn' }, en: { w: 'mushroom', p: 'mâsh-rum' }, it: { w: 'fungo', p: 'fún-go' } },
+      { pt: 'berinjela', es: { w: 'berenjena', p: 'be-ren-hê-na' }, ca: { w: 'albergínia', p: 'al-ber-jí-ni-a' }, fr: { w: 'aubergine', p: 'ô-ber-jín' }, en: { w: 'aubergine', p: 'ôu-ber-jín' }, it: { w: 'melanzana', p: 'me-lan-dzá-na' } },
+      { pt: 'abobrinha', es: { w: 'calabacín', p: 'ca-la-ba-cín' }, ca: { w: 'carbassó', p: 'car-ba-sô' }, fr: { w: 'courgette', p: 'cur-jét' }, en: { w: 'courgette', p: 'cur-jét' }, it: { w: 'zucchina', p: 'dzú-ki-na' } },
+      { pt: 'milho', es: { w: 'maíz', p: 'ma-íz' }, ca: { w: 'blat de moro', p: 'blát de mô-ro' }, fr: { w: 'maïs', p: 'ma-ís' }, en: { w: 'sweetcorn', p: 'suít-córn' }, it: { w: 'mais', p: 'má-is' } },
+      { pt: 'maçã', es: { w: 'manzana', p: 'man-zá-na' }, ca: { w: 'poma', p: 'pô-ma' }, fr: { w: 'pomme', p: 'póm' }, en: { w: 'apple', p: 'é-pol' }, it: { w: 'mela', p: 'mê-la' } },
+      { pt: 'banana', es: { w: 'plátano', p: 'plá-ta-no' }, ca: { w: 'plàtan', p: 'plá-tan' }, fr: { w: 'banane', p: 'ba-nán' }, en: { w: 'banana', p: 'ba-ná-na' }, it: { w: 'banana', p: 'ba-ná-na' } },
+      { pt: 'laranja', es: { w: 'naranja', p: 'na-rán-ha' }, ca: { w: 'taronja', p: 'ta-rôn-ja' }, fr: { w: 'orange', p: 'o-rânj' }, en: { w: 'orange', p: 'ó-rânj' }, it: { w: 'arancia', p: 'a-rán-tcha' } },
+      { pt: 'limão', es: { w: 'limón', p: 'li-môn' }, ca: { w: 'llimona', p: 'lhi-mô-na' }, fr: { w: 'citron', p: 'si-trôn' }, en: { w: 'lemon', p: 'lé-mân' }, it: { w: 'limone', p: 'li-mô-ne' } },
+      { pt: 'morango', es: { w: 'fresa', p: 'frê-sa' }, ca: { w: 'maduixa', p: 'ma-dúi-sha' }, fr: { w: 'fraise', p: 'fréz' }, en: { w: 'strawberry', p: 'stró-be-ri' }, it: { w: 'fragola', p: 'frá-go-la' } },
+      { pt: 'uva', es: { w: 'uva', p: 'ú-va' }, ca: { w: 'raïm', p: 'ra-ím' }, fr: { w: 'raisin', p: 're-zân' }, en: { w: 'grape', p: 'grêip' }, it: { w: 'uva', p: 'ú-va' } },
+      { pt: 'melancia', es: { w: 'sandía', p: 'san-dí-a' }, ca: { w: 'síndria', p: 'sín-dri-a' }, fr: { w: 'pastèque', p: 'pas-ték' }, en: { w: 'watermelon', p: 'uó-ter-mé-lân' }, it: { w: 'anguria', p: 'an-gú-ria' } },
+      { pt: 'abacaxi', es: { w: 'piña', p: 'pí-nha' }, ca: { w: 'pinya', p: 'pí-nha' }, fr: { w: 'ananas', p: 'a-na-nás' }, en: { w: 'pineapple', p: 'pái-né-pol' }, it: { w: 'ananas', p: 'á-na-nas' } },
+      { pt: 'azeitona', es: { w: 'aceituna', p: 'a-cêi-tú-na' }, ca: { w: 'oliva', p: 'o-lí-va' }, fr: { w: 'olive', p: 'o-lív' }, en: { w: 'olive', p: 'ó-liv' }, it: { w: 'oliva', p: 'o-lí-va' } },
+      { pt: 'amendoim', es: { w: 'cacahuete', p: 'ca-ca-uê-te' }, ca: { w: 'cacauet', p: 'ca-ca-uét' }, fr: { w: 'cacahuète', p: 'ca-ca-uét' }, en: { w: 'peanut', p: 'pí-nât' }, it: { w: 'arachide', p: 'a-rá-ki-de' } },
+      { pt: 'nozes', es: { w: 'nueces', p: 'nuê-ces' }, ca: { w: 'nous', p: 'nôus' }, fr: { w: 'noix', p: 'nuá' }, en: { w: 'walnuts', p: 'uól-nâts' }, it: { w: 'noci', p: 'nô-tchi' } },
+      { pt: 'castanha', es: { w: 'castaña', p: 'cas-tá-nha' }, ca: { w: 'castanya', p: 'cas-tá-nha' }, fr: { w: 'châtaigne', p: 'sha-té-nhê' }, en: { w: 'chestnut', p: 'tchés-nât' }, it: { w: 'castagna', p: 'cas-tá-nha' } },
+      { pt: 'aveia', es: { w: 'avena', p: 'a-vê-na' }, ca: { w: 'civada', p: 'si-vá-da' }, fr: { w: 'avoine', p: 'a-vuán' }, en: { w: 'oats', p: 'ôuts' }, it: { w: 'avena', p: 'a-vê-na' } },
+      { pt: 'sem glúten', es: { w: 'sin gluten', p: 'sin glú-ten' }, ca: { w: 'sense gluten', p: 'sên-se glú-ten' }, fr: { w: 'sans gluten', p: 'sân gliu-tén' }, en: { w: 'gluten-free', p: 'glú-ten frí' }, it: { w: 'senza glutine', p: 'sên-tza glú-ti-ne' } },
+      { pt: 'sem lactose', es: { w: 'sin lactosa', p: 'sin lac-tô-sa' }, ca: { w: 'sense lactosa', p: 'sên-se lac-tô-za' }, fr: { w: 'sans lactose', p: 'sân lac-tôz' }, en: { w: 'lactose-free', p: 'lék-tôuz frí' }, it: { w: 'senza lattosio', p: 'sên-tza la-tô-zio' } },
+      { pt: 'picante', es: { w: 'picante', p: 'pi-cán-te' }, ca: { w: 'picant', p: 'pi-cán' }, fr: { w: 'épicé', p: 'ê-pi-sê' }, en: { w: 'spicy', p: 'spái-si' }, it: { w: 'piccante', p: 'pi-cán-te' } },
+      { pt: 'assado', es: { w: 'asado', p: 'a-sá-do' }, ca: { w: 'rostit', p: 'ros-tít' }, fr: { w: 'rôti', p: 'ro-tí' }, en: { w: 'roasted', p: 'rôus-ted' }, it: { w: 'arrosto', p: 'a-rôs-to' } },
+      { pt: 'frito', es: { w: 'frito', p: 'frí-to' }, ca: { w: 'fregit', p: 'fre-jít' }, fr: { w: 'frit', p: 'frí' }, en: { w: 'fried', p: 'fráid' }, it: { w: 'fritto', p: 'frí-to' } },
+      { pt: 'grelhado', es: { w: 'a la plancha', p: 'a la plán-tcha' }, ca: { w: 'a la planxa', p: 'a la plán-sha' }, fr: { w: 'grillé', p: 'gri-iê' }, en: { w: 'grilled', p: 'gríld' }, it: { w: 'alla griglia', p: 'á-la grí-lha' } },
+      { pt: 'cozido', es: { w: 'hervido', p: 'er-ví-do' }, ca: { w: 'bullit', p: 'bu-lhít' }, fr: { w: 'bouilli', p: 'bu-ií' }, en: { w: 'boiled', p: 'bóild' }, it: { w: 'bollito', p: 'bo-lí-to' } },
+      { pt: 'cru', es: { w: 'crudo', p: 'crú-do' }, ca: { w: 'cru', p: 'crú' }, fr: { w: 'cru', p: 'criú' }, en: { w: 'raw', p: 'ró' }, it: { w: 'crudo', p: 'crú-do' } },
+      { pt: 'bem passado', es: { w: 'muy hecho', p: 'múi ê-tcho' }, ca: { w: 'molt fet', p: 'môl fêt' }, fr: { w: 'bien cuit', p: 'biân cuí' }, en: { w: 'well done', p: 'uél dân' }, it: { w: 'ben cotto', p: 'bên cô-to' } },
+      { pt: 'ao ponto', es: { w: 'al punto', p: 'al pún-to' }, ca: { w: 'al punt', p: 'al pún' }, fr: { w: 'à point', p: 'a puân' }, en: { w: 'medium', p: 'mí-diâm' }, it: { w: 'a puntino', p: 'a pun-tí-no' } },
+      { pt: 'mal passado', es: { w: 'poco hecho', p: 'pô-co ê-tcho' }, ca: { w: 'poc fet', p: 'pók fêt' }, fr: { w: 'saignant', p: 'se-nhân' }, en: { w: 'rare', p: 'rér' }, it: { w: 'al sangue', p: 'al sán-gue' } },
+      { pt: 'analgésico', es: { w: 'analgésico', p: 'a-nal-hê-si-co' }, ca: { w: 'analgèsic', p: 'a-nal-jê-zik' }, fr: { w: 'analgésique', p: 'a-nal-jê-zík' }, en: { w: 'painkiller', p: 'pêin-kí-ler' }, it: { w: 'analgesico', p: 'a-nal-jê-zi-co' } },
+      { pt: 'anti-inflamatório', es: { w: 'antiinflamatorio', p: 'an-ti-in-fla-ma-tô-rio' }, ca: { w: 'antiinflamatori', p: 'an-ti-in-fla-ma-tó-ri' }, fr: { w: 'anti-inflammatoire', p: 'an-ti-an-fla-ma-tuár' }, en: { w: 'anti-inflammatory', p: 'én-ti in-flé-ma-to-ri' }, it: { w: 'antinfiammatorio', p: 'an-tin-fia-ma-tô-rio' } },
+      { pt: 'antibiótico', es: { w: 'antibiótico', p: 'an-ti-bi-ô-ti-co' }, ca: { w: 'antibiòtic', p: 'an-ti-bi-ó-tik' }, fr: { w: 'antibiotique', p: 'an-ti-bi-o-tík' }, en: { w: 'antibiotic', p: 'én-ti-bai-ó-tik' }, it: { w: 'antibiotico', p: 'an-ti-bi-ô-ti-co' } },
+      { pt: 'antitérmico', es: { w: 'antipirético', p: 'an-ti-pi-rê-ti-co' }, ca: { w: 'antipirètic', p: 'an-ti-pi-rê-tik' }, fr: { w: 'antipyrétique', p: 'an-ti-pi-rê-tík' }, en: { w: 'fever reducer', p: 'fí-ver ri-diú-ser' }, it: { w: 'antipiretico', p: 'an-ti-pi-rê-ti-co' } },
+      { pt: 'antialérgico', es: { w: 'antihistamínico', p: 'an-ti-is-ta-mí-ni-co' }, ca: { w: 'antihistamínic', p: 'an-ti-is-ta-mí-nik' }, fr: { w: 'antihistaminique', p: 'an-ti-is-ta-mi-ník' }, en: { w: 'antihistamine', p: 'én-ti-rís-ta-min' }, it: { w: 'antistaminico', p: 'an-tis-ta-mí-ni-co' } },
+      { pt: 'antisséptico', es: { w: 'antiséptico', p: 'an-ti-sép-ti-co' }, ca: { w: 'antisèptic', p: 'an-ti-sép-tik' }, fr: { w: 'antiseptique', p: 'an-ti-sep-tík' }, en: { w: 'antiseptic', p: 'én-ti-sép-tik' }, it: { w: 'antisettico', p: 'an-ti-sê-ti-co' } },
+      { pt: 'pomada', es: { w: 'pomada', p: 'po-má-da' }, ca: { w: 'pomada', p: 'po-má-da' }, fr: { w: 'pommade', p: 'po-mád' }, en: { w: 'ointment', p: 'óint-ment' }, it: { w: 'pomata', p: 'po-má-ta' } },
+      { pt: 'creme', es: { w: 'crema', p: 'crê-ma' }, ca: { w: 'crema', p: 'crê-ma' }, fr: { w: 'crème', p: 'crém' }, en: { w: 'cream', p: 'crím' }, it: { w: 'crema', p: 'crê-ma' } },
+      { pt: 'xarope', es: { w: 'jarabe', p: 'ha-rá-be' }, ca: { w: 'xarop', p: 'sha-róp' }, fr: { w: 'sirop', p: 'si-rô' }, en: { w: 'syrup', p: 'sí-râp' }, it: { w: 'sciroppo', p: 'shi-rô-po' } },
+      { pt: 'comprimido', es: { w: 'pastilla', p: 'pas-tí-lha' }, ca: { w: 'pastilla', p: 'pas-tí-lha' }, fr: { w: 'comprimé', p: 'con-pri-mê' }, en: { w: 'tablet', p: 'té-blet' }, it: { w: 'compressa', p: 'com-prê-sa' } },
+      { pt: 'cápsula', es: { w: 'cápsula', p: 'cáp-su-la' }, ca: { w: 'càpsula', p: 'cáp-su-la' }, fr: { w: 'gélule', p: 'jê-liúl' }, en: { w: 'capsule', p: 'kép-siul' }, it: { w: 'capsula', p: 'cáp-su-la' } },
+      { pt: 'gota', es: { w: 'gota', p: 'gô-ta' }, ca: { w: 'gota', p: 'gô-ta' }, fr: { w: 'goutte', p: 'gút' }, en: { w: 'drop', p: 'dróp' }, it: { w: 'goccia', p: 'gô-tcha' } },
+      { pt: 'spray nasal', es: { w: 'espray nasal', p: 'es-prái na-sál' }, ca: { w: 'esprai nasal', p: 'es-prái na-zál' }, fr: { w: 'spray nasal', p: 'spré na-zál' }, en: { w: 'nasal spray', p: 'nêi-zal sprêi' }, it: { w: 'spray nasale', p: 'sprái na-zá-le' } },
+      { pt: 'colírio', es: { w: 'colirio', p: 'co-lí-rio' }, ca: { w: 'col·liri', p: 'co-lí-ri' }, fr: { w: 'collyre', p: 'co-lír' }, en: { w: 'eye drops', p: 'ái dróps' }, it: { w: 'collirio', p: 'co-lí-rio' } },
+      { pt: 'curativo', es: { w: 'tirita', p: 'ti-rí-ta' }, ca: { w: 'tireta', p: 'ti-rê-ta' }, fr: { w: 'pansement', p: 'pan-sê-mân' }, en: { w: 'plaster', p: 'plás-ter' }, it: { w: 'cerotto', p: 'tche-rô-to' } },
+      { pt: 'gaze', es: { w: 'gasa', p: 'gá-sa' }, ca: { w: 'gasa', p: 'gá-za' }, fr: { w: 'gaze', p: 'gáz' }, en: { w: 'gauze', p: 'góz' }, it: { w: 'garza', p: 'gár-dza' } },
+      { pt: 'esparadrapo', es: { w: 'esparadrapo', p: 'es-pa-ra-drá-po' }, ca: { w: 'esparadrap', p: 'es-pa-ra-dráp' }, fr: { w: 'sparadrap', p: 'spa-ra-drá' }, en: { w: 'medical tape', p: 'mé-di-col têip' }, it: { w: 'cerotto a nastro', p: 'tche-rô-to a nás-tro' } },
+      { pt: 'algodão', es: { w: 'algodón', p: 'al-go-dôn' }, ca: { w: 'cotó', p: 'co-tô' }, fr: { w: 'coton', p: 'co-tôn' }, en: { w: 'cotton wool', p: 'có-tân uúl' }, it: { w: 'cotone', p: 'co-tô-ne' } },
+      { pt: 'álcool', es: { w: 'alcohol', p: 'al-co-ól' }, ca: { w: 'alcohol', p: 'al-co-ól' }, fr: { w: 'alcool', p: 'al-cól' }, en: { w: 'rubbing alcohol', p: 'râ-bin él-co-rol' }, it: { w: 'alcol', p: 'ál-col' } },
+      { pt: 'álcool em gel', es: { w: 'gel hidroalcohólico', p: 'hél i-dro-al-co-ô-li-co' }, ca: { w: 'gel hidroalcohòlic', p: 'jél i-dro-al-co-ó-lik' }, fr: { w: 'gel hydroalcoolique', p: 'jél i-dro-al-co-o-lík' }, en: { w: 'hand sanitiser', p: 'rénd sé-ni-tai-zer' }, it: { w: 'gel igienizzante', p: 'jél i-dje-ni-tzán-te' } },
+      { pt: 'termômetro', es: { w: 'termómetro', p: 'ter-mô-me-tro' }, ca: { w: 'termòmetre', p: 'ter-mó-me-tre' }, fr: { w: 'thermomètre', p: 'ter-mo-mé-trê' }, en: { w: 'thermometer', p: 'ther-mó-me-ter' }, it: { w: 'termometro', p: 'ter-mô-me-tro' } },
+      { pt: 'receita médica', es: { w: 'receta médica', p: 're-cê-ta mê-di-ca' }, ca: { w: 'recepta mèdica', p: 're-sép-ta mê-di-ca' }, fr: { w: 'ordonnance', p: 'or-do-nân-sê' }, en: { w: 'prescription', p: 'pris-kríp-shân' }, it: { w: 'ricetta medica', p: 'ri-tchê-ta mê-di-ca' } },
+      { pt: 'dor de cabeça', es: { w: 'dolor de cabeza', p: 'do-lór de ca-bê-ça' }, ca: { w: 'mal de cap', p: 'mál de cáp' }, fr: { w: 'mal de tête', p: 'mál dê tét' }, en: { w: 'headache', p: 'ré-dêik' }, it: { w: 'mal di testa', p: 'mál di tês-ta' } },
+      { pt: 'dor de garganta', es: { w: 'dolor de garganta', p: 'do-lór de gar-gán-ta' }, ca: { w: 'mal de coll', p: 'mál de cói' }, fr: { w: 'mal de gorge', p: 'mál dê górj' }, en: { w: 'sore throat', p: 'sór thrôut' }, it: { w: 'mal di gola', p: 'mál di gô-la' } },
+      { pt: 'dor de estômago', es: { w: 'dolor de estómago', p: 'do-lór de es-tô-ma-go' }, ca: { w: 'mal d\'estómac', p: 'mál des-tô-mak' }, fr: { w: 'mal d\'estomac', p: 'mál des-to-má' }, en: { w: 'stomach ache', p: 'stâ-mak êik' }, it: { w: 'mal di stomaco', p: 'mál di stô-ma-co' } },
+      { pt: 'dor nas costas', es: { w: 'dolor de espalda', p: 'do-lór de es-pál-da' }, ca: { w: 'mal d\'esquena', p: 'mál des-kê-na' }, fr: { w: 'mal de dos', p: 'mál dê dô' }, en: { w: 'backache', p: 'bék-êik' }, it: { w: 'mal di schiena', p: 'mál di skiê-na' } },
+      { pt: 'dor de dente', es: { w: 'dolor de muelas', p: 'do-lór de muê-las' }, ca: { w: 'mal de queixal', p: 'mál de kei-shál' }, fr: { w: 'mal aux dents', p: 'mál ô dân' }, en: { w: 'toothache', p: 'túth-êik' }, it: { w: 'mal di denti', p: 'mál di dên-ti' } },
+      { pt: 'náusea', es: { w: 'náuseas', p: 'náu-se-as' }, ca: { w: 'nàusees', p: 'náu-ze-es' }, fr: { w: 'nausée', p: 'nô-zê' }, en: { w: 'nausea', p: 'nó-zia' }, it: { w: 'nausea', p: 'náu-ze-a' } },
+      { pt: 'vômito', es: { w: 'vómito', p: 'vô-mi-to' }, ca: { w: 'vòmit', p: 'vó-mit' }, fr: { w: 'vomissement', p: 'vo-mis-mân' }, en: { w: 'vomiting', p: 'vó-mi-tin' }, it: { w: 'vomito', p: 'vô-mi-to' } },
+      { pt: 'diarreia', es: { w: 'diarrea', p: 'di-a-rê-a' }, ca: { w: 'diarrea', p: 'di-a-rê-a' }, fr: { w: 'diarrhée', p: 'di-a-rê' }, en: { w: 'diarrhoea', p: 'dai-a-rí-a' }, it: { w: 'diarrea', p: 'di-a-rê-a' } },
+      { pt: 'azia', es: { w: 'acidez', p: 'a-ci-dês' }, ca: { w: 'acidesa', p: 'a-si-dê-za' }, fr: { w: 'brûlures d\'estomac', p: 'briu-liúr des-to-má' }, en: { w: 'heartburn', p: 'rárt-bârn' }, it: { w: 'bruciore di stomaco', p: 'bru-tchô-re di stô-ma-co' } },
+      { pt: 'tosse', es: { w: 'tos', p: 'tôs' }, ca: { w: 'tos', p: 'tôs' }, fr: { w: 'toux', p: 'tú' }, en: { w: 'cough', p: 'cóf' }, it: { w: 'tosse', p: 'tô-se' } },
+      { pt: 'gripe', es: { w: 'gripe', p: 'grí-pe' }, ca: { w: 'grip', p: 'gríp' }, fr: { w: 'grippe', p: 'gríp' }, en: { w: 'flu', p: 'flú' }, it: { w: 'influenza', p: 'in-flu-ên-tza' } },
+      { pt: 'resfriado', es: { w: 'resfriado', p: 'res-fri-á-do' }, ca: { w: 'refredat', p: 're-fre-dát' }, fr: { w: 'rhume', p: 'riúm' }, en: { w: 'cold', p: 'côuld' }, it: { w: 'raffreddore', p: 'ra-fre-dô-re' } },
+      { pt: 'picada de inseto', es: { w: 'picadura de insecto', p: 'pi-ca-dú-ra de in-séc-to' }, ca: { w: 'picada d\'insecte', p: 'pi-cá-da din-sék-te' }, fr: { w: 'piqûre d\'insecte', p: 'pi-kiúr dan-séct' }, en: { w: 'insect bite', p: 'ín-sect báit' }, it: { w: 'puntura d\'insetto', p: 'pun-tú-ra din-sê-to' } },
+      { pt: 'queimadura', es: { w: 'quemadura', p: 'ke-ma-dú-ra' }, ca: { w: 'cremada', p: 'cre-má-da' }, fr: { w: 'brûlure', p: 'briu-liúr' }, en: { w: 'burn', p: 'bârn' }, it: { w: 'scottatura', p: 'sco-ta-tú-ra' } },
+      { pt: 'bolha no pé', es: { w: 'ampolla', p: 'am-pô-lha' }, ca: { w: 'butllofa', p: 'but-lhô-fa' }, fr: { w: 'ampoule', p: 'am-púl' }, en: { w: 'blister', p: 'blís-ter' }, it: { w: 'vescica', p: 've-shí-ca' } },
+      { pt: 'torção', es: { w: 'esguince', p: 'es-guín-ce' }, ca: { w: 'esquinç', p: 'es-kíns' }, fr: { w: 'entorse', p: 'an-tórs' }, en: { w: 'sprain', p: 'sprêin' }, it: { w: 'distorsione', p: 'dis-tor-si-ô-ne' } },
+      { pt: 'tontura', es: { w: 'mareo', p: 'ma-rê-o' }, ca: { w: 'mareig', p: 'ma-rêdj' }, fr: { w: 'vertige', p: 'ver-tíj' }, en: { w: 'dizziness', p: 'dí-zi-nes' }, it: { w: 'vertigine', p: 'ver-tí-dji-ne' } },
+      { pt: 'insônia', es: { w: 'insomnio', p: 'in-sôm-nio' }, ca: { w: 'insomni', p: 'in-sôm-ni' }, fr: { w: 'insomnie', p: 'an-som-ní' }, en: { w: 'insomnia', p: 'in-sóm-nia' }, it: { w: 'insonnia', p: 'in-sô-nia' } },
+      { pt: 'pressão alta', es: { w: 'tensión alta', p: 'ten-si-ôn ál-ta' }, ca: { w: 'tensió alta', p: 'ten-si-ô ál-ta' }, fr: { w: 'hypertension', p: 'i-per-tan-si-ôn' }, en: { w: 'high blood pressure', p: 'rái blâd pré-sher' }, it: { w: 'pressione alta', p: 'pre-si-ô-ne ál-ta' } },
+      { pt: 'inalador', es: { w: 'inhalador', p: 'i-na-la-dór' }, ca: { w: 'inhalador', p: 'i-na-la-dór' }, fr: { w: 'inhalateur', p: 'i-na-la-têr' }, en: { w: 'inhaler', p: 'in-rêi-ler' }, it: { w: 'inalatore', p: 'i-na-la-tô-re' } },
+      { pt: 'protetor solar', es: { w: 'protector solar', p: 'pro-tec-tór so-lár' }, ca: { w: 'protector solar', p: 'pro-tek-tór so-lár' }, fr: { w: 'crème solaire', p: 'crém so-lér' }, en: { w: 'sunscreen', p: 'sân-scrín' }, it: { w: 'crema solare', p: 'crê-ma so-lá-re' } },
+      { pt: 'hidratante', es: { w: 'crema hidratante', p: 'crê-ma i-dra-tán-te' }, ca: { w: 'crema hidratant', p: 'crê-ma i-dra-tán' }, fr: { w: 'crème hydratante', p: 'crém i-dra-tânt' }, en: { w: 'moisturiser', p: 'móis-tche-rai-zer' }, it: { w: 'crema idratante', p: 'crê-ma i-dra-tán-te' } },
+      { pt: 'protetor labial', es: { w: 'bálsamo labial', p: 'bál-sa-mo la-bi-ál' }, ca: { w: 'bàlsam labial', p: 'bál-sam la-bi-ál' }, fr: { w: 'baume à lèvres', p: 'bôm a lé-vrê' }, en: { w: 'lip balm', p: 'líp bám' }, it: { w: 'burrocacao', p: 'bu-ro-ca-cáo' } },
+      { pt: 'repelente', es: { w: 'repelente', p: 're-pe-lên-te' }, ca: { w: 'repel·lent', p: 're-pe-lên' }, fr: { w: 'répulsif', p: 'rê-piul-síf' }, en: { w: 'insect repellent', p: 'ín-sect ri-pé-lent' }, it: { w: 'repellente', p: 're-pe-lên-te' } },
+      { pt: 'desodorante', es: { w: 'desodorante', p: 'de-so-do-rán-te' }, ca: { w: 'desodorant', p: 'de-zo-do-rán' }, fr: { w: 'déodorant', p: 'dê-o-do-rân' }, en: { w: 'deodorant', p: 'di-ôu-do-rant' }, it: { w: 'deodorante', p: 'de-o-do-rán-te' } },
+      { pt: 'shampoo', es: { w: 'champú', p: 'tcham-pú' }, ca: { w: 'xampú', p: 'sham-pú' }, fr: { w: 'shampooing', p: 'cham-puân' }, en: { w: 'shampoo', p: 'shém-pú' }, it: { w: 'shampoo', p: 'shám-pu' } },
+      { pt: 'condicionador', es: { w: 'acondicionador', p: 'a-con-di-cio-na-dór' }, ca: { w: 'condicionador', p: 'con-di-si-o-na-dór' }, fr: { w: 'après-shampooing', p: 'a-pré cham-puân' }, en: { w: 'conditioner', p: 'kân-dí-shâ-ner' }, it: { w: 'balsamo', p: 'bál-sa-mo' } },
+      { pt: 'sabonete', es: { w: 'jabón', p: 'ha-bôn' }, ca: { w: 'sabó', p: 'sa-bô' }, fr: { w: 'savon', p: 'sa-vôn' }, en: { w: 'soap', p: 'sôup' }, it: { w: 'sapone', p: 'sa-pô-ne' } },
+      { pt: 'pasta de dente', es: { w: 'pasta de dientes', p: 'pás-ta de di-ên-tes' }, ca: { w: 'pasta de dents', p: 'pás-ta de dêns' }, fr: { w: 'dentifrice', p: 'dan-ti-frís' }, en: { w: 'toothpaste', p: 'túth-pêist' }, it: { w: 'dentifricio', p: 'den-ti-frí-tcho' } },
+      { pt: 'escova de dente', es: { w: 'cepillo de dientes', p: 'ce-pí-lho de di-ên-tes' }, ca: { w: 'raspall de dents', p: 'ras-pái de dêns' }, fr: { w: 'brosse à dents', p: 'brós a dân' }, en: { w: 'toothbrush', p: 'túth-brâsh' }, it: { w: 'spazzolino', p: 'spa-tzo-lí-no' } },
+      { pt: 'fio dental', es: { w: 'hilo dental', p: 'í-lo den-tál' }, ca: { w: 'fil dental', p: 'fíl den-tál' }, fr: { w: 'fil dentaire', p: 'fíl dan-tér' }, en: { w: 'dental floss', p: 'dén-tal flós' }, it: { w: 'filo interdentale', p: 'fí-lo in-ter-den-tá-le' } },
+      { pt: 'absorvente', es: { w: 'compresa', p: 'com-prê-sa' }, ca: { w: 'compresa', p: 'com-prê-za' }, fr: { w: 'serviette hygiénique', p: 'ser-vi-ét i-ji-ê-ník' }, en: { w: 'sanitary pad', p: 'sé-ni-te-ri péd' }, it: { w: 'assorbente', p: 'a-sor-bên-te' } },
+      { pt: 'tampão', es: { w: 'tampón', p: 'tam-pôn' }, ca: { w: 'tampó', p: 'tam-pô' }, fr: { w: 'tampon', p: 'tam-pôn' }, en: { w: 'tampon', p: 'tém-pân' }, it: { w: 'tampone', p: 'tam-pô-ne' } },
+      { pt: 'preservativo', es: { w: 'preservativo', p: 'pre-ser-va-tí-vo' }, ca: { w: 'preservatiu', p: 'pre-zer-va-tíu' }, fr: { w: 'préservatif', p: 'prê-zer-va-tíf' }, en: { w: 'condom', p: 'cón-dâm' }, it: { w: 'preservativo', p: 'pre-zer-va-tí-vo' } },
+      { pt: 'lenço de papel', es: { w: 'pañuelo de papel', p: 'pa-nhuê-lo de pa-pél' }, ca: { w: 'mocador de paper', p: 'mo-ca-dór de pa-pê' }, fr: { w: 'mouchoir en papier', p: 'mu-chuár an pa-pi-ê' }, en: { w: 'tissue', p: 'tí-shú' }, it: { w: 'fazzoletto', p: 'fa-tzo-lê-to' } },
+      { pt: 'lenço umedecido', es: { w: 'toallita húmeda', p: 'to-a-lhí-ta ú-me-da' }, ca: { w: 'tovalloleta humida', p: 'to-va-lho-lê-ta ú-mi-da' }, fr: { w: 'lingette humide', p: 'lan-jét iu-míd' }, en: { w: 'wet wipes', p: 'uét uáips' }, it: { w: 'salvietta umidificata', p: 'sal-vi-ê-ta u-mi-di-fi-cá-ta' } },
+      { pt: 'pinça', es: { w: 'pinzas', p: 'pín-zas' }, ca: { w: 'pinces', p: 'pín-ses' }, fr: { w: 'pince à épiler', p: 'pâns a ê-pi-lê' }, en: { w: 'tweezers', p: 'tuí-zers' }, it: { w: 'pinzette', p: 'pin-dzê-te' } },
+      { pt: 'tesoura', es: { w: 'tijeras', p: 'ti-hê-ras' }, ca: { w: 'tisores', p: 'ti-zô-res' }, fr: { w: 'ciseaux', p: 'si-zô' }, en: { w: 'scissors', p: 'sí-zors' }, it: { w: 'forbici', p: 'fór-bi-tchi' } },
+      { pt: 'lixa de unha', es: { w: 'lima de uñas', p: 'lí-ma de ú-nhas' }, ca: { w: 'llima d\'ungles', p: 'lhí-ma dún-gles' }, fr: { w: 'lime à ongles', p: 'lím a ôn-glê' }, en: { w: 'nail file', p: 'nêil fáil' }, it: { w: 'lima per unghie', p: 'lí-ma per ún-guie' } },
+      { pt: 'lente de contato', es: { w: 'lentilla', p: 'len-tí-lha' }, ca: { w: 'lentilla', p: 'len-tí-lha' }, fr: { w: 'lentille de contact', p: 'lan-tí dê con-táct' }, en: { w: 'contact lens', p: 'cón-tect léns' }, it: { w: 'lente a contatto', p: 'lên-te a con-tá-to' } },
+      { pt: 'solução para lentes', es: { w: 'líquido para lentillas', p: 'lí-ki-do pá-ra len-tí-lhas' }, ca: { w: 'líquid per a lentilles', p: 'lí-kid per a len-tí-lhes' }, fr: { w: 'solution pour lentilles', p: 'so-liu-si-ôn pur lan-tí' }, en: { w: 'contact lens solution', p: 'cón-tect léns so-lú-shân' }, it: { w: 'soluzione per lenti', p: 'so-lu-tzi-ô-ne per lên-ti' } },
+      { pt: 'óculos', es: { w: 'gafas', p: 'gá-fas' }, ca: { w: 'ulleres', p: 'u-lhê-res' }, fr: { w: 'lunettes', p: 'liu-nét' }, en: { w: 'glasses', p: 'glé-sis' }, it: { w: 'occhiali', p: 'o-kiá-li' } }
     ];
 
     const STORAGE_KEY = 'eurotrip_favs_v1';
@@ -992,6 +1081,8 @@
       screen: 'home', // 'home' | 'app' | 'dictionary'
       view: 'language', // 'language' | 'favorites'
       activeLang: 'es',
+      lastSpainLang: 'es',
+      homeSpainOpen: false,
       activeCat: 'basics',
       favFilterLang: 'all',
       searchOpen: false,
@@ -1240,7 +1331,39 @@
     function renderHomeLanguageButtons() {
       const container = document.getElementById('home-language-buttons');
       container.innerHTML = '';
-      LANGUAGES.forEach(lang => {
+
+      const spainBtn = document.createElement('button');
+      spainBtn.type = 'button';
+      spainBtn.className = 'game-btn w-44 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-semibold bg-[#F3ECE1] hover:bg-[#EAE0D0] text-[#312822] border-2 border-[#687A5B] cursor-pointer';
+      spainBtn.innerHTML = `<span class="text-xl">🇪🇸</span><span class="font-display tracking-wide">espanha</span>`;
+      spainBtn.addEventListener('click', () => {
+        state.homeSpainOpen = !state.homeSpainOpen;
+        renderHomeLanguageButtons();
+      });
+      container.appendChild(spainBtn);
+
+      if (state.homeSpainOpen) {
+        const subRow = document.createElement('div');
+        subRow.className = 'flex items-center justify-center gap-2 w-44';
+        ['es', 'ca'].forEach(langId => {
+          const lang = getLangObj(langId);
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'game-btn flex-1 py-1.5 px-2 rounded-xl text-xs font-bold bg-[#EAE0D0] hover:bg-[#DFD2BD] text-[#312822] border-2 border-[#687A5B] cursor-pointer font-display';
+          subBtn.textContent = lang.name;
+          subBtn.addEventListener('click', () => {
+            state.screen = 'app';
+            state.view = 'language';
+            state.activeLang = lang.id;
+            state.lastSpainLang = lang.id;
+            renderAll();
+          });
+          subRow.appendChild(subBtn);
+        });
+        container.appendChild(subRow);
+      }
+
+      LANGUAGES.filter(l => l.id !== 'es' && l.id !== 'ca').forEach(lang => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'game-btn w-44 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-semibold bg-[#F3ECE1] hover:bg-[#EAE0D0] text-[#312822] border-2 border-[#687A5B] cursor-pointer';
@@ -1258,23 +1381,56 @@
     function renderHeaderLanguageButtons() {
       const container = document.getElementById('language-buttons');
       container.innerHTML = '';
-      LANGUAGES.forEach(lang => {
-        const isActive = state.view === 'language' && state.activeLang === lang.id;
+      const flags = [
+        { id: 'spain', flag: '🇪🇸', label: 'espanhol / catalão', isSpain: true },
+        ...LANGUAGES.filter(l => l.id !== 'es' && l.id !== 'ca').map(l => ({ id: l.id, flag: l.flag, label: l.name, isSpain: false }))
+      ];
+      flags.forEach(item => {
+        const isActive = state.view === 'language' && (item.isSpain ? (state.activeLang === 'es' || state.activeLang === 'ca') : state.activeLang === item.id);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.setAttribute('aria-label', lang.name);
-        btn.setAttribute('title', lang.name);
+        btn.setAttribute('aria-label', item.label);
+        btn.setAttribute('title', item.label);
         btn.className = isActive
           ? 'game-btn flex items-center justify-center py-2 rounded-2xl text-2xl bg-[#F3ECE1] border-2 border-[#687A5B] cursor-pointer'
           : 'game-btn flex items-center justify-center py-2 rounded-2xl text-2xl bg-[#F3ECE1] border-2 border-transparent hover:bg-[#EAE0D0] cursor-pointer';
-        btn.textContent = lang.flag;
+        btn.textContent = item.flag;
         btn.addEventListener('click', () => {
           state.view = 'language';
-          state.activeLang = lang.id;
+          if (item.isSpain) {
+            state.activeLang = state.lastSpainLang || 'es';
+          } else {
+            state.activeLang = item.id;
+          }
           renderAll();
         });
         container.appendChild(btn);
       });
+
+      const subEl = document.getElementById('spain-sub-options');
+      if (subEl) {
+        const showSpainSub = state.view === 'language' && (state.activeLang === 'es' || state.activeLang === 'ca');
+        subEl.classList.toggle('hidden', !showSpainSub);
+        subEl.innerHTML = '';
+        if (showSpainSub) {
+          ['es', 'ca'].forEach(langId => {
+            const lang = getLangObj(langId);
+            const active = state.activeLang === langId;
+            const subBtn = document.createElement('button');
+            subBtn.type = 'button';
+            subBtn.className = active
+              ? 'text-sm sm:text-base font-bold text-[#312822] border-b-2 border-[#687A5B] pb-0.5 cursor-pointer transition-colors'
+              : 'text-sm sm:text-base font-medium text-[#8A7B6D] hover:text-[#312822] border-b-2 border-transparent pb-0.5 cursor-pointer transition-colors';
+            subBtn.textContent = lang.name;
+            subBtn.addEventListener('click', () => {
+              state.activeLang = langId;
+              state.lastSpainLang = langId;
+              renderAll();
+            });
+            subEl.appendChild(subBtn);
+          });
+        }
+      }
     }
 
     function renderCategories() {
@@ -1440,7 +1596,7 @@
         resultsEl.innerHTML = `
           <div class="bg-[#FFFDF8] rounded-2xl p-6 text-center border border-[#EAE0D0]">
             <div class="text-3xl mb-2">📖</div>
-            <p class="text-sm font-semibold text-[#312822]">digite uma palavra acima para ver nos 4 idiomas</p>
+            <p class="text-sm font-semibold text-[#312822]">digite uma palavra acima para ver nos 5 idiomas</p>
             <p class="text-xs text-[#7A6B5E] mt-1">ou toque em uma das sugestões rápidas.</p>
           </div>
         `;
@@ -1539,6 +1695,8 @@
         searchBox.classList.add('hidden');
         toggleSearchBtn.classList.add('hidden');
         if (langLabelEl) langLabelEl.classList.add('hidden');
+        const spainSubEl = document.getElementById('spain-sub-options');
+        if (spainSubEl) spainSubEl.classList.add('hidden');
       } else {
         favTabBtn.classList.remove('bg-[#F8E7E1]', 'ring-2', 'ring-[#C66B4F]/40');
         favTabBtn.classList.add('bg-[#F3ECE1]');
@@ -1547,8 +1705,9 @@
         toggleSearchBtn.classList.remove('hidden');
         searchBox.classList.toggle('hidden', !state.searchOpen);
         if (langLabelEl) {
-          langLabelEl.classList.remove('hidden');
-          langLabelEl.textContent = langObj.name;
+          const isSpain = state.activeLang === 'es' || state.activeLang === 'ca';
+          langLabelEl.classList.toggle('hidden', isSpain);
+          if (!isSpain) langLabelEl.textContent = langObj.name;
         }
       }
 
