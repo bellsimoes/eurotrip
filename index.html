@@ -2,9 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>eurotrip — guia de frases & áudio</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="eurotrip" />
   <meta name="theme-color" content="#F3ECE1" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -54,6 +55,9 @@
     }
     .game-btn:active {
       transform: translateY(2px);
+    }
+    .safe-top {
+      padding-top: max(1.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem));
     }
   </style>
 </head>
@@ -107,7 +111,7 @@
   </div>
 
   <!-- ==================== APP VIEW (PHRASES & FAVORITES) ==================== -->
-  <div id="app-view" class="hidden max-w-4xl mx-auto px-3.5 sm:px-5 pt-4 pb-10">
+  <div id="app-view" class="hidden max-w-4xl mx-auto px-3.5 sm:px-5 safe-top pb-10">
     <!-- Clean Top Header -->
     <header class="mb-3.5">
       <div class="flex items-center justify-between gap-1.5">
@@ -212,7 +216,7 @@
   </div>
 
   <!-- ==================== DICTIONARY VIEW ==================== -->
-  <div id="dictionary-view" class="hidden max-w-3xl mx-auto px-3.5 sm:px-5 pt-4 pb-10">
+  <div id="dictionary-view" class="hidden max-w-3xl mx-auto px-3.5 sm:px-5 safe-top pb-10">
     <!-- Dictionary Header -->
     <header class="flex items-center justify-between gap-2 mb-4">
       <div class="flex items-center gap-2.5">
@@ -1363,11 +1367,12 @@
         container.appendChild(subRow);
       }
 
+      const homeCountries = { fr: 'frança', en: 'inglaterra', it: 'itália' };
       LANGUAGES.filter(l => l.id !== 'es' && l.id !== 'ca').forEach(lang => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'game-btn w-44 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-semibold bg-[#F3ECE1] hover:bg-[#EAE0D0] text-[#312822] border-2 border-[#687A5B] cursor-pointer';
-        btn.innerHTML = `<span class="text-xl">${lang.flag}</span><span class="font-display tracking-wide">${lang.name}</span>`;
+        btn.innerHTML = `<span class="text-xl">${lang.flag}</span><span class="font-display tracking-wide">${homeCountries[lang.id] || lang.name}</span>`;
         btn.addEventListener('click', () => {
           state.screen = 'app';
           state.view = 'language';
